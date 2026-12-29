@@ -4,17 +4,27 @@ import { defaultTheme } from "../../theme";
 import { highlightText } from "../highlight";
 
 export interface CoverSlideProps {
+  /** Title. Put passages between asterisks to color them: `a *word*` */
   title: string;
+  /** Text below the title */
   subtitle?: string;
+  /** Label above the title */
   badge?: string;
+  /** Text of the title to color: only its first occurrence. Replaces the asterisks */
   highlight?: string;
+  /** Image behind the slide, as a data URL */
   backgroundImage?: string;
+  /** Logo in the top right corner, as a data URL */
   logoUrl?: string;
+  /** Height of the logo, in pixels */
   logoSize?: number;
+  /** Colors, fonts and spacing */
   theme?: Theme;
+  /** Styles added to the slide, which override the ones of the theme */
   style?: CSSProperties;
 }
 
+/** Opening slide, with a big title */
 export function CoverSlide({
   title,
   subtitle,

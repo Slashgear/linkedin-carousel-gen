@@ -4,22 +4,34 @@ import { defaultTheme } from "../../theme";
 import { highlightText } from "../highlight";
 
 export interface StatItem {
+  /** Figure, such as "50+" */
   value: string;
+  /** Text below the figure */
   label: string;
 }
 
 export interface StatsSlideProps {
+  /** Title. Put passages between asterisks to color them: `a *word*` */
   title?: string;
+  /** One card per figure: `value` and `label` */
   stats: StatItem[];
+  /** Label above the title */
   badge?: string;
+  /** Cards side by side, or two per row with "grid". "grid" always applies from 4 figures */
   layout?: "row" | "grid";
+  /** Image behind the slide, as a data URL */
   backgroundImage?: string;
+  /** Logo in the top right corner, as a data URL */
   logoUrl?: string;
+  /** Height of the logo, in pixels */
   logoSize?: number;
+  /** Colors, fonts and spacing */
   theme?: Theme;
+  /** Styles added to the slide, which override the ones of the theme */
   style?: CSSProperties;
 }
 
+/** Key figures, side by side or in a grid */
 export function StatsSlide({
   title,
   stats,

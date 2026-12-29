@@ -4,21 +4,32 @@ import { defaultTheme } from "../../theme";
 import { highlightText } from "../highlight";
 
 export interface ChecklistItem {
+  /** Text of the row */
   text: string;
+  /** Checked by default. false shows an empty circle and a dimmed text */
   checked?: boolean;
+  /** Part of the text to color: only its first occurrence */
   highlight?: string;
 }
 
 export interface ChecklistSlideProps {
+  /** Title. Put passages between asterisks to color them: `a *word*` */
   title: string;
+  /** One row per item: `text`, `checked` (true by default) and `highlight` (part of the text to color) */
   items: ChecklistItem[];
+  /** Label above the title */
   badge?: string;
+  /** Logo in the top right corner, as a data URL */
   logoUrl?: string;
+  /** Height of the logo, in pixels */
   logoSize?: number;
+  /** Colors, fonts and spacing */
   theme?: Theme;
+  /** Styles added to the slide, which override the ones of the theme */
   style?: CSSProperties;
 }
 
+/** List of checked and unchecked items */
 export function ChecklistSlide({
   title,
   items,

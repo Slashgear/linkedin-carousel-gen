@@ -4,22 +4,34 @@ import { defaultTheme } from "../../theme";
 import { highlightText } from "../highlight";
 
 export interface ProcessStep {
+  /** Name of the step */
   title: string;
+  /** Text below the name */
   description?: string;
+  /** Emoji or character. The number of the step by default */
   icon?: string;
 }
 
 export interface ProcessSlideProps {
+  /** Title. Put passages between asterisks to color them: `a *word*` */
   title: string;
+  /** One row per step: `title`, `description` and `icon` (emoji or character, the number of the step by default) */
   steps: ProcessStep[];
+  /** Label above the title */
   badge?: string;
+  /** Image behind the slide, as a data URL */
   backgroundImage?: string;
+  /** Logo in the top right corner, as a data URL */
   logoUrl?: string;
+  /** Height of the logo, in pixels */
   logoSize?: number;
+  /** Colors, fonts and spacing */
   theme?: Theme;
+  /** Styles added to the slide, which override the ones of the theme */
   style?: CSSProperties;
 }
 
+/** Steps in order, linked by a line */
 export function ProcessSlide({
   title,
   steps,

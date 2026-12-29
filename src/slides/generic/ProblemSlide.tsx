@@ -4,21 +4,32 @@ import { defaultTheme } from "../../theme";
 import { highlightText } from "../highlight";
 
 export interface ProblemItem {
+  /** Text of the card */
   text: string;
+  /** Emoji or character. "✗" by default */
   icon?: string;
 }
 
 export interface ProblemSlideProps {
+  /** Title. Put passages between asterisks to color them: `a *word*` */
   title: string;
+  /** One card per problem: `text`, and `icon` (emoji or character, "✗" by default) */
   problems: ProblemItem[];
+  /** Label above the title */
   badge?: string;
+  /** Image behind the slide, as a data URL */
   backgroundImage?: string;
+  /** Logo in the top right corner, as a data URL */
   logoUrl?: string;
+  /** Height of the logo, in pixels */
   logoSize?: number;
+  /** Colors, fonts and spacing */
   theme?: Theme;
+  /** Styles added to the slide, which override the ones of the theme */
   style?: CSSProperties;
 }
 
+/** Pain points that your audience relates to */
 export function ProblemSlide({
   title,
   problems,

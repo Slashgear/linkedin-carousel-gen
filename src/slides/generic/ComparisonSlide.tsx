@@ -4,24 +4,38 @@ import { defaultTheme } from "../../theme";
 import { highlightText } from "../highlight";
 
 export interface ComparisonItem {
+  /** Text of the row */
   text: string;
 }
 
 export interface ComparisonSlideProps {
+  /** Title. Put passages between asterisks to color them: `a *word*` */
   title?: string;
+  /** Title of the left column */
   leftTitle: string;
+  /** Title of the right column */
   rightTitle: string;
+  /** Rows of the left column: `text` */
   leftItems: ComparisonItem[];
+  /** Rows of the right column: `text` */
   rightItems: ComparisonItem[];
+  /** Label above the title */
   badge?: string;
+  /** "before-after" dims the left column and adds ✗ and ✓. "vs" treats both sides alike, with "VS" between them */
   mode?: "before-after" | "vs";
+  /** Image behind the slide, as a data URL */
   backgroundImage?: string;
+  /** Logo in the top right corner, as a data URL */
   logoUrl?: string;
+  /** Height of the logo, in pixels */
   logoSize?: number;
+  /** Colors, fonts and spacing */
   theme?: Theme;
+  /** Styles added to the slide, which override the ones of the theme */
   style?: CSSProperties;
 }
 
+/** Two columns to compare, such as before and after */
 export function ComparisonSlide({
   title,
   leftTitle,

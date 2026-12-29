@@ -3,24 +3,38 @@ import type { Theme } from "../../theme";
 import { defaultTheme } from "../../theme";
 
 export interface SocialLink {
+  /** Name of the network, such as "GitHub" */
   platform: string;
+  /** Name of the account */
   handle: string;
 }
 
 export interface ProfileSlideProps {
+  /** Name of the person */
   name: string;
+  /** Job or company */
   role: string;
+  /** A few words about the person */
   bio?: string;
+  /** Photo of the person, as a data URL */
   avatarUrl?: string;
+  /** Accounts of the person: `platform` and `handle` */
   socials?: SocialLink[];
+  /** Label above the title */
   badge?: string;
+  /** Image behind the slide, as a data URL */
   backgroundImage?: string;
+  /** Logo in the top right corner, as a data URL */
   logoUrl?: string;
+  /** Height of the logo, in pixels */
   logoSize?: number;
+  /** Colors, fonts and spacing */
   theme?: Theme;
+  /** Styles added to the slide, which override the ones of the theme */
   style?: CSSProperties;
 }
 
+/** Profile of a speaker or an author */
 export function ProfileSlide({
   name,
   role,

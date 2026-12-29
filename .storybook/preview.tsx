@@ -22,6 +22,8 @@ export const themes = {
 };
 
 const preview: Preview = {
+  // A page with the props of each component
+  tags: ["autodocs"],
   parameters: {
     controls: {
       matchers: {
@@ -30,6 +32,19 @@ const preview: Preview = {
       },
     },
     layout: "centered",
+    options: {
+      storySort: {
+        order: [
+          "Introduction",
+          "Guides",
+          ["Getting Started", "Your Brand from A to Z"],
+          "Slides",
+          "Components",
+          "Galleries",
+          "Theme",
+        ],
+      },
+    },
     backgrounds: {
       options: {
         dark: { name: "dark", value: "#1a1a1a" },

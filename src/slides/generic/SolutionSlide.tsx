@@ -4,23 +4,36 @@ import { defaultTheme } from "../../theme";
 import { highlightText } from "../highlight";
 
 export interface SolutionItem {
+  /** Title of the card */
   title: string;
+  /** Text below the title */
   description?: string;
+  /** Emoji or character. None by default */
   icon?: string;
 }
 
 export interface SolutionSlideProps {
+  /** Title. Put passages between asterisks to color them: `a *word*` */
   title: string;
+  /** One card per solution: `title`, `description` and `icon` (emoji or character) */
   solutions: SolutionItem[];
+  /** Label above the title */
   badge?: string;
+  /** One card per row, or two with "grid". "grid" only applies up to 4 solutions */
   layout?: "vertical" | "grid";
+  /** Image behind the slide, as a data URL */
   backgroundImage?: string;
+  /** Logo in the top right corner, as a data URL */
   logoUrl?: string;
+  /** Height of the logo, in pixels */
   logoSize?: number;
+  /** Colors, fonts and spacing */
   theme?: Theme;
+  /** Styles added to the slide, which override the ones of the theme */
   style?: CSSProperties;
 }
 
+/** Solutions or features, in rows or in a grid */
 export function SolutionSlide({
   title,
   solutions,

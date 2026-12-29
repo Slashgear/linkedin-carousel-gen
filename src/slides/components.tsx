@@ -6,7 +6,7 @@ import { highlightText } from "./highlight";
 // Legacy colors export for backward compatibility
 export const colors = defaultTheme.colors;
 
-// Base slide wrapper
+/** Container of a slide, 1080x1080px */
 export function Slide({
   children,
   style,
@@ -39,7 +39,7 @@ export function Slide({
   );
 }
 
-// Badge component (like LyonJS badge)
+/** Colored label */
 export function Badge({
   children,
   style,
@@ -68,7 +68,7 @@ export function Badge({
   );
 }
 
-// Title with optional colored passages, between *asterisks* or set with `highlight`
+/** Title with optional colored passages, between *asterisks* or set with `highlight` */
 export function Title({
   children,
   highlight,
@@ -102,7 +102,7 @@ export function Title({
   );
 }
 
-// Subtitle/description text
+/** Subtitle/description text */
 export function Subtitle({
   children,
   style,
@@ -127,7 +127,7 @@ export function Subtitle({
   );
 }
 
-// Stat box (like "50+ Participants")
+/** Stat box (like "50+ Participants") */
 export function StatBox({
   value,
   label,
@@ -168,7 +168,7 @@ export function StatBox({
   );
 }
 
-// Check list item
+/** Row with a checkmark */
 export function CheckItem({
   children,
   highlight,
@@ -225,7 +225,7 @@ export function CheckItem({
   );
 }
 
-// CTA Box
+/** Box with a label and a link to display */
 export function CTABox({
   title,
   url,
@@ -266,7 +266,7 @@ export function CTABox({
   );
 }
 
-// Progress dots, with a longer one for the current slide
+/** Progress dots, with a longer one for the current slide */
 export function Pagination({
   current,
   total,
@@ -301,7 +301,7 @@ export function Pagination({
   );
 }
 
-// Logo and text on the left, pagination on the right, at the bottom of a Slide
+/** Logo and text on the left, pagination on the right, at the bottom of a Slide */
 export function Footer({
   children,
   logoUrl,
@@ -361,7 +361,7 @@ export function Footer({
   );
 }
 
-// Icon, title and description
+/** Icon, title and description */
 export function IconRow({
   icon,
   iconUrl,
@@ -447,7 +447,7 @@ export function IconRow({
   );
 }
 
-// Highlighted value with its text, for key figures or dates
+/** Highlighted value with its text, for key figures or dates */
 export function KeyValueRow({
   value,
   label,
@@ -494,7 +494,7 @@ export function KeyValueRow({
   );
 }
 
-// Image behind the content of a Slide, which fades into its background
+/** Image behind the content of a Slide, which fades into its background */
 export function FadedImage({
   imageUrl,
   height = "100%",
