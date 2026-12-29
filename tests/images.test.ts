@@ -73,6 +73,13 @@ for (const [name, load] of Object.entries(loaders)) {
       expect(await load(path)).toBe(`data:${mimeType};base64,ZGF0YQ==`);
     });
 
+    test("detects the type from the content before the extension", async () => {
+      const path = join(dir, "photo.jpg");
+      writeFileSync(path, Buffer.from("RIFF\0\0\0\0WEBPVP8 ", "latin1"));
+
+      expect(await load(path)).toStartWith("data:image/webp;base64,");
+    });
+
     test("names the missing file in the error", async () => {
       await expect(load("missing.png")).rejects.toThrow(/Image not found: .*missing\.png/);
     });
@@ -89,6 +96,14 @@ test("placeholders all load", async () => {
 });
 
 describe("loadImageFromUrl", () => {
+  const withType = (type: string, body: string) => () =>
+    new Response(body, { headers: { "content-type": type } });
+  const svg = '<?xml version="1.0"?>\n<!-- A logo -->\n<svg xmlns="http://www.w3.org/2000/svg"/>';
+  const responses: Record<string, () => Response> = {
+    "/photo.webp": withType("image/webp", "data"),
+    "/logo": withType("application/octet-stream", svg),
+    "/login": withType("text/html; charset=utf-8", "<!doctype html><html><svg></svg></html>"),
+  };
   let server: ReturnType<typeof Bun.serve>;
 
   beforeAll(() => {
@@ -96,9 +111,7 @@ describe("loadImageFromUrl", () => {
       port: 0,
       hostname: "127.0.0.1",
       fetch: (request) =>
-        new URL(request.url).pathname === "/photo.webp"
-          ? new Response("data", { headers: { "content-type": "image/webp" } })
-          : new Response("Not found", { status: 404 }),
+        responses[new URL(request.url).pathname]?.() ?? new Response("Not found", { status: 404 }),
     });
   });
 
@@ -110,6 +123,18 @@ describe("loadImageFromUrl", () => {
     const url = new URL("/photo.webp", server.url).href;
 
     expect(await loadImageFromUrl(url)).toBe("data:image/webp;base64,ZGF0YQ==");
+  });
+
+  test("detects an image that has another content type", async () => {
+    const url = new URL("/logo", server.url).href;
+
+    expect(await loadImageFromUrl(url)).toStartWith("data:image/svg+xml;base64,");
+  });
+
+  test("rejects a web page", async () => {
+    const url = new URL("/login", server.url).href;
+
+    await expect(loadImageFromUrl(url)).rejects.toThrow(`Not an image: ${url} (text/html)`);
   });
 
   test("names the URL in the error when the request fails", async () => {

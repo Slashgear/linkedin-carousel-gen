@@ -7,7 +7,8 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { readSlide, toLines, type Block } from "./content";
 import { loadEmoji } from "./emoji";
-import { readSvgTexts, type Box } from "./locate";
+import { readSvgTexts, type Box, type PlacedText } from "./locate";
+import { describeCutTexts } from "./overflow";
 import { TaggedPdf } from "./tagged-pdf";
 
 const FONTS_DIR = resolve(import.meta.dirname, "../../assets/fonts");
@@ -98,20 +99,48 @@ async function loadMissingCharacter(language: string, text: string) {
   return [];
 }
 
-export async function renderSlideToSvg(
-  element: ReactNode,
-  options: SvgOptions = {},
-): Promise<string> {
+const unsupportedImages = new Set<string>();
+
+// resvg silently leaves these images empty
+function warnIfImageIsUnsupported(svg: string) {
+  for (const [, type] of svg.matchAll(/ href="data:image\/([\w.+-]+)/g)) {
+    if (/^(png|jpe?g|gif|svg\+xml)$/.test(type!) || unsupportedImages.has(type!)) continue;
+    unsupportedImages.add(type!);
+    console.warn(
+      `The "${type}" images can't be displayed: their place stays empty. Convert them to PNG or JPEG.`,
+    );
+  }
+}
+
+async function drawSvg(element: ReactNode, options: SvgOptions): Promise<string> {
   const fonts = [...(await loadInter()), ...(options.fonts ?? [])];
 
   // With `loadAdditionalAsset`, Satori fails on null and undefined
-  return satori(element ?? "", {
+  const svg = await satori(element ?? "", {
     width: SLIDE_WIDTH,
     height: SLIDE_HEIGHT,
     fonts,
     loadAdditionalAsset: loadMissingCharacter,
     onNodeDetected: (node) => warnIfFontIsMissing(node.props?.style?.fontFamily, fonts),
   });
+  warnIfImageIsUnsupported(svg);
+  return svg;
+}
+
+function warnIfTextIsCut({ blocks, words }: SlideLocation, name: string) {
+  const texts = describeCutTexts(blocks, words);
+  if (texts) {
+    console.warn(`${name} is too small for its content. Not entirely visible: ${texts}.`);
+  }
+}
+
+export async function renderSlideToSvg(
+  element: ReactNode,
+  options: SvgOptions = {},
+): Promise<string> {
+  const svg = await drawSvg(element, options);
+  warnIfTextIsCut(await locateContent(element, options), "The slide");
+  return svg;
 }
 
 async function renderImage(
@@ -122,7 +151,7 @@ async function renderImage(
   if (!(scale > 0)) {
     throw new RangeError(`"scale" must be greater than 0, got ${scale}`);
   }
-  const svg = await renderSlideToSvg(element, options);
+  const svg = await drawSvg(element, options);
   const resvg = new Resvg(svg, {
     fitTo: { mode: "width", value: Math.round(SLIDE_WIDTH * scale) },
     background,
@@ -130,16 +159,13 @@ async function renderImage(
   return resvg.render();
 }
 
-export async function renderSlideToPng(
-  element: ReactNode,
-  options: ImageOptions = {},
-): Promise<Buffer> {
+async function drawPng(element: ReactNode, options: ImageOptions): Promise<Buffer> {
   return Buffer.from((await renderImage(element, options)).asPng());
 }
 
-export async function renderSlideToJpeg(
+async function drawJpeg(
   element: ReactNode,
-  { quality = 90, ...options }: JpegOptions = {},
+  { quality = 90, ...options }: JpegOptions,
 ): Promise<Buffer> {
   if (!(quality >= 1 && quality <= 100)) {
     throw new RangeError(`"quality" must be from 1 to 100, got ${quality}`);
@@ -149,13 +175,39 @@ export async function renderSlideToJpeg(
   return Buffer.from(jpeg.encode({ data: pixels, width, height }, quality).data);
 }
 
+export async function renderSlideToPng(
+  element: ReactNode,
+  options: ImageOptions = {},
+): Promise<Buffer> {
+  const image = await drawPng(element, options);
+  warnIfTextIsCut(await locateContent(element, options), "The slide");
+  return image;
+}
+
+export async function renderSlideToJpeg(
+  element: ReactNode,
+  options: JpegOptions = {},
+): Promise<Buffer> {
+  const image = await drawJpeg(element, options);
+  warnIfTextIsCut(await locateContent(element, options), "The slide");
+  return image;
+}
+
 function describe(slide: CarouselSlide): { slide: ReactNode; alt?: string } {
   const isDescribed = typeof slide === "object" && slide !== null && "slide" in slide;
   return isDescribed ? { slide: slide.slide, alt: slide.alt.trim() } : { slide };
 }
 
+interface SlideLocation {
+  blocks: Block[];
+  /** Words of the slide, by color */
+  words: Map<string, PlacedText[]>;
+  /** Position of the elements, by key */
+  boxes: Map<string, Box>;
+}
+
 /** Read the text of a slide, and find where it is */
-async function locateContent(slide: ReactNode, options: SvgOptions) {
+async function locateContent(slide: ReactNode, options: SvgOptions): Promise<SlideLocation> {
   const { blocks, measurable } = await readSlide(slide);
   const boxes = new Map<string, Box>();
   // With `embedFont: false`, the words are texts instead of paths
@@ -185,13 +237,14 @@ export async function renderSlidesToPdf(
   const pdf = new TaggedPdf(pdfDoc);
   const allBlocks: Block[] = [];
 
-  for (const { slide, alt } of slides.map(describe)) {
+  for (const [index, { slide, alt }] of slides.map(describe).entries()) {
     const image =
       format === "jpeg"
-        ? await pdfDoc.embedJpg(await renderSlideToJpeg(slide, { ...options, quality }))
-        : await pdfDoc.embedPng(await renderSlideToPng(slide, options));
+        ? await pdfDoc.embedJpg(await drawJpeg(slide, { ...options, quality }))
+        : await pdfDoc.embedPng(await drawPng(slide, options));
 
     const content = await locateContent(slide, options);
+    warnIfTextIsCut(content, `Slide ${index + 1}`);
     allBlocks.push(...content.blocks);
     pdf.addPage({ image, alt, ...content }, SLIDE_WIDTH, SLIDE_HEIGHT);
   }
