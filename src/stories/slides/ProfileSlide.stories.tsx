@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { ProfileSlide } from "../../slides/generic";
 
 /**
@@ -8,16 +8,13 @@ import { ProfileSlide } from "../../slides/generic";
  * - **Photo:** square, at least 320x320px, with the face in the center.
  * - **Bio:** one or two sentences.
  */
-const meta: Meta<typeof ProfileSlide> = {
+const meta = preview.meta({
   title: "Slides/ProfileSlide",
   component: ProfileSlide,
-};
-
-export default meta;
-type Story = StoryObj<typeof ProfileSlide>;
+});
 
 /** All the details: photo, bio, badge and accounts. */
-export const Full: Story = {
+export const Full = meta.story({
   args: {
     name: "Jean Dupont",
     role: "Senior Developer @ Company",
@@ -30,28 +27,28 @@ export const Full: Story = {
       { platform: "LinkedIn", handle: "in/jeandupont" },
     ],
   },
-};
+});
 
 /** Only the name and the role. */
-export const Minimal: Story = {
+export const Minimal = meta.story({
   args: {
     name: "Marie Martin",
     role: "Tech Lead",
   },
-};
+});
 
 /** With a photo and a short bio. */
-export const WithAvatar: Story = {
+export const WithAvatar = meta.story({
   args: {
     name: "Pierre Durand",
     role: "Full Stack Developer",
     avatarUrl: "avatar.svg",
     bio: "Building great products with great people.",
   },
-};
+});
 
 /** With the accounts to follow. */
-export const WithSocials: Story = {
+export const WithSocials = meta.story({
   args: {
     name: "Sophie Bernard",
     role: "DevRel Engineer",
@@ -60,10 +57,10 @@ export const WithSocials: Story = {
       { platform: "YouTube", handle: "SophieCodes" },
     ],
   },
-};
+});
 
 /** The logo goes in the top right corner. */
-export const WithLogo: Story = {
+export const WithLogo = meta.story({
   args: {
     name: "Jean Dupont",
     role: "Senior Developer @ Company",
@@ -76,4 +73,4 @@ export const WithLogo: Story = {
       { platform: "GitHub", handle: "jeandupont" },
     ],
   },
-};
+});

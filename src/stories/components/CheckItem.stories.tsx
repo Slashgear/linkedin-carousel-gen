@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { CheckItem, Slide } from "../../slides/components";
 
 /**
@@ -6,7 +6,7 @@ import { CheckItem, Slide } from "../../slides/components";
  *
  * - **Use it** by three to six, one below the other. For a whole slide, `ChecklistSlide` does it for you.
  */
-const meta: Meta<typeof CheckItem> = {
+const meta = preview.meta({
   title: "Components/CheckItem",
   component: CheckItem,
   decorators: [
@@ -16,13 +16,12 @@ const meta: Meta<typeof CheckItem> = {
       </Slide>
     ),
   ],
-};
-
-export default meta;
-type Story = StoryObj<typeof CheckItem>;
+});
 
 /** A short sentence. */
-export const Default: Story = { args: { children: "Write tests first" } };
+export const Default = meta.story({ args: { children: "Write tests first" } });
 
 /** `highlight` colors the important word. */
-export const WithHighlight: Story = { args: { children: "Write tests first", highlight: "tests" } };
+export const WithHighlight = meta.story({
+  args: { children: "Write tests first", highlight: "tests" },
+});

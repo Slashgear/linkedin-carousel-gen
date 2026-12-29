@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import type { ComponentProps } from "react";
 import { Badge, FadedImage, Slide, Title } from "../../slides/components";
 import type { Theme } from "../../theme";
@@ -9,7 +9,7 @@ import type { Theme } from "../../theme";
  * - **Use it** for a cover with a photo, with the text below or at the bottom.
  * - **Image:** at least 1080px wide. Its sides are cropped if it is wider than its frame.
  */
-const meta: Meta<ComponentProps<typeof FadedImage> & { theme?: Theme }> = {
+const meta = preview.type<{ args: ComponentProps<typeof FadedImage> & { theme?: Theme } }>().meta({
   title: "Components/FadedImage",
   component: FadedImage,
   args: { imageUrl: "photo.svg" },
@@ -23,16 +23,13 @@ const meta: Meta<ComponentProps<typeof FadedImage> & { theme?: Theme }> = {
       <Title theme={theme}>{"A photo that fades into the *background*"}</Title>
     </Slide>
   ),
-};
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 /** On the whole slide, behind the text. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** `height` limits the image to the top of the slide. */
-export const TopHalf: Story = { args: { height: "60%" } };
+export const TopHalf = meta.story({ args: { height: "60%" } });
 
 /** `fadeStart={100}` keeps a sharp edge. */
-export const WithoutFade: Story = { args: { height: "60%", fadeStart: 100 } };
+export const WithoutFade = meta.story({ args: { height: "60%", fadeStart: 100 } });

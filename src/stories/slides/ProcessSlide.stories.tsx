@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { ProcessSlide } from "../../slides/generic";
 
 /**
@@ -7,16 +7,13 @@ import { ProcessSlide } from "../../slides/generic";
  * - **Use it** when the order matters. If it doesn't, prefer `ListSlide` or `SolutionSlide`.
  * - **Length:** three to five steps. Start each one with a verb.
  */
-const meta: Meta<typeof ProcessSlide> = {
+const meta = preview.meta({
   title: "Slides/ProcessSlide",
   component: ProcessSlide,
-};
-
-export default meta;
-type Story = StoryObj<typeof ProcessSlide>;
+});
 
 /** Each step has a number, a title and a description. */
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     title: "Notre processus",
     badge: "MÉTHODE",
@@ -27,10 +24,10 @@ export const Default: Story = {
       { title: "Livraison", description: "Déployer et itérer" },
     ],
   },
-};
+});
 
 /** `icon` replaces the number with an emoji or a character. */
-export const WithIcons: Story = {
+export const WithIcons = meta.story({
   args: {
     title: "Comment ça marche",
     steps: [
@@ -39,13 +36,13 @@ export const WithIcons: Story = {
       { title: "Lancez", description: "Commencez à utiliser", icon: "🚀" },
     ],
   },
-};
+});
 
 /** Only the titles, for steps that explain themselves. */
-export const Simple: Story = {
+export const Simple = meta.story({
   args: {
     title: "Les étapes",
     badge: "GUIDE",
     steps: [{ title: "Étape 1" }, { title: "Étape 2" }, { title: "Étape 3" }],
   },
-};
+});

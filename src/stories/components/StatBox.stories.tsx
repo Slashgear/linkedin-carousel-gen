@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { Slide, StatBox } from "../../slides/components";
 
 /**
@@ -6,9 +6,10 @@ import { Slide, StatBox } from "../../slides/components";
  *
  * - **Use it** by two or three, side by side. For figures with a sentence, prefer `KeyValueRow`.
  */
-const meta: Meta<typeof StatBox> = {
+const meta = preview.meta({
   title: "Components/StatBox",
   component: StatBox,
+  args: { value: "50+", label: "Participants" },
   decorators: [
     (Story, { args }) => (
       <Slide theme={args.theme} style={{ justifyContent: "center" }}>
@@ -18,20 +19,17 @@ const meta: Meta<typeof StatBox> = {
       </Slide>
     ),
   ],
-};
-
-export default meta;
-type Story = StoryObj<typeof StatBox>;
+});
 
 /** A figure and its label. */
-export const Default: Story = { args: { value: "50+", label: "Participants" } };
+export const Default = meta.story();
 
 /** Several boxes in a flex container. */
-export const SideBySide: Story = {
+export const SideBySide = meta.story({
   render: ({ theme }) => (
     <>
       <StatBox theme={theme} value="50+" label="Participants" />
       <StatBox theme={theme} value="12" label="Meetups a year" />
     </>
   ),
-};
+});

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { CTABox, Slide } from "../../slides/components";
 
 /**
@@ -6,7 +6,7 @@ import { CTABox, Slide } from "../../slides/components";
  *
  * - **Use it** on the last slide. The link is not clickable in the PDF: put it in the text of the post too.
  */
-const meta: Meta<typeof CTABox> = {
+const meta = preview.meta({
   title: "Components/CTABox",
   component: CTABox,
   decorators: [
@@ -16,10 +16,7 @@ const meta: Meta<typeof CTABox> = {
       </Slide>
     ),
   ],
-};
-
-export default meta;
-type Story = StoryObj<typeof CTABox>;
+});
 
 /** An action and a short link. */
-export const Default: Story = { args: { title: "Learn more", url: "example.com" } };
+export const Default = meta.story({ args: { title: "Learn more", url: "example.com" } });

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { Pagination, Slide } from "../../slides/components";
 
 /**
@@ -7,7 +7,7 @@ import { Pagination, Slide } from "../../slides/components";
  * - **Use it** alone to place it where you want. For the bottom of the slide, prefer `Footer`.
  * - **Length:** up to about ten slides. More dots are hard to count.
  */
-const meta: Meta<typeof Pagination> = {
+const meta = preview.meta({
   title: "Components/Pagination",
   component: Pagination,
   args: { current: 2, total: 5 },
@@ -22,16 +22,13 @@ const meta: Meta<typeof Pagination> = {
       </Slide>
     ),
   ],
-};
-
-export default meta;
-type Story = StoryObj<typeof Pagination>;
+});
 
 /** The dot of the current slide is longer. */
-export const Default: Story = {};
+export const Default = meta.story();
 
 /** Positions start from 1. */
-export const FirstSlide: Story = { args: { current: 1 } };
+export const FirstSlide = meta.story({ args: { current: 1 } });
 
 /** With twelve slides. */
-export const ManySlides: Story = { args: { current: 7, total: 12 } };
+export const ManySlides = meta.story({ args: { current: 7, total: 12 } });

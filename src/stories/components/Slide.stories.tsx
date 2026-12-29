@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { Badge, Footer, Slide, Subtitle, Title } from "../../slides/components";
 
 /**
@@ -7,16 +7,15 @@ import { Badge, Footer, Slide, Subtitle, Title } from "../../slides/components";
  * - **Use it** when no ready-made slide fits, with the other components inside.
  * - **Layout:** the content goes from top to bottom. Change it with `style`, like any flex container.
  */
-const meta: Meta<typeof Slide> = {
+const meta = preview.meta({
   title: "Components/Slide",
   component: Slide,
-};
-
-export default meta;
-type Story = StoryObj<typeof Slide>;
+  // Each story sets its content in `render`
+  args: { children: null },
+});
 
 /** A title at the top and a footer at the bottom. */
-export const Default: Story = {
+export const Default = meta.story({
   render: ({ theme }) => (
     <Slide theme={theme}>
       <Title theme={theme}>{"Start from an *empty* slide"}</Title>
@@ -26,10 +25,10 @@ export const Default: Story = {
       </Footer>
     </Slide>
   ),
-};
+});
 
 /** `style` centers the content. */
-export const Centered: Story = {
+export const Centered = meta.story({
   render: ({ theme }) => (
     <Slide theme={theme} style={{ alignItems: "center", justifyContent: "center" }}>
       <Badge theme={theme}>MAY 12</Badge>
@@ -38,4 +37,4 @@ export const Centered: Story = {
       </Title>
     </Slide>
   ),
-};
+});

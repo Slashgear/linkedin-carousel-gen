@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { Slide, Title, Subtitle, Badge, StatBox, CTABox } from "../../slides/components";
 import { greenTheme } from "../../theme";
 import { GalleryPreview } from "../decorators";
@@ -119,7 +119,7 @@ function ProductLaunchCarouselGallery() {
   );
 }
 
-const meta: Meta<typeof ProductLaunchCarouselGallery> = {
+const meta = preview.meta({
   title: "Galleries/Product Launch Carousel",
   component: ProductLaunchCarouselGallery,
   // The texts around the slides are dark
@@ -127,10 +127,9 @@ const meta: Meta<typeof ProductLaunchCarouselGallery> = {
   parameters: {
     layout: "padded",
     slidePreview: false,
+    // Their code is in examples/
+    docs: { canvas: { sourceState: "none" } },
   },
-};
+});
 
-export default meta;
-type Story = StoryObj<typeof ProductLaunchCarouselGallery>;
-
-export const Default: Story = {};
+export const Default = meta.story();

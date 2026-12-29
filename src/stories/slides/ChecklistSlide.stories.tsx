@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { ChecklistSlide } from "../../slides/generic";
 
 /**
@@ -7,16 +7,13 @@ import { ChecklistSlide } from "../../slides/generic";
  * - **Use it** for what is included, for requirements or for progress. For tips, prefer `ListSlide`.
  * - **Length:** three to six items, on one line each.
  */
-const meta: Meta<typeof ChecklistSlide> = {
+const meta = preview.meta({
   title: "Slides/ChecklistSlide",
   component: ChecklistSlide,
-};
-
-export default meta;
-type Story = StoryObj<typeof ChecklistSlide>;
+});
 
 /** All the items are checked by default. */
-export const AllChecked: Story = {
+export const AllChecked = meta.story({
   args: {
     title: "Le CFP LyonJS, c'est :",
     badge: "CHECKLIST",
@@ -27,10 +24,10 @@ export const AllChecked: Story = {
       { text: "JS/TS et écosystème web", highlight: "JS/TS" },
     ],
   },
-};
+});
 
 /** `checked: false` dims an item and empties its circle. */
-export const PartiallyChecked: Story = {
+export const PartiallyChecked = meta.story({
   args: {
     title: "Votre progression",
     items: [
@@ -40,10 +37,10 @@ export const PartiallyChecked: Story = {
       { text: "Déployer en production", checked: false },
     ],
   },
-};
+});
 
 /** `highlight` colors the important word of each item. */
-export const WithHighlights: Story = {
+export const WithHighlights = meta.story({
   args: {
     title: "Ce qu'on offre",
     badge: "AVANTAGES",
@@ -53,10 +50,10 @@ export const WithHighlights: Story = {
       { text: "Formation personnalisée", highlight: "personnalisée" },
     ],
   },
-};
+});
 
 /** The logo goes in the top right corner. */
-export const WithLogo: Story = {
+export const WithLogo = meta.story({
   args: {
     title: "Le CFP LyonJS, c'est :",
     badge: "CHECKLIST",
@@ -68,4 +65,4 @@ export const WithLogo: Story = {
       { text: "JS/TS et écosystème web", highlight: "JS/TS" },
     ],
   },
-};
+});

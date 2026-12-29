@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { ProblemSlide } from "../../slides/generic";
 
 /**
@@ -7,16 +7,13 @@ import { ProblemSlide } from "../../slides/generic";
  * - **Use it** just before a `SolutionSlide`. For neutral points, prefer `ListSlide`.
  * - **Length:** three or four short problems. Up to six fit if they stay on one line.
  */
-const meta: Meta<typeof ProblemSlide> = {
+const meta = preview.meta({
   title: "Slides/ProblemSlide",
   component: ProblemSlide,
-};
-
-export default meta;
-type Story = StoryObj<typeof ProblemSlide>;
+});
 
 /** Each problem has a cross by default. */
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     title: "Les problèmes courants",
     badge: "PROBLÈME",
@@ -26,10 +23,10 @@ export const Default: Story = {
       { text: "Tests difficiles à maintenir" },
     ],
   },
-};
+});
 
 /** `icon` replaces the cross with an emoji or a character. */
-export const WithCustomIcons: Story = {
+export const WithCustomIcons = meta.story({
   args: {
     title: "Ce qui ne fonctionne pas",
     problems: [
@@ -38,13 +35,13 @@ export const WithCustomIcons: Story = {
       { text: "Deadlines irréalistes", icon: "📅" },
     ],
   },
-};
+});
 
 /** One strong problem can be enough. */
-export const SingleProblem: Story = {
+export const SingleProblem = meta.story({
   args: {
     title: "Le problème principal",
     badge: "FOCUS",
     problems: [{ text: "Le code legacy ralentit toute l'équipe", icon: "🐌" }],
   },
-};
+});

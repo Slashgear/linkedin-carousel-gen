@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { CTASlide } from "../../slides/generic";
 
 /**
@@ -7,16 +7,13 @@ import { CTASlide } from "../../slides/generic";
  * - **Use it** once, as the last slide, with a single action.
  * - **Link:** it is not clickable in the PDF. Keep it short enough to type, and put it in the text of the post too.
  */
-const meta: Meta<typeof CTASlide> = {
+const meta = preview.meta({
   title: "Slides/CTASlide",
   component: CTASlide,
-};
-
-export default meta;
-type Story = StoryObj<typeof CTASlide>;
+});
 
 /** A title, a subtitle and the link. */
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     title: "Prêt à partager votre passion ?",
     subtitle: "Soumettez votre talk dès maintenant",
@@ -24,10 +21,10 @@ export const Default: Story = {
     ctaUrl: "conference-hall.io/lyon-js",
     icon: "JS",
   },
-};
+});
 
 /** A badge adds a detail, such as "FREE". */
-export const WithBadge: Story = {
+export const WithBadge = meta.story({
   args: {
     title: "Rejoignez-nous !",
     subtitle: "Plus de 1000 développeurs nous font confiance",
@@ -35,19 +32,19 @@ export const WithBadge: Story = {
     ctaUrl: "example.com/signup",
     badge: "GRATUIT",
   },
-};
+});
 
 /** Only the required props. */
-export const Minimal: Story = {
+export const Minimal = meta.story({
   args: {
     title: "En savoir plus",
     ctaLabel: "Visitez notre site",
     ctaUrl: "example.com",
   },
-};
+});
 
 /** `icon` shows a large emoji above the title. */
-export const WithEmoji: Story = {
+export const WithEmoji = meta.story({
   args: {
     title: "Prêt pour l'aventure ?",
     subtitle: "Lancez-vous dès aujourd'hui",
@@ -55,10 +52,10 @@ export const WithEmoji: Story = {
     ctaUrl: "signup.example.com",
     icon: "🚀",
   },
-};
+});
 
 /** The logo goes in the top right corner. */
-export const WithLogo: Story = {
+export const WithLogo = meta.story({
   args: {
     title: "Prêt à partager votre passion ?",
     subtitle: "Soumettez votre talk dès maintenant",
@@ -67,4 +64,4 @@ export const WithLogo: Story = {
     badge: "CALL FOR SPEAKERS",
     logoUrl: "logo.svg",
   },
-};
+});

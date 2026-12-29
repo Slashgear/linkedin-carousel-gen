@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { Slide, Subtitle, Title } from "../../slides/components";
 
 /**
@@ -6,7 +6,7 @@ import { Slide, Subtitle, Title } from "../../slides/components";
  *
  * - **Use it** below a `Title`, to add one sentence of context.
  */
-const meta: Meta<typeof Subtitle> = {
+const meta = preview.meta({
   title: "Components/Subtitle",
   component: Subtitle,
   decorators: [
@@ -17,10 +17,7 @@ const meta: Meta<typeof Subtitle> = {
       </Slide>
     ),
   ],
-};
-
-export default meta;
-type Story = StoryObj<typeof Subtitle>;
+});
 
 /** One line below the title. */
-export const Default: Story = { args: { children: "Simple habits for developers" } };
+export const Default = meta.story({ args: { children: "Simple habits for developers" } });
