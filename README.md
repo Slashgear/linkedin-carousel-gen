@@ -29,6 +29,22 @@ Requires [Bun](https://bun.sh) 1.5 or newer (run `bun upgrade` to update).
 bun install
 ```
 
+## Use as a package
+
+The package works with Node.js 20.11 or newer and with Bun. It is published on GitHub Packages, so [set up the registry and a token](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry) before you install `@slashgear/linkedin-carousel-gen`.
+
+```tsx
+import { writeFile } from "node:fs/promises";
+import { renderSlidesToPdf } from "@slashgear/linkedin-carousel-gen/render";
+import { CoverSlide } from "@slashgear/linkedin-carousel-gen/slides";
+import { blueTheme } from "@slashgear/linkedin-carousel-gen/theme";
+
+await writeFile(
+  "carousel.pdf",
+  await renderSlidesToPdf([<CoverSlide theme={blueTheme} title="Hello" />]),
+);
+```
+
 ## Usage
 
 ### Generate PDF
@@ -138,6 +154,8 @@ bun run generate     # Generate carousel PDF
 bun run storybook    # Start Storybook dev server
 bun run build-storybook  # Build static Storybook
 bun run test         # Run the tests in tests/
+bun run test:package # Install the built package in an empty project, run it with Node and Bun
+bun run build        # Build the npm package into dist/
 bun run typecheck    # Type check with bun check
 bun run lint         # Lint with bun lint
 bun run format       # Format code with bun fmt
