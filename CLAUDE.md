@@ -16,6 +16,8 @@ bun run generate     # Generate carousel PDF from index.ts
 bun run storybook    # Start Storybook dev server
 bun run build-storybook  # Build static Storybook
 bun run test         # Run the tests in tests/
+bun run test:package # Install the built package in an empty project, run it with Node and Bun
+bun run build        # Build the npm package into dist/
 bun run typecheck    # Type check with bun check
 bun run lint         # Lint with bun lint
 bun run format       # Format code with bun fmt

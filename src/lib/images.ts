@@ -1,7 +1,8 @@
 import { readFileSync, existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const ASSETS_DIR = resolve(import.meta.dir, "../../assets");
+const ASSETS_DIR = resolve(import.meta.dirname, "../../assets");
 
 /**
  * Load an image file and convert it to a base64 data URL
@@ -13,9 +14,8 @@ export async function loadImageAsDataUrl(imagePath: string): Promise<string> {
     throw new Error(`Image not found: ${fullPath}`);
   }
 
-  const file = Bun.file(fullPath);
-  const buffer = await file.arrayBuffer();
-  const base64 = Buffer.from(buffer).toString("base64");
+  const buffer = await readFile(fullPath);
+  const base64 = buffer.toString("base64");
 
   // Determine MIME type from extension
   const ext = fullPath.split(".").pop()?.toLowerCase();
