@@ -3,18 +3,29 @@ import type { Theme } from "../../theme";
 import { defaultTheme } from "../../theme";
 
 export interface QuoteSlideProps {
+  /** Text of the quote */
   quote: string;
+  /** Name of the author */
   author: string;
+  /** Job or company of the author */
   role?: string;
+  /** Photo of the author, as a data URL */
   avatarUrl?: string;
+  /** Label at the top */
   badge?: string;
+  /** Image behind the slide, as a data URL */
   backgroundImage?: string;
+  /** Logo in the top right corner, as a data URL */
   logoUrl?: string;
+  /** Height of the logo, in pixels */
   logoSize?: number;
+  /** Colors, fonts and spacing */
   theme?: Theme;
+  /** Styles added to the slide, which override the ones of the theme */
   style?: CSSProperties;
 }
 
+/** Quote with its author */
 export function QuoteSlide({
   quote,
   author,

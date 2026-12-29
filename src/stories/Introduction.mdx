@@ -4,64 +4,21 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # LinkedIn Carousel Generator
 
-A React + Satori-based tool for generating LinkedIn carousel posts as PDFs.
+Write your LinkedIn carousels as React components, and export them as PDFs.
 
-## Features
+## Where to Start
 
-- **Theme System**: 7 built-in themes (dark, light, blue, green, red, purple, orange)
-- **12 Generic Slides**: Reusable slide components for common carousel patterns
-- **Satori Compatible**: All components use flexbox-only CSS for Satori compatibility
+- **Guides / Getting Started** - Generate your first carousel, with Node.js or Bun
+- **Guides / Your Brand from A to Z** - Your colors, font, logo and photos, until the publication on LinkedIn
+- **Guides / Usage** and **Themes** - Every feature in detail
 
-## Quick Start
+## What Is in This Storybook
 
-```tsx
-import { CoverSlide } from "./src/slides/generic";
-import { lightTheme } from "./src/theme";
+- **Slides** - 12 ready-made slides. Open **Docs** to see their props, or a story to change them live
+- **Components** - Pieces to compose your own slides: titles, footers, rows, images
+- **Galleries** - Complete carousels, with their PDF
+- **Theme** - The 7 built-in themes
 
-<CoverSlide
-  theme={lightTheme}
-  title="My Amazing Title"
-  badge="TIPS"
-  subtitle="A subtitle for context"
-/>;
-```
+Slides look the same in the PDF, except for emojis: the PDF uses the [Twemoji](https://github.com/jdecked/twemoji) images, and Storybook the ones of your system.
 
-## Available Themes
-
-- **darkTheme** - Dark background with yellow accent (default)
-- **lightTheme** - Light background with blue accent
-- **blueTheme** - Dark blue background with bright blue accent
-- **greenTheme** - Dark green background with emerald accent
-- **redTheme** - Dark background with red accent
-- **purpleTheme** - Dark purple background with violet accent
-- **orangeTheme** - Dark background with orange accent
-
-## Available Slides
-
-1. **CoverSlide** - Hook/title slide with optional background image
-2. **ProblemSlide** - List of pain points with icons
-3. **SolutionSlide** - Features with vertical/grid layout
-4. **ListSlide** - Numbered or bulleted list
-5. **QuoteSlide** - Citation with author avatar
-6. **StatsSlide** - Metrics in row or grid layout
-7. **ComparisonSlide** - Before/after or VS comparison
-8. **ProcessSlide** - Steps with visual connectors
-9. **ChecklistSlide** - Styled checklist
-10. **CTASlide** - Call-to-action finale
-11. **ImageTextSlide** - Full image with text overlay
-12. **ProfileSlide** - Author profile card
-
-## Base Components
-
-For your own layouts, under **Components** in the sidebar:
-
-- **Title** - Heading, with `*passages*` to color
-- **Pagination** - Progress dots
-- **Footer** - Logo, text and pagination at the bottom of a slide
-- **IconRow** - Icon with a title and a description
-- **KeyValueRow** - Key figure or date with its text
-- **FadedImage** - Image that fades into the background
-
-## Output
-
-Generated PDFs are stored in `out/`. Slides are 1080x1080px (LinkedIn carousel format).
+The code is on [GitHub](https://github.com/Slashgear/linkedin-carousel-gen), and the package on [npm](https://www.npmjs.com/package/@slashgear/linkedin-carousel-gen).

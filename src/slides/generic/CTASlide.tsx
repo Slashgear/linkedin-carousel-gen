@@ -4,19 +4,31 @@ import { defaultTheme } from "../../theme";
 import { highlightText } from "../highlight";
 
 export interface CTASlideProps {
+  /** Title. Put passages between asterisks to color them: `a *word*` */
   title: string;
+  /** Text below the title */
   subtitle?: string;
+  /** Text above the link */
   ctaLabel: string;
+  /** Link to display. It is not clickable in the PDF */
   ctaUrl: string;
+  /** Large emoji or character above the title */
   icon?: string;
+  /** Label above the title */
   badge?: string;
+  /** Image behind the slide, as a data URL */
   backgroundImage?: string;
+  /** Logo in the top right corner, as a data URL */
   logoUrl?: string;
+  /** Height of the logo, in pixels */
   logoSize?: number;
+  /** Colors, fonts and spacing */
   theme?: Theme;
+  /** Styles added to the slide, which override the ones of the theme */
   style?: CSSProperties;
 }
 
+/** Last slide, which tells people what to do next */
 export function CTASlide({
   title,
   subtitle,

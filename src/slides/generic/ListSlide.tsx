@@ -4,21 +4,32 @@ import { defaultTheme } from "../../theme";
 import { highlightText } from "../highlight";
 
 export interface ListItem {
+  /** Text of the row */
   text: string;
+  /** Part of the text to color: only its first occurrence */
   highlight?: string;
 }
 
 export interface ListSlideProps {
+  /** Title. Put passages between asterisks to color them: `a *word*` */
   title: string;
+  /** One row per item: `text`, and `highlight` (part of the text to color) */
   items: ListItem[];
+  /** Label above the title */
   badge?: string;
+  /** Numbers, or bullets if false */
   numbered?: boolean;
+  /** Logo in the top right corner, as a data URL */
   logoUrl?: string;
+  /** Height of the logo, in pixels */
   logoSize?: number;
+  /** Colors, fonts and spacing */
   theme?: Theme;
+  /** Styles added to the slide, which override the ones of the theme */
   style?: CSSProperties;
 }
 
+/** Numbered or bulleted list */
 export function ListSlide({
   title,
   items,

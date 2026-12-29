@@ -4,18 +4,29 @@ import { defaultTheme } from "../../theme";
 import { highlightText } from "../highlight";
 
 export interface ImageTextSlideProps {
+  /** Title. Put passages between asterisks to color them: `a *word*` */
   title: string;
+  /** Text below the title */
   subtitle?: string;
+  /** Image that fills the slide, as a data URL */
   imageUrl: string;
+  /** Label above the title */
   badge?: string;
+  /** Vertical position of the text */
   position?: "top" | "center" | "bottom";
+  /** Dark background behind the text */
   overlay?: boolean;
+  /** Logo in the top right corner, as a data URL */
   logoUrl?: string;
+  /** Height of the logo, in pixels */
   logoSize?: number;
+  /** Colors, fonts and spacing */
   theme?: Theme;
+  /** Styles added to the slide, which override the ones of the theme */
   style?: CSSProperties;
 }
 
+/** Image that fills the slide, with a text over it */
 export function ImageTextSlide({
   title,
   subtitle,
