@@ -15,7 +15,7 @@ import {
   redTheme, // Red accent on dark
   purpleTheme, // Violet accent on purple
   orangeTheme, // Orange accent on dark
-} from "./src/theme";
+} from "@slashgear/linkedin-carousel-gen/theme";
 ```
 
 ### Theme Preview
@@ -35,8 +35,8 @@ import {
 Pass the theme prop to any slide component:
 
 ```tsx
-import { CoverSlide } from "./src/slides/generic";
-import { blueTheme } from "./src/theme";
+import { CoverSlide } from "@slashgear/linkedin-carousel-gen/slides";
+import { blueTheme } from "@slashgear/linkedin-carousel-gen/theme";
 
 <CoverSlide theme={blueTheme} title="My Professional Title" badge="TIPS" />;
 ```
@@ -84,7 +84,7 @@ interface Theme {
 ### Option 1: Extend a preset
 
 ```tsx
-import { darkTheme, type Theme } from "./src/theme";
+import { darkTheme, type Theme } from "@slashgear/linkedin-carousel-gen/theme";
 
 const myTheme: Theme = {
   ...darkTheme,
@@ -100,7 +100,7 @@ const myTheme: Theme = {
 ### Option 2: Create from scratch
 
 ```tsx
-import { typography, spacing, radii, type Theme } from "./src/theme";
+import { typography, spacing, radii, type Theme } from "@slashgear/linkedin-carousel-gen/theme";
 
 const customTheme: Theme = {
   name: "custom",
@@ -122,7 +122,7 @@ const customTheme: Theme = {
 ### Option 3: Override typography/spacing
 
 ```tsx
-import { darkTheme, type Theme } from "./src/theme";
+import { darkTheme, type Theme } from "@slashgear/linkedin-carousel-gen/theme";
 
 const compactTheme: Theme = {
   ...darkTheme,
@@ -145,8 +145,8 @@ Only Inter (400 and 700) is included. To use another font, set it in the theme a
 
 ```tsx
 import { readFile } from "node:fs/promises";
-import { renderSlidesToPdf } from "./src/lib/render";
-import { darkTheme, type Theme } from "./src/theme";
+import { renderSlidesToPdf } from "@slashgear/linkedin-carousel-gen/render";
+import { darkTheme, type Theme } from "@slashgear/linkedin-carousel-gen/theme";
 
 const myTheme: Theme = {
   ...darkTheme,
@@ -164,7 +164,7 @@ const pdf = await renderSlidesToPdf(slides, {
 - TTF, OTF, WOFF and WOFF2 files work. Variable fonts are rendered with their default weight only, so use static files.
 - To use the font in titles and key figures only, set `headingFontFamily` in the theme instead of `fontFamily`.
 - If a slide uses a font that isn't loaded, a warning is logged and another font is used.
-- Storybook runs in the browser: declare the font with `@font-face` in `.storybook/preview.css` to see it there.
+- If you run Storybook from the repository, declare the font with `@font-face` in `.storybook/preview.css` to see it there.
 
 ## Default Theme
 
@@ -172,46 +172,22 @@ If no theme is passed, components use `darkTheme`:
 
 ```tsx
 // These are equivalent:
-<CoverSlide title="Hello" />
-<CoverSlide title="Hello" theme={darkTheme} />
+const implicit = <CoverSlide title="Hello" />;
+const explicit = <CoverSlide title="Hello" theme={darkTheme} />;
 ```
 
 ## Theme Context
 
-For applications rendering multiple slides, use `ThemeProvider` to avoid passing the theme to each component:
+Pass the `theme` prop to each slide and component. They don't read `ThemeProvider`, and React context doesn't work in PDF and PNG files: there, `ThemeProvider` has no effect and `useTheme` fails.
 
-```tsx
-import { ThemeProvider, blueTheme } from "./src/theme";
-import { CoverSlide, ListSlide, CTASlide } from "./src/slides/generic";
-
-function MyCarousel() {
-  return (
-    <ThemeProvider theme={blueTheme}>
-      <CoverSlide title="Welcome" />
-      <ListSlide title="Key Points" items={["One", "Two", "Three"]} />
-      <CTASlide title="Get Started" buttonText="Learn More" />
-    </ThemeProvider>
-  );
-}
-```
-
-Access the current theme in custom components with `useTheme`:
-
-```tsx
-import { useTheme } from "./src/theme";
-
-function CustomComponent() {
-  const theme = useTheme();
-  return <div style={{ color: theme.colors.accent }}>Accent colored text</div>;
-}
-```
+`ThemeProvider` and `useTheme` are only useful in the browser, for your own components in Storybook or in an application.
 
 ## Backward Compatibility
 
 The legacy `colors` object is still exported for existing code:
 
 ```tsx
-import { colors } from "./src/slides/components";
+import { colors } from "@slashgear/linkedin-carousel-gen/components";
 // colors === darkTheme.colors
 ```
 
@@ -220,4 +196,4 @@ import { colors } from "./src/slides/components";
 1. **Consistency** - Use one theme per carousel
 2. **Contrast** - Ensure text is readable against backgrounds
 3. **Accent sparingly** - Use accent color for emphasis, not everywhere
-4. **Test in Storybook** - Preview themes with `bun run storybook`
+4. **Test in Storybook** - Preview themes in [Storybook](https://slashgear.github.io/linkedin-carousel-gen/)
