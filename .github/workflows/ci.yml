@@ -37,6 +37,14 @@ jobs:
       - name: Test
         run: bun run test
 
+      - name: Upload the slides that changed
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-diffs
+          path: out/visual-diffs
+          if-no-files-found: ignore
+
       - name: Build Storybook
         run: bun run build-storybook
 
