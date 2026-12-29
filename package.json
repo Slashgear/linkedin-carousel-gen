@@ -16,11 +16,15 @@
     "type": "git",
     "url": "git+https://github.com/Slashgear/linkedin-carousel-gen.git"
   },
+  "bin": {
+    "linkedin-carousel-gen": "dist/cli.js"
+  },
   "files": [
     "dist",
     "!dist/**/*.aot.ts",
     "assets/fonts/*.ttf",
-    "assets/placeholders"
+    "assets/placeholders",
+    "template"
   ],
   "type": "module",
   "exports": {
@@ -51,7 +55,7 @@
   },
   "scripts": {
     "generate": "bun run index.tsx",
-    "build": "rm -rf dist && bun build src/lib/render.tsx src/lib/images.ts src/slides/components.tsx src/slides/generic/index.ts src/theme/index.ts --root src --outdir dist --target node --packages external --splitting --dts",
+    "build": "rm -rf dist && bun build src/cli.ts src/lib/render.tsx src/lib/images.ts src/slides/components.tsx src/slides/generic/index.ts src/theme/index.ts --root src --outdir dist --target node --packages external --splitting --dts",
     "prepack": "bun run build",
     "test": "bun test",
     "test:update": "UPDATE_SNAPSHOTS=1 bun test tests/visual.test.tsx",

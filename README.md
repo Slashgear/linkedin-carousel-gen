@@ -29,38 +29,14 @@ You need [Node.js](https://nodejs.org) 24 or newer, or [Bun](https://bun.sh). Fo
 
 **1. Create a project**
 
-With Node.js:
-
 ```bash
-mkdir my-carousel && cd my-carousel
-npm init -y
-npm pkg set type=module
-npm install @slashgear/linkedin-carousel-gen react
-npm install --save-dev tsx @types/node
+npx @slashgear/linkedin-carousel-gen my-carousel         # Node.js
+bunx --bun @slashgear/linkedin-carousel-gen my-carousel  # Bun
 ```
 
-With Bun:
+It installs the package and generates a first `carousel.pdf`.
 
-```bash
-mkdir my-carousel && cd my-carousel
-bun add @slashgear/linkedin-carousel-gen react
-bun add --dev @types/node
-```
-
-**2. Add a `tsconfig.json`**, for JSX and your editor
-
-```json
-{
-  "compilerOptions": {
-    "module": "nodenext",
-    "jsx": "react-jsx",
-    "types": ["node"],
-    "strict": true
-  }
-}
-```
-
-**3. Write your slides in `carousel.tsx`**
+**2. Change your slides in `carousel.tsx`**
 
 ```tsx
 import { writeFile } from "node:fs/promises";
@@ -85,14 +61,39 @@ const slides = [
 await writeFile("carousel.pdf", await renderSlidesToPdf(slides, { lang: "en" }));
 ```
 
-**4. Generate the PDF**
+**3. Generate the PDF again**
 
 ```bash
-npx tsx carousel.tsx  # Node.js
-bun carousel.tsx      # Bun
+cd my-carousel
+npm run generate  # or: bun run generate
 ```
 
 Then create a post on LinkedIn and add `carousel.pdf` [as a document](https://www.linkedin.com/help/linkedin/answer/97459).
+
+<details>
+<summary>Add it to an existing project</summary>
+
+```bash
+npm install @slashgear/linkedin-carousel-gen react
+npm install --save-dev tsx @types/node
+```
+
+The `package.json` needs `"type": "module"`, and the `tsconfig.json` needs these options:
+
+```json
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "jsx": "react-jsx",
+    "types": ["node"],
+    "strict": true
+  }
+}
+```
+
+Then run your file with `npx tsx carousel.tsx`, or `bun carousel.tsx` with Bun, which doesn't need `tsx`.
+
+</details>
 
 **Next:** make it yours with [your colors, font, logo and photos](docs/YOUR_BRAND.md), or browse all the slides in [Storybook](https://slashgear.github.io/linkedin-carousel-gen/).
 

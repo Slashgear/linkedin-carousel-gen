@@ -38,6 +38,7 @@ bun run format:check # Check formatting without writing
 - `src/lib/tagged-pdf.ts`, `src/lib/invisible-font.ts` - Invisible text and tags of the PDF
 - `src/lib/images.ts` - Image loading utilities for Satori
 - `src/lib/emoji.ts` - Emoji images (Twemoji)
+- `src/cli.ts` - `npx` command that creates a project from `template/`
 - `index.tsx` - Entry point, defines which slides to render
 
 ### Theme System
