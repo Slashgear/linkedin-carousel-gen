@@ -5,6 +5,7 @@ import { PDFDocument } from "pdf-lib";
 import type { ReactNode } from "react";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { loadEmoji } from "./emoji";
 
 const FONTS_DIR = resolve(import.meta.dirname, "../../assets/fonts");
 const SLIDE_WIDTH = 1080;
@@ -68,16 +69,32 @@ function warnIfFontIsMissing(fontFamily: unknown, fonts: Font[]) {
   );
 }
 
+const missingCharacters = new Set<string>();
+
+// Called by Satori for the characters that no loaded font has
+async function loadMissingCharacter(language: string, text: string) {
+  const emoji = language === "emoji" ? await loadEmoji(text) : null;
+  if (emoji) return emoji;
+
+  if (!missingCharacters.has(text)) {
+    missingCharacters.add(text);
+    console.warn(`No loaded font can display "${text}". Pass one that can in the "fonts" option.`);
+  }
+  return [];
+}
+
 export async function renderSlideToSvg(
   element: ReactNode,
   options: SvgOptions = {},
 ): Promise<string> {
   const fonts = [...(await loadInter()), ...(options.fonts ?? [])];
 
-  return satori(element, {
+  // With `loadAdditionalAsset`, Satori fails on null and undefined
+  return satori(element ?? "", {
     width: SLIDE_WIDTH,
     height: SLIDE_HEIGHT,
     fonts,
+    loadAdditionalAsset: loadMissingCharacter,
     onNodeDetected: (node) => warnIfFontIsMissing(node.props?.style?.fontFamily, fonts),
   });
 }

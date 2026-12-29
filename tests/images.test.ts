@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import {
@@ -34,6 +34,24 @@ for (const [name, load] of Object.entries(loaders)) {
 
     test("loads a path relative to assets/", async () => {
       expect(await load("placeholders/logo.svg")).toBe(logoDataUrl);
+    });
+
+    test("loads a path relative to the current directory first", async () => {
+      const cwd = process.cwd();
+      mkdirSync(join(dir, "placeholders"), { recursive: true });
+      writeFileSync(join(dir, "placeholders/logo.svg"), "data");
+      try {
+        process.chdir(dir);
+        const image = "data:image/svg+xml;base64,ZGF0YQ==";
+
+        expect(await load("placeholders/logo.svg")).toBe(image);
+        expect(await load("./placeholders/logo.svg")).toBe(image);
+        // The placeholders always come from the package
+        expect(getPlaceholderSync("logo")).toBe(logoDataUrl);
+        expect(await getPlaceholder("logo")).toBe(logoDataUrl);
+      } finally {
+        process.chdir(cwd);
+      }
     });
 
     test("loads an absolute path", async () => {
