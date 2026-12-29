@@ -68,7 +68,12 @@ try {
       .cwd(dir)
       .env({ ...process.env, npm_config_user_agent: `${manager}/1.0.0` })
       .quiet();
-    await $`${manager} install ${join(dir, tarball!)} && ${manager} run generate && test -s carousel.pdf`
+    // npm doesn't have this version yet when a release is being published
+    const manifest = Bun.file(join(project, "package.json"));
+    const content = await manifest.json();
+    content.dependencies["@slashgear/linkedin-carousel-gen"] = `file:${join(dir, tarball!)}`;
+    await manifest.write(JSON.stringify(content));
+    await $`${manager} install && ${manager} run generate && test -s carousel.pdf`
       .cwd(project)
       .quiet();
     await $`bun check carousel.tsx`.cwd(project).quiet();
