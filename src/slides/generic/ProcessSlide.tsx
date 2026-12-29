@@ -91,7 +91,7 @@ export function ProcessSlide({
         {logoUrl && (
           <img
             src={logoUrl}
-            alt="Logo"
+            alt=""
             style={{ height: logoSize, width: "auto", objectFit: "contain" }}
           />
         )}
@@ -108,8 +108,11 @@ export function ProcessSlide({
       >
         {highlightText(title, theme.colors.accent)}
       </h1>
-      <div
+      <ol
         style={{
+          listStyle: "none",
+          margin: 0,
+          padding: 0,
           display: "flex",
           flexDirection: "column",
           gap: 0,
@@ -118,7 +121,7 @@ export function ProcessSlide({
         }}
       >
         {steps.map((step, index) => (
-          <div
+          <li
             key={index}
             style={{
               display: "flex",
@@ -135,6 +138,7 @@ export function ProcessSlide({
               }}
             >
               <div
+                aria-hidden
                 style={{
                   display: "flex",
                   alignItems: "center",
@@ -190,9 +194,9 @@ export function ProcessSlide({
                 </span>
               )}
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   );
 }

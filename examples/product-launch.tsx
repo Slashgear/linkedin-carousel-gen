@@ -113,6 +113,6 @@ const slides = [
 
 const outputPath = "out/product-launch.pdf";
 console.log("Generating product launch carousel...");
-const pdfBytes = await renderSlidesToPdf(slides);
+const pdfBytes = await renderSlidesToPdf(slides, { lang: "en" });
 await Bun.write(outputPath, pdfBytes);
 console.log(`Saved to ${outputPath}`);

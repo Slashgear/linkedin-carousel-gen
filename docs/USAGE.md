@@ -18,7 +18,7 @@ const slides = [
 ];
 
 // Generate PDF
-const pdfBytes = await renderSlidesToPdf(slides);
+const pdfBytes = await renderSlidesToPdf(slides, { lang: "en" });
 await writeFile("carousel.pdf", pdfBytes);
 
 // Generate individual PNG images (optional)
@@ -40,12 +40,59 @@ await renderSlideToPng(slide, { scale: 2 });
 await renderSlideToJpeg(slide, { scale: 2, quality: 90 });
 ```
 
-| Option    | Default | Description                                                             |
-| --------- | ------- | ----------------------------------------------------------------------- |
-| `scale`   | `1`     | Pixels per slide pixel. `2` gives sharper text on high-density screens  |
-| `format`  | `"png"` | Images of the PDF: `"png"` (lossless) or `"jpeg"` (lighter with photos) |
-| `quality` | `90`    | JPEG quality, from 1 to 100                                             |
-| `fonts`   | `[]`    | Fonts to load in addition to Inter, see [Fonts](THEMES.md#fonts)        |
+| Option    | Default | Description                                                              |
+| --------- | ------- | ------------------------------------------------------------------------ |
+| `scale`   | `1`     | Pixels per slide pixel. `2` gives sharper text on high-density screens   |
+| `format`  | `"png"` | Images of the PDF: `"png"` (lossless) or `"jpeg"` (lighter with photos)  |
+| `quality` | `90`    | JPEG quality, from 1 to 100                                              |
+| `fonts`   | `[]`    | Fonts to load in addition to Inter, see [Fonts](THEMES.md#fonts)         |
+| `title`   |         | Title of the PDF. By default, the first title of the slides              |
+| `lang`    |         | Language of the PDF, such as `"en"`, see [Accessibility](#accessibility) |
+
+## Accessibility
+
+The slides are images, but the PDF also contains their text. It is invisible, and people can read it with a screen reader, search it and copy it. Tags say what is a title, a list or an image, in the order of your JSX.
+
+Two things depend on you:
+
+```tsx
+const described = [
+  { slide: <CoverSlide title="Our meetup" backgroundImage={photo} />, alt: "A full lecture hall" },
+  <ListSlide title="Program" items={items} />,
+];
+
+await renderSlidesToPdf(described, { lang: "en" });
+```
+
+- **`lang`** is the language of the texts. Without it, a screen reader can read them with the wrong accent.
+- **`alt`** describes what the text of the slide doesn't say, such as a photo or a chart. Leave it out when the images are only decorative. Don't repeat the text: it is already read.
+
+### On LinkedIn
+
+The carousel viewer of LinkedIn [doesn't make good use of the tags and descriptions](https://intopia.digital/articles/navigating-the-accessibility-challenges-of-linkedin-carousels). They mostly help the people who download the PDF, or who get it another way. For everyone else, publish the text of the slides in the post or in its first comment:
+
+```tsx
+const text = await renderSlidesToText(slides);
+console.log(text);
+```
+
+Each slide starts with its number, then its description between brackets and its text. Read it again before you publish: you may want to shorten it, as LinkedIn limits the length of posts and comments.
+
+### Your own layouts
+
+The components of the package have the right tags. In your own JSX, use the same HTML tags and attributes as on a web page:
+
+| To get                                  | Write                                                           |
+| --------------------------------------- | --------------------------------------------------------------- |
+| A title                                 | `<h1>` to `<h6>`, or `role="heading"` with `aria-level`         |
+| A list                                  | `<ul>` or `<ol>` with `<li>`, or `role="list"` and `"listitem"` |
+| The description of an image             | `alt` on `<img>`. Images without `alt` are skipped              |
+| Nothing, for a decoration such as a "★" | `aria-hidden`                                                   |
+| Another text than the one displayed     | `aria-label`                                                    |
+
+`<ul>` and `<ol>` have margins and markers by default. Remove them with `style={{ listStyle: "none", margin: 0, padding: 0 }}`.
+
+The generated PDFs pass the automatic checks of [veraPDF](https://verapdf.org) for PDF/UA-1, the standard of accessible PDFs, when they have a title and a `lang`, except one: they don't declare that they conform. No tool can check that your descriptions and reading order make sense, so listen to your PDF with a screen reader before you claim it.
 
 ## Coloring Titles
 

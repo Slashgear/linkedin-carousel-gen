@@ -244,7 +244,7 @@ const slides = [
 
 const outputPath = "out/lyonjs-meetup.pdf";
 console.log("Generating LyonJS meetup carousel...");
-const pdfBytes = await renderSlidesToPdf(slides);
+const pdfBytes = await renderSlidesToPdf(slides, { lang: "fr" });
 await Bun.write(outputPath, pdfBytes);
 console.log(`Saved to ${outputPath}`);
 

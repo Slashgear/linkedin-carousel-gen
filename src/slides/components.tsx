@@ -206,6 +206,7 @@ export function CheckItem({
       }}
     >
       <div
+        aria-hidden
         style={{
           display: "flex",
           alignItems: "center",
@@ -348,7 +349,7 @@ export function Footer({
         {logoUrl && (
           <img
             src={logoUrl}
-            alt="Logo"
+            alt=""
             style={{ height: logoSize, width: "auto", objectFit: "contain" }}
           />
         )}
@@ -404,6 +405,7 @@ export function IconRow({
       ) : (
         icon && (
           <div
+            aria-hidden
             style={{
               display: "flex",
               alignItems: "center",

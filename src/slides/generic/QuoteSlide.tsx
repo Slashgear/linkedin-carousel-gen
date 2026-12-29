@@ -87,7 +87,7 @@ export function QuoteSlide({
         {logoUrl && (
           <img
             src={logoUrl}
-            alt="Logo"
+            alt=""
             style={{ height: logoSize, width: "auto", objectFit: "contain" }}
           />
         )}
@@ -103,6 +103,7 @@ export function QuoteSlide({
         }}
       >
         <div
+          aria-hidden
           style={{
             display: "flex",
             fontSize: 80,
@@ -129,7 +130,7 @@ export function QuoteSlide({
           {avatarUrl && (
             <img
               src={avatarUrl}
-              alt={author}
+              alt=""
               style={{
                 width: 64,
                 height: 64,

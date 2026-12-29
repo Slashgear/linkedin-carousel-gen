@@ -97,7 +97,7 @@ export function ProfileSlide({
         {logoUrl && (
           <img
             src={logoUrl}
-            alt="Logo"
+            alt=""
             style={{ height: logoSize, width: "auto", objectFit: "contain" }}
           />
         )}
@@ -117,7 +117,7 @@ export function ProfileSlide({
         {avatarUrl && (
           <img
             src={avatarUrl}
-            alt={name}
+            alt=""
             style={{
               width: 160,
               height: 160,
@@ -177,8 +177,11 @@ export function ProfileSlide({
 
         {/* Social links */}
         {socials && socials.length > 0 && (
-          <div
+          <ul
             style={{
+              listStyle: "none",
+              margin: 0,
+              padding: 0,
               display: "flex",
               flexWrap: "wrap",
               gap: theme.spacing.sm,
@@ -186,7 +189,7 @@ export function ProfileSlide({
             }}
           >
             {socials.map((social, index) => (
-              <div
+              <li
                 key={index}
                 style={{
                   display: "flex",
@@ -214,9 +217,9 @@ export function ProfileSlide({
                 >
                   {social.handle}
                 </span>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </div>
     </div>

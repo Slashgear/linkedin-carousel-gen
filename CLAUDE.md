@@ -26,11 +26,14 @@ bun run format:check # Check formatting without writing
 
 ## Architecture
 
-**Pipeline:** React components -> Satori (SVG) -> resvg (PNG) -> pdf-lib (PDF)
+**Pipeline:** React components -> Satori (SVG) -> resvg (PNG) -> pdf-lib (PDF, with the text of the slides and tags)
 
 ### Core Files
 
-- `src/lib/render.tsx` - Core rendering functions (`renderSlidesToPdf`, `renderSlideToPng`, `renderSlideToJpeg`)
+- `src/lib/render.tsx` - Core rendering functions (`renderSlidesToPdf`, `renderSlidesToText`, `renderSlideToPng`, `renderSlideToJpeg`)
+- `src/lib/content.ts` - Reads the texts, titles, lists and images of the slides, for the PDF tags and the text version
+- `src/lib/locate.ts` - Finds where the words are on a slide
+- `src/lib/tagged-pdf.ts`, `src/lib/invisible-font.ts` - Invisible text and tags of the PDF
 - `src/lib/images.ts` - Image loading utilities for Satori
 - `src/lib/emoji.ts` - Emoji images (Twemoji)
 - `index.tsx` - Entry point, defines which slides to render
@@ -63,7 +66,7 @@ bun run format:check # Check formatting without writing
 
 ## Creating Slides
 
-Slides are React components using Satori-compatible CSS. Hooks and context don't work. Use generic slides with themes:
+Slides are React components using Satori-compatible CSS. Hooks and context don't work. Use semantic HTML and ARIA attributes (`aria-hidden` on decorations): they become the tags of the PDF. Use generic slides with themes:
 
 ```tsx
 import { CoverSlide, ListSlide, CTASlide } from "./src/slides/generic";

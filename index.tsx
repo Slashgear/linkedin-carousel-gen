@@ -83,7 +83,7 @@ const slides = [
 const outputPath = "out/example-carousel.pdf";
 
 console.log("Generating carousel...");
-const pdfBytes = await renderSlidesToPdf(slides);
+const pdfBytes = await renderSlidesToPdf(slides, { lang: "en" });
 
 await Bun.write(outputPath, pdfBytes);
 console.log(`Carousel saved to ${outputPath}`);
