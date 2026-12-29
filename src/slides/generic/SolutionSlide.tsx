@@ -57,10 +57,7 @@ export function SolutionSlide({
         backgroundColor: theme.colors.background,
         color: theme.colors.text,
         fontFamily: theme.typography.fontFamily,
-        paddingTop: theme.spacing.slidePadding,
-        paddingBottom: theme.spacing.slidePadding,
-        paddingLeft: theme.spacing.slidePadding,
-        paddingRight: 0,
+        padding: theme.spacing.slidePadding,
         overflow: "hidden",
         boxSizing: "border-box",
         backgroundImage: backgroundImage ? `url(${backgroundImage})` : undefined,
@@ -76,7 +73,6 @@ export function SolutionSlide({
           justifyContent: "space-between",
           alignItems: "flex-start",
           marginBottom: theme.spacing.lg,
-          paddingRight: theme.spacing.slidePadding,
         }}
       >
         {badge ? (
