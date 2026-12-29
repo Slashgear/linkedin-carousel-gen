@@ -30,8 +30,8 @@ You need [Node.js](https://nodejs.org) 24 or newer, or [Bun](https://bun.sh). Fo
 **1. Create a project**
 
 ```bash
-npx @slashgear/linkedin-carousel-gen my-carousel         # Node.js
-bunx --bun @slashgear/linkedin-carousel-gen my-carousel  # Bun
+npx @slashgear/linkedin-carousel-gen@latest my-carousel         # Node.js
+bunx --bun @slashgear/linkedin-carousel-gen@latest my-carousel  # Bun
 ```
 
 It installs the package and generates a first `carousel.pdf`.

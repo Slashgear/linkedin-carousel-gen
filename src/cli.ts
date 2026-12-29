@@ -7,7 +7,7 @@ import { parseArgs } from "node:util";
 const PACKAGE_DIR = resolve(import.meta.dirname, "..");
 const HELP = `Create a carousel project
 
-Usage: npx @slashgear/linkedin-carousel-gen <folder>
+Usage: npx @slashgear/linkedin-carousel-gen@latest <folder>
 
 Options:
   --no-install  Only create the files
