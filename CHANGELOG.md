@@ -1,5 +1,15 @@
 # @slashgear/linkedin-carousel-gen
 
+## 1.1.0
+
+### Minor Changes
+
+- 4f79b83: Support Node.js 20.11 and newer, in addition to Bun
+  
+  - The package now contains compiled JavaScript and type declarations instead of TypeScript sources
+  - The package no longer includes the Storybook stories and the WOFF2 fonts
+  - The package is now published on npm instead of GitHub Packages
+
 ## 1.0.0
 
 ### Major Changes
