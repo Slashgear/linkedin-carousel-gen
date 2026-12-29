@@ -1,0 +1,31 @@
+/* Fonts of the examples */
+@font-face {
+  font-family: "Fraunces";
+  font-weight: 400;
+  src: url("../../../examples/pollinator-count/fonts/Fraunces-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Fraunces";
+  font-weight: 700;
+  src: url("../../../examples/pollinator-count/fonts/Fraunces-Bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400;
+  src: url("../../../examples/cli-release/fonts/JetBrainsMono-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 700;
+  src: url("../../../examples/cli-release/fonts/JetBrainsMono-Bold.ttf") format("truetype");
+}
+
+/* It has a single weight: the browser must not make it bolder */
+@font-face {
+  font-family: "Archivo Black";
+  font-weight: 400 700;
+  src: url("../../../examples/film-festival/fonts/ArchivoBlack-Regular.ttf") format("truetype");
+}

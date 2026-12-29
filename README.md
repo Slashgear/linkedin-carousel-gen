@@ -7,9 +7,9 @@
 Tool to generate LinkedIn carousel posts as PDFs. Built with TypeScript, Bun, React and Satori. Works with Node.js and Bun.
 
 <p align="center">
-  <img src="https://github.com/Slashgear/linkedin-carousel-gen/raw/main/assets/previews/tips-carousel.png" width="250" alt="Tips Carousel" />
-  <img src="https://github.com/Slashgear/linkedin-carousel-gen/raw/main/assets/previews/product-launch.png" width="250" alt="Product Launch" />
-  <img src="https://github.com/Slashgear/linkedin-carousel-gen/raw/main/assets/previews/event-promo.png" width="250" alt="Event Promo" />
+  <img src="https://github.com/Slashgear/linkedin-carousel-gen/raw/main/examples/pollinator-count/preview.jpg" width="270" alt="Six slides with photos of insects, a cream background and a serif font" />
+  <img src="https://github.com/Slashgear/linkedin-carousel-gen/raw/main/examples/cli-release/preview.jpg" width="270" alt="Six dark slides with code, a terminal and a bar chart" />
+  <img src="https://github.com/Slashgear/linkedin-carousel-gen/raw/main/examples/film-festival/preview.jpg" width="270" alt="Six slides in bright colors, with huge titles and film reels" />
 </p>
 
 **[View Storybook Demo](https://slashgear.github.io/linkedin-carousel-gen/)** | **[Download Example PDFs](#examples)**
@@ -127,13 +127,27 @@ Then create a post on LinkedIn and add `carousel.pdf` [as a document](https://ww
 
 ## Examples
 
-Example carousels, in the `examples/` folder of the repository:
+The brands and figures of these carousels are fictional. Their code is in the `examples/` folder of the repository.
 
-| Example                                           | Description                   | Theme  | PDF                                                                                        |
-| ------------------------------------------------- | ----------------------------- | ------ | ------------------------------------------------------------------------------------------ |
-| [tips-carousel.tsx](examples/tips-carousel.tsx)   | Tips/guide style carousel     | Blue   | [Download](https://slashgear.github.io/linkedin-carousel-gen/downloads/tips-carousel.pdf)  |
-| [product-launch.tsx](examples/product-launch.tsx) | Product announcement carousel | Green  | [Download](https://slashgear.github.io/linkedin-carousel-gen/downloads/product-launch.pdf) |
-| [event-promo.tsx](examples/event-promo.tsx)       | Event promotion carousel      | Purple | [Download](https://slashgear.github.io/linkedin-carousel-gen/downloads/event-promo.pdf)    |
+**With your own style**, composed with the base components:
+
+| Example                                                  | What it shows                                                                                   | PDF                                                                                          |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| [pollinator-count](examples/pollinator-count/slides.tsx) | Photos that fade into the background, a serif font, a logo, and descriptions for screen readers | [Download](https://slashgear.github.io/linkedin-carousel-gen/downloads/pollinator-count.pdf) |
+| [cli-release](examples/cli-release/slides.tsx)           | A monospaced font, code with its changes, a terminal and a bar chart, without any image file    | [Download](https://slashgear.github.io/linkedin-carousel-gen/downloads/cli-release.pdf)      |
+| [film-festival](examples/film-festival/slides.tsx)       | Huge titles, geometric shapes and different colors on each slide                                | [Download](https://slashgear.github.io/linkedin-carousel-gen/downloads/film-festival.pdf)    |
+
+**In a few lines**, with the ready-made slides:
+
+| Example                                              | Description                                | PDF                                                                                        |
+| ---------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| [tips-carousel](examples/tips-carousel/slides.tsx)   | Tips or guide, with the blue theme         | [Download](https://slashgear.github.io/linkedin-carousel-gen/downloads/tips-carousel.pdf)  |
+| [product-launch](examples/product-launch/slides.tsx) | Product announcement, with the green theme | [Download](https://slashgear.github.io/linkedin-carousel-gen/downloads/product-launch.pdf) |
+| [event-promo](examples/event-promo/slides.tsx)       | Event promotion, with the purple theme     | [Download](https://slashgear.github.io/linkedin-carousel-gen/downloads/event-promo.pdf)    |
+
+<p align="center">
+  <img src="https://github.com/Slashgear/linkedin-carousel-gen/raw/main/examples/tips-carousel/preview.jpg" width="800" alt="Four blue slides: cover, list, checklist and call to action" />
+</p>
 
 ## Base Components API
 
@@ -194,7 +208,7 @@ Requires [Bun](https://bun.sh) 1.5 or newer (run `bun upgrade` to update).
 bun install          # Install dependencies
 bun run storybook    # Start Storybook on http://localhost:6006
 bun run generate     # Generate the carousel of index.tsx in out/
-bun run examples/tips-carousel.tsx  # Generate an example in out/
+bun run examples/tips-carousel/index.tsx  # Generate an example in out/
 ```
 
 In the repository, slides import from `./src/...` instead of the package. See [Contributing](CONTRIBUTING.md) for the other commands and how to add slides.
@@ -203,4 +217,4 @@ In the repository, slides import from `./src/...` instead of the package. See [C
 
 ## License
 
-MIT. Emojis are images from [Twemoji](https://github.com/jdecked/twemoji), licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+MIT. Emojis are images from [Twemoji](https://github.com/jdecked/twemoji), licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). The fonts of the examples are under the SIL Open Font License, and their photos in the [public domain](examples/pollinator-count/photos/CREDITS.md).
