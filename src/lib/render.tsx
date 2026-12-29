@@ -1,5 +1,5 @@
 import satori, { type Font, type FontWeight } from "satori";
-import { Resvg } from "@resvg/resvg-js";
+import { renderAsync } from "@resvg/resvg-js";
 import jpeg from "jpeg-js";
 import { PDFDocument } from "pdf-lib";
 import type { ReactNode } from "react";
@@ -15,6 +15,8 @@ const FONTS_DIR = resolve(import.meta.dirname, "../../assets/fonts");
 const SLIDE_WIDTH = 1080;
 const SLIDE_HEIGHT = 1080;
 
+// Node.js has 4 threads for this work by default. A limit also saves memory with long carousels
+const SLIDES_AT_ONCE = 4;
 const HEIGHTS = { square: SLIDE_HEIGHT, portrait: 1350 };
 
 export type { Font };
@@ -166,11 +168,11 @@ async function renderImage(
     throw new RangeError(`"scale" must be greater than 0, got ${scale}`);
   }
   const svg = await drawSvg(element, options);
-  const resvg = new Resvg(svg, {
+  // Unlike the `Resvg` class, it draws in another thread
+  return renderAsync(svg, {
     fitTo: { mode: "width", value: Math.round(SLIDE_WIDTH * scale) },
     background,
   });
-  return resvg.render();
 }
 
 async function drawPng(element: ReactNode, options: ImageOptions): Promise<Buffer> {
@@ -243,6 +245,23 @@ function findTitle(blocks: Block[]): string | undefined {
   return (texts.find(({ level }) => level) ?? texts[0])?.text;
 }
 
+/** Run the task on several items at a time, and yield the results in the order of the items */
+async function* mapInOrder<Item, Result>(
+  items: Item[],
+  task: (item: Item) => Promise<Result>,
+): AsyncGenerator<Result> {
+  const running: Promise<Result>[] = [];
+
+  for (const item of items) {
+    const result = task(item);
+    // When a task fails, the next ones can fail too, but only the first error is thrown
+    result.catch(() => {});
+    running.push(result);
+    if (running.length === SLIDES_AT_ONCE) yield running.shift()!;
+  }
+  while (running.length > 0) yield running.shift()!;
+}
+
 export async function renderSlidesToPdf(
   slides: CarouselSlide[],
   { format = "png", quality, title, lang, ...options }: PdfOptions = {},
@@ -251,15 +270,19 @@ export async function renderSlidesToPdf(
   const pdf = new TaggedPdf(pdfDoc);
   const allBlocks: Block[] = [];
 
-  for (const [index, { slide, alt }] of slides.map(describe).entries()) {
-    const image =
-      format === "jpeg"
-        ? await pdfDoc.embedJpg(await drawJpeg(slide, { ...options, quality }))
-        : await pdfDoc.embedPng(await drawPng(slide, options));
+  const pages = mapInOrder(slides.map(describe), async ({ slide, alt }) => ({
+    file: await (format === "jpeg"
+      ? drawJpeg(slide, { ...options, quality })
+      : drawPng(slide, options)),
+    content: await locateContent(slide, options),
+    alt,
+  }));
 
-    const content = await locateContent(slide, options);
-    warnIfTextIsCut(content, `Slide ${index + 1}`);
+  let number = 0;
+  for await (const { file, content, alt } of pages) {
+    warnIfTextIsCut(content, `Slide ${++number}`);
     allBlocks.push(...content.blocks);
+    const image = await (format === "jpeg" ? pdfDoc.embedJpg(file) : pdfDoc.embedPng(file));
     pdf.addPage({ image, alt, ...content }, SLIDE_WIDTH, getHeight(options.size));
   }
 

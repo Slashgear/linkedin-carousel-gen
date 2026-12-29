@@ -54,6 +54,7 @@
     "build": "rm -rf dist && bun build src/lib/render.tsx src/lib/images.ts src/slides/components.tsx src/slides/generic/index.ts src/theme/index.ts --root src --outdir dist --target node --packages external --splitting --dts",
     "prepack": "bun run build",
     "test": "bun test",
+    "test:update": "UPDATE_SNAPSHOTS=1 bun test tests/visual.test.tsx",
     "test:package": "bun scripts/test-package.ts",
     "typecheck": "bun check",
     "lint": "bun lint",
@@ -79,6 +80,9 @@
     "@storybook/addon-docs": "^11.1.2",
     "@storybook/react-vite": "^11.1.2",
     "@types/bun": "^1.5.0",
+    "@types/pngjs": "^6.0.5",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
     "react-dom": "^19.3.1",
     "storybook": "^11.1.2",
     "vite": "^8.4.6"

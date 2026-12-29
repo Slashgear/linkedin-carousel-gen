@@ -16,6 +16,7 @@ bun install          # Install dependencies
 bun run storybook    # Start Storybook for component development
 bun run generate     # Test PDF generation
 bun run test         # Run tests
+bun run test:update  # Update the images of tests/snapshots/, when a change of the slides is wanted
 bun run test:package # Install the built package in an empty project, run it and the examples of the docs with Node and Bun
 bun run build        # Build the npm package into dist/
 bun run build-storybook  # Build static Storybook into storybook-static/
@@ -42,6 +43,12 @@ Please ensure:
 3. **Add a changeset** (see below)
 4. Ensure CI passes
 5. Request review from maintainers
+
+## Visual Tests
+
+`bun run test` draws the slides of the stories, and compares them with the images in `tests/snapshots/`. When a slide changes, the test fails and puts its new image and the differences in `out/visual-diffs/`. CI attaches them to its run.
+
+If the change is wanted, run `bun run test:update` and commit the new images: reviewers can compare them in the pull request.
 
 ## Changesets and Releases
 
