@@ -2,7 +2,9 @@ import satori, { type FontWeight } from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import { PDFDocument } from "pdf-lib";
 import type { ReactNode } from "react";
+import { resolve } from "node:path";
 
+const FONTS_DIR = resolve(import.meta.dir, "../../assets/fonts");
 const SLIDE_WIDTH = 1080;
 const SLIDE_HEIGHT = 1080;
 
@@ -12,8 +14,8 @@ async function loadFonts() {
   if (fontsLoaded) return fontsLoaded;
 
   const [interRegular, interBold] = await Promise.all([
-    Bun.file("assets/fonts/Inter-Regular.ttf").arrayBuffer(),
-    Bun.file("assets/fonts/Inter-Bold.ttf").arrayBuffer(),
+    Bun.file(resolve(FONTS_DIR, "Inter-Regular.ttf")).arrayBuffer(),
+    Bun.file(resolve(FONTS_DIR, "Inter-Bold.ttf")).arrayBuffer(),
   ]);
 
   fontsLoaded = [
