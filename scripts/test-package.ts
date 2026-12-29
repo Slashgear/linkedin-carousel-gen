@@ -23,7 +23,7 @@ const theme: Theme = blueTheme;
 const pdf = await renderSlidesToPdf([
   createElement(CoverSlide, { theme, title: "Cover", logoUrl: await getPlaceholder("logo") }),
   createElement(Slide, { theme, children: createElement(Title, { theme, children: "A *title* 🚀" }) }),
-], { format: "jpeg" });
+], { format: "jpeg", lang: "en" });
 
 if (new TextDecoder().decode(pdf.slice(0, 5)) !== "%PDF-") {
   throw new Error("The output is not a PDF");

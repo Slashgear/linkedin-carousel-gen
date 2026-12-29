@@ -92,7 +92,7 @@ export function ImageTextSlide({
         {logoUrl && (
           <img
             src={logoUrl}
-            alt="Logo"
+            alt=""
             style={{ height: logoSize, width: "auto", objectFit: "contain" }}
           />
         )}

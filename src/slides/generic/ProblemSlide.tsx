@@ -89,7 +89,7 @@ export function ProblemSlide({
         {logoUrl && (
           <img
             src={logoUrl}
-            alt="Logo"
+            alt=""
             style={{ height: logoSize, width: "auto", objectFit: "contain" }}
           />
         )}
@@ -106,8 +106,11 @@ export function ProblemSlide({
       >
         {highlightText(title, theme.colors.accent)}
       </h1>
-      <div
+      <ul
         style={{
+          listStyle: "none",
+          margin: 0,
+          padding: 0,
           display: "flex",
           flexDirection: "column",
           gap: theme.spacing.md,
@@ -116,7 +119,7 @@ export function ProblemSlide({
         }}
       >
         {problems.map((problem, index) => (
-          <div
+          <li
             key={index}
             style={{
               display: "flex",
@@ -128,6 +131,7 @@ export function ProblemSlide({
             }}
           >
             <div
+              aria-hidden
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -143,9 +147,9 @@ export function ProblemSlide({
               {problem.icon || "✗"}
             </div>
             <span style={{ fontSize: theme.typography.fontSizeMd, flex: 1 }}>{problem.text}</span>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

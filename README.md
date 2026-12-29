@@ -20,6 +20,7 @@ Tool to generate LinkedIn carousel posts as PDFs. Built with TypeScript, Bun, Re
 - **12 Generic Slides** - Reusable slide components for common carousel patterns
 - **Storybook** - Visual documentation and component playground
 - **PDF Export** - 1080x1080px LinkedIn-optimized carousel format, with PNG or JPEG images at the resolution of your choice
+- **Accessible Text** - The PDF contains the text of the slides, your descriptions and tags for screen readers, and you can [export a text version](docs/USAGE.md#accessibility)
 - **Custom Fonts** - Inter included, or [bring your own](docs/THEMES.md#fonts)
 
 ## Quick Start
@@ -81,7 +82,7 @@ const slides = [
   <CTASlide theme={blueTheme} title="Ready to start?" ctaLabel="Learn more" ctaUrl="example.com" />,
 ];
 
-await writeFile("carousel.pdf", await renderSlidesToPdf(slides));
+await writeFile("carousel.pdf", await renderSlidesToPdf(slides, { lang: "en" }));
 ```
 
 **4. Generate the PDF**
@@ -174,11 +175,15 @@ See [Layout Components](docs/USAGE.md#layout-components) for the footer, rows an
 
 Export with a higher resolution, lighter images or other fonts with the [options of the render functions](docs/USAGE.md#export-options).
 
+## Accessibility
+
+Each page of the PDF is an image, with the text of the slide above it: invisible, but available to screen readers, search and copy. LinkedIn's carousel viewer doesn't make good use of it, so publish a text version too. See [Accessibility](docs/USAGE.md#accessibility).
+
 ## Documentation
 
 - [Storybook](https://slashgear.github.io/linkedin-carousel-gen/) - Every slide and component, with its props
 - [Your Brand from A to Z](docs/YOUR_BRAND.md) - Colors, font, logo, photos, export and publication
-- [Usage Guide](docs/USAGE.md) - Slides, export options and images
+- [Usage Guide](docs/USAGE.md) - Slides, export options, accessibility and images
 - [Themes Guide](docs/THEMES.md) - Theme customization and fonts
 
 ## Working on This Repository

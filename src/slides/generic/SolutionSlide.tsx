@@ -96,7 +96,7 @@ export function SolutionSlide({
         {logoUrl && (
           <img
             src={logoUrl}
-            alt="Logo"
+            alt=""
             style={{ height: logoSize, width: "auto", objectFit: "contain" }}
           />
         )}
@@ -113,8 +113,11 @@ export function SolutionSlide({
       >
         {highlightText(title, theme.colors.accent)}
       </h1>
-      <div
+      <ul
         style={{
+          listStyle: "none",
+          margin: 0,
+          padding: 0,
           display: "flex",
           flexDirection: isGrid ? "row" : "column",
           flexWrap: isGrid ? "wrap" : "nowrap",
@@ -124,7 +127,7 @@ export function SolutionSlide({
         }}
       >
         {solutions.map((solution, index) => (
-          <div
+          <li
             key={index}
             style={{
               display: "flex",
@@ -141,6 +144,7 @@ export function SolutionSlide({
           >
             {solution.icon && (
               <div
+                aria-hidden
                 style={{
                   display: "flex",
                   alignItems: "center",
@@ -179,9 +183,9 @@ export function SolutionSlide({
                 </span>
               )}
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

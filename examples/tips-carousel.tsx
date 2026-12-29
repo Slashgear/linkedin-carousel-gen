@@ -65,6 +65,6 @@ const slides = [
 
 const outputPath = "out/tips-carousel.pdf";
 console.log("Generating tips carousel...");
-const pdfBytes = await renderSlidesToPdf(slides);
+const pdfBytes = await renderSlidesToPdf(slides, { lang: "en" });
 await Bun.write(outputPath, pdfBytes);
 console.log(`Saved to ${outputPath}`);

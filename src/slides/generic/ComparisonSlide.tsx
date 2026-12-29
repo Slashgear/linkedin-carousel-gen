@@ -102,7 +102,7 @@ export function ComparisonSlide({
         {logoUrl && (
           <img
             src={logoUrl}
-            alt="Logo"
+            alt=""
             style={{ height: logoSize, width: "auto", objectFit: "contain" }}
           />
         )}
@@ -151,14 +151,25 @@ export function ComparisonSlide({
             }}
           >
             <span
+              role="heading"
+              aria-level={2}
               style={{ fontSize: theme.typography.fontSizeMd, fontWeight: 700, color: leftColor }}
             >
               {leftTitle}
             </span>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.sm }}>
+          <ul
+            style={{
+              listStyle: "none",
+              margin: 0,
+              padding: 0,
+              display: "flex",
+              flexDirection: "column",
+              gap: theme.spacing.sm,
+            }}
+          >
             {leftItems.map((item, index) => (
-              <div
+              <li
                 key={index}
                 style={{
                   display: "flex",
@@ -167,6 +178,7 @@ export function ComparisonSlide({
                 }}
               >
                 <span
+                  aria-hidden
                   style={{
                     marginRight: theme.spacing.sm,
                     color: leftColor,
@@ -176,9 +188,9 @@ export function ComparisonSlide({
                   {mode === "before-after" ? "✗" : "•"}
                 </span>
                 <span style={{ fontSize: theme.typography.fontSizeSm }}>{item.text}</span>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
         {/* VS divider */}
@@ -226,14 +238,25 @@ export function ComparisonSlide({
             }}
           >
             <span
+              role="heading"
+              aria-level={2}
               style={{ fontSize: theme.typography.fontSizeMd, fontWeight: 700, color: rightColor }}
             >
               {rightTitle}
             </span>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.sm }}>
+          <ul
+            style={{
+              listStyle: "none",
+              margin: 0,
+              padding: 0,
+              display: "flex",
+              flexDirection: "column",
+              gap: theme.spacing.sm,
+            }}
+          >
             {rightItems.map((item, index) => (
-              <div
+              <li
                 key={index}
                 style={{
                   display: "flex",
@@ -242,6 +265,7 @@ export function ComparisonSlide({
                 }}
               >
                 <span
+                  aria-hidden
                   style={{
                     marginRight: theme.spacing.sm,
                     color: rightColor,
@@ -251,9 +275,9 @@ export function ComparisonSlide({
                   {mode === "before-after" ? "✓" : "•"}
                 </span>
                 <span style={{ fontSize: theme.typography.fontSizeSm }}>{item.text}</span>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
     </div>

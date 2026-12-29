@@ -5,7 +5,10 @@ import { PDFDocument } from "pdf-lib";
 import type { ReactNode } from "react";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { readSlide, toLines, type Block } from "./content";
 import { loadEmoji } from "./emoji";
+import { readSvgTexts, type Box } from "./locate";
+import { TaggedPdf } from "./tagged-pdf";
 
 const FONTS_DIR = resolve(import.meta.dirname, "../../assets/fonts");
 const SLIDE_WIDTH = 1080;
@@ -33,7 +36,19 @@ export interface PdfOptions extends ImageOptions {
   format?: "png" | "jpeg";
   /** Quality of the images with the "jpeg" format, from 1 to 100. Defaults to 90 */
   quality?: number;
+  /** Title of the document. Defaults to the first title of the slides */
+  title?: string;
+  /** Language of the texts, such as "en" or "fr-FR". Screen readers use it to choose their voice */
+  lang?: string;
 }
+
+/** Slide with a description, for what its text doesn't say: a photo, a chart... */
+export interface DescribedSlide {
+  slide: ReactNode;
+  alt: string;
+}
+
+export type CarouselSlide = ReactNode | DescribedSlide;
 
 let interLoaded: Font[] | null = null;
 
@@ -134,28 +149,67 @@ export async function renderSlideToJpeg(
   return Buffer.from(jpeg.encode({ data: pixels, width, height }, quality).data);
 }
 
+function describe(slide: CarouselSlide): { slide: ReactNode; alt?: string } {
+  const isDescribed = typeof slide === "object" && slide !== null && "slide" in slide;
+  return isDescribed ? { slide: slide.slide, alt: slide.alt.trim() } : { slide };
+}
+
+/** Read the text of a slide, and find where it is */
+async function locateContent(slide: ReactNode, options: SvgOptions) {
+  const { blocks, measurable } = await readSlide(slide);
+  const boxes = new Map<string, Box>();
+  // With `embedFont: false`, the words are texts instead of paths
+  const svg = await satori(<>{measurable}</>, {
+    width: SLIDE_WIDTH,
+    height: SLIDE_HEIGHT,
+    fonts: [...(await loadInter()), ...(options.fonts ?? [])],
+    embedFont: false,
+    loadAdditionalAsset: loadMissingCharacter,
+    onNodeDetected: ({ key, left, top, width, height }) => {
+      if (key) boxes.set(String(key), { left, top, width, height });
+    },
+  });
+  return { blocks, words: readSvgTexts(svg), boxes };
+}
+
+function findTitle(blocks: Block[]): string | undefined {
+  const texts = blocks.filter((block) => block.type === "text");
+  return (texts.find(({ level }) => level) ?? texts[0])?.text;
+}
+
 export async function renderSlidesToPdf(
-  slides: ReactNode[],
-  { format = "png", quality, ...options }: PdfOptions = {},
+  slides: CarouselSlide[],
+  { format = "png", quality, title, lang, ...options }: PdfOptions = {},
 ): Promise<Uint8Array> {
   const pdfDoc = await PDFDocument.create();
+  const pdf = new TaggedPdf(pdfDoc);
+  const allBlocks: Block[] = [];
 
-  for (const slide of slides) {
+  for (const { slide, alt } of slides.map(describe)) {
     const image =
       format === "jpeg"
         ? await pdfDoc.embedJpg(await renderSlideToJpeg(slide, { ...options, quality }))
         : await pdfDoc.embedPng(await renderSlideToPng(slide, options));
 
-    const page = pdfDoc.addPage([SLIDE_WIDTH, SLIDE_HEIGHT]);
-    page.drawImage(image, {
-      x: 0,
-      y: 0,
-      width: SLIDE_WIDTH,
-      height: SLIDE_HEIGHT,
-    });
+    const content = await locateContent(slide, options);
+    allBlocks.push(...content.blocks);
+    pdf.addPage({ image, alt, ...content }, SLIDE_WIDTH, SLIDE_HEIGHT);
   }
 
+  pdf.finish({ title: title ?? findTitle(allBlocks), lang });
   return pdfDoc.save();
+}
+
+/** Text of the slides, to publish next to the carousel */
+export async function renderSlidesToText(slides: CarouselSlide[]): Promise<string> {
+  const pages: string[] = [];
+
+  for (const [index, { slide, alt }] of slides.map(describe).entries()) {
+    const { blocks } = await readSlide(slide);
+    const description = alt ? [`[${alt}]`] : [];
+    pages.push([`${index + 1}/${slides.length}`, ...description, ...toLines(blocks)].join("\n"));
+  }
+  return `${pages.join("\n\n")}\n`;
 }
 
 export { SLIDE_WIDTH, SLIDE_HEIGHT };

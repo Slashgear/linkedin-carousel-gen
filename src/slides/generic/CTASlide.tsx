@@ -91,7 +91,7 @@ export function CTASlide({
         {logoUrl && (
           <img
             src={logoUrl}
-            alt="Logo"
+            alt=""
             style={{ height: logoSize, width: "auto", objectFit: "contain" }}
           />
         )}
@@ -109,6 +109,7 @@ export function CTASlide({
       >
         {icon && (
           <div
+            aria-hidden
             style={{
               display: "flex",
               fontSize: 120,

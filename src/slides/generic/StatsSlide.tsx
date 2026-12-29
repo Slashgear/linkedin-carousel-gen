@@ -94,7 +94,7 @@ export function StatsSlide({
         {logoUrl && (
           <img
             src={logoUrl}
-            alt="Logo"
+            alt=""
             style={{ height: logoSize, width: "auto", objectFit: "contain" }}
           />
         )}
@@ -113,8 +113,11 @@ export function StatsSlide({
           {highlightText(title, theme.colors.accent)}
         </h1>
       )}
-      <div
+      <ul
         style={{
+          listStyle: "none",
+          margin: 0,
+          padding: 0,
           display: "flex",
           flexDirection: "row",
           flexWrap: isGrid ? "wrap" : "nowrap",
@@ -126,7 +129,7 @@ export function StatsSlide({
         }}
       >
         {stats.map((stat, index) => (
-          <div
+          <li
             key={index}
             style={{
               display: "flex",
@@ -163,9 +166,9 @@ export function StatsSlide({
             >
               {stat.label}
             </span>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

@@ -78,7 +78,7 @@ import {
   Slide,
   Title,
 } from "@slashgear/linkedin-carousel-gen/components";
-import { renderSlidesToPdf } from "@slashgear/linkedin-carousel-gen/render";
+import { renderSlidesToPdf, renderSlidesToText } from "@slashgear/linkedin-carousel-gen/render";
 import { fonts, logo, photo, theme } from "./brand.js";
 
 type Position = { current: number; total: number };
@@ -123,8 +123,9 @@ const slides = [Cover, Reasons, Join].map((Page, index, pages) => (
   <Page current={index + 1} total={pages.length} />
 ));
 
-const pdf = await renderSlidesToPdf(slides, { fonts, scale: 2, format: "jpeg" });
+const pdf = await renderSlidesToPdf(slides, { fonts, scale: 2, format: "jpeg", lang: "en" });
 await writeFile("carousel.pdf", pdf);
+await writeFile("carousel.txt", await renderSlidesToText(slides));
 ```
 
 The ready-made slides, such as `ListSlide` or `QuoteSlide`, take the same `theme`: mix them with your own. They have a `logoUrl` prop too, which puts the logo at the top.
@@ -142,6 +143,7 @@ Generate the PDF with the same command as in the Quick Start, then look at it be
 1. Create a post, and choose to add a document.
 2. Upload `carousel.pdf` and give it a title: LinkedIn displays it with the carousel.
 3. Write the text of the post. Links in the PDF are only images: put the one you want people to open in the text, or in a comment.
-4. Check the preview, then publish.
+4. Paste the text of the slides, from `carousel.txt`, in the post or in its first comment: screen readers have trouble with LinkedIn carousels. To describe your photos, see [Accessibility](USAGE.md#accessibility).
+5. Check the preview, then publish.
 
 The [LinkedIn help](https://www.linkedin.com/help/linkedin/answer/97459) has the current steps and limits for documents.

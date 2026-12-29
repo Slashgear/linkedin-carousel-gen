@@ -95,7 +95,8 @@ Skip changesets for:
 2. Export from `src/slides/generic/index.ts`
 3. Add Storybook stories in `src/stories/slides/`
 4. Describe each prop with a `/** */` comment
-5. Update `docs/USAGE.md` if needed
+5. Use semantic HTML (`h1`, `ul`, `li`...) and `aria-hidden` on decorations: they become the tags of the PDF
+6. Update `docs/USAGE.md` if needed
 
 ## Adding New Base Components
 

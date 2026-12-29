@@ -100,7 +100,7 @@ export function ChecklistSlide({
         {logoUrl && (
           <img
             src={logoUrl}
-            alt="Logo"
+            alt=""
             style={{ height: logoSize, width: "auto", objectFit: "contain" }}
           />
         )}
@@ -117,8 +117,11 @@ export function ChecklistSlide({
       >
         {highlightText(title, theme.colors.accent)}
       </h1>
-      <div
+      <ul
         style={{
+          listStyle: "none",
+          margin: 0,
+          padding: 0,
           display: "flex",
           flexDirection: "column",
           gap: theme.spacing.sm,
@@ -127,7 +130,7 @@ export function ChecklistSlide({
         }}
       >
         {items.map((item, index) => (
-          <div
+          <li
             key={index}
             style={{
               display: "flex",
@@ -139,6 +142,7 @@ export function ChecklistSlide({
             }}
           >
             <div
+              aria-label={item.checked !== false ? "✓" : "☐"}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -166,9 +170,9 @@ export function ChecklistSlide({
             >
               {renderText(item)}
             </span>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

@@ -55,6 +55,8 @@ export function ListSlide({
     );
   };
 
+  const List = numbered ? "ol" : "ul";
+
   return (
     <div
       style={{
@@ -101,7 +103,7 @@ export function ListSlide({
         {logoUrl && (
           <img
             src={logoUrl}
-            alt="Logo"
+            alt=""
             style={{ height: logoSize, width: "auto", objectFit: "contain" }}
           />
         )}
@@ -118,8 +120,11 @@ export function ListSlide({
       >
         {highlightText(title, theme.colors.accent)}
       </h1>
-      <div
+      <List
         style={{
+          listStyle: "none",
+          margin: 0,
+          padding: 0,
           display: "flex",
           flexDirection: "column",
           gap: theme.spacing.sm,
@@ -128,7 +133,7 @@ export function ListSlide({
         }}
       >
         {items.map((item, index) => (
-          <div
+          <li
             key={index}
             style={{
               display: "flex",
@@ -140,6 +145,7 @@ export function ListSlide({
             }}
           >
             <div
+              aria-hidden
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -157,9 +163,9 @@ export function ListSlide({
               {numbered ? index + 1 : "•"}
             </div>
             <span style={{ fontSize: 28, flex: 1 }}>{renderText(item)}</span>
-          </div>
+          </li>
         ))}
-      </div>
+      </List>
     </div>
   );
 }
