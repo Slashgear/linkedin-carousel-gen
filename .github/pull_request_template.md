@@ -12,6 +12,7 @@ Brief description of the changes.
 
 ## Checklist
 
+- [ ] `bun run test` passes
 - [ ] `bun run typecheck` passes
 - [ ] `bun run lint` passes
 - [ ] `bun run format:check` passes

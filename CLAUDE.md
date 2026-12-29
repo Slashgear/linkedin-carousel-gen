@@ -15,6 +15,7 @@ bun install          # Install dependencies
 bun run generate     # Generate carousel PDF from index.ts
 bun run storybook    # Start Storybook dev server
 bun run build-storybook  # Build static Storybook
+bun run test         # Run the tests in tests/
 bun run typecheck    # Type check with bun check
 bun run lint         # Lint with bun lint
 bun run format       # Format code with bun fmt
