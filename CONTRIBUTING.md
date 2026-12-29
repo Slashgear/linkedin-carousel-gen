@@ -93,6 +93,12 @@ Skip changesets for:
 3. Add Storybook stories in `src/stories/slides/`
 4. Update `docs/USAGE.md` if needed
 
+## Adding New Base Components
+
+1. Add the component to `src/slides/components.tsx`
+2. Add Storybook stories in `src/stories/components/`
+3. Update the table in `README.md` and `docs/USAGE.md`
+
 ## Adding New Themes
 
 1. Create preset in `src/theme/presets/`

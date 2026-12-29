@@ -44,7 +44,7 @@ bun run format:check # Check formatting without writing
 ### Slide Components
 
 - `src/slides/highlight.tsx` - Colors the `*passages*` of titles
-- `src/slides/components.tsx` - Base components (Slide, Badge, Title, StatBox, CheckItem, CTABox)
+- `src/slides/components.tsx` - Base components (Slide, Badge, Title, StatBox, CheckItem, CTABox, Pagination, Footer, IconRow, KeyValueRow, FadedImage)
 - `src/slides/generic/` - 12 generic slide components:
   - CoverSlide, ProblemSlide, SolutionSlide, ListSlide
   - QuoteSlide, StatsSlide, ComparisonSlide, ProcessSlide
