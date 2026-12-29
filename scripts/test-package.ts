@@ -56,17 +56,26 @@ try {
     console.log(`✓ Types (${moduleResolution})`);
   }
 
-  // The Quick Start, as it is written
+  // The project of the Quick Start, with this version instead of the published one
   const readme = await Bun.file(join(root, "README.md")).text();
-  await Bun.write(join(dir, "tsconfig.json"), codeBlocks(readme, "json")[0]!);
-  await Bun.write(join(dir, "carousel.tsx"), codeBlocks(readme, "tsx")[0]!);
-  for (const command of ["npx tsx", "bun"]) {
-    await $`rm -f carousel.pdf && ${{ raw: command }} carousel.tsx && test -s carousel.pdf`
+  const template = await Bun.file(join(root, "template/carousel.tsx")).text();
+  if (codeBlocks(readme, "tsx")[0] !== template) {
+    throw new Error("The slides of the README are not the ones of template/carousel.tsx");
+  }
+  for (const manager of ["npm", "bun"]) {
+    const project = join(dir, `${manager}-project`);
+    await $`node node_modules/@slashgear/linkedin-carousel-gen/dist/cli.js ${project} --no-install`
       .cwd(dir)
+      .env({ ...process.env, npm_config_user_agent: `${manager}/1.0.0` })
       .quiet();
-    console.log(`✓ Quick Start (${command})`);
+    await $`${manager} install ${join(dir, tarball!)} && ${manager} run generate && test -s carousel.pdf`
+      .cwd(project)
+      .quiet();
+    await $`bun check carousel.tsx`.cwd(project).quiet();
+    console.log(`✓ Quick Start (${manager})`);
   }
 
+  await Bun.write(join(dir, "tsconfig.json"), codeBlocks(readme, "json")[0]!);
   const examples = await writeDocsExamples(dir);
   // The brand guide splits its example into two files
   await Bun.write(join(dir, "brand.ts"), Bun.file(join(dir, "YOUR_BRAND-1.tsx")));
