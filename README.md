@@ -31,7 +31,11 @@ bun install
 
 ## Use as a package
 
-The package works with Node.js 20.11 or newer and with Bun. It is published on GitHub Packages, so [set up the registry and a token](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry) before you install `@slashgear/linkedin-carousel-gen`.
+```bash
+npm install @slashgear/linkedin-carousel-gen react
+```
+
+The package works with Node.js 20.11 or newer and with Bun:
 
 ```tsx
 import { writeFile } from "node:fs/promises";

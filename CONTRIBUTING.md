@@ -68,7 +68,7 @@ When your PR is merged to `main`:
 3. When maintainers merge the Version PR:
    - The version is bumped
    - CHANGELOG.md is updated
-   - The package is published to GitHub Packages
+   - The package is published to npm, with [trusted publishing](https://docs.npmjs.com/trusted-publishers)
    - A GitHub Release is created
 
 ### When to Add a Changeset

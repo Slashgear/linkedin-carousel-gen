@@ -14,7 +14,7 @@
   "author": "slashgear",
   "repository": {
     "type": "git",
-    "url": "https://github.com/slashgear/linkedin-carousel-gen.git"
+    "url": "git+https://github.com/Slashgear/linkedin-carousel-gen.git"
   },
   "files": [
     "dist",
@@ -46,7 +46,8 @@
     }
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
     "generate": "bun run index.tsx",
