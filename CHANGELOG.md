@@ -1,5 +1,13 @@
 # @slashgear/linkedin-carousel-gen
 
+## 1.0.0
+
+### Major Changes
+
+- ac0ba58: First stable release
+  
+  - Projects that install the package can now render slides: the fonts are loaded from the package instead of the current folder
+
 ## 0.2.0
 
 ### Minor Changes
