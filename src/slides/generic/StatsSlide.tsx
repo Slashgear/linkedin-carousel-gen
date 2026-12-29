@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Theme } from "../../theme";
 import { defaultTheme } from "../../theme";
 import { highlightText } from "../highlight";
+import { SlideLayout } from "../layout";
 
 export interface StatItem {
   /** Figure, such as "50+" */
@@ -39,66 +40,21 @@ export function StatsSlide({
   layout = "row",
   backgroundImage,
   logoUrl,
-  logoSize = 64,
+  logoSize,
   theme = defaultTheme,
   style,
 }: StatsSlideProps) {
   const isGrid = layout === "grid" || stats.length > 3;
 
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        backgroundColor: theme.colors.background,
-        color: theme.colors.text,
-        fontFamily: theme.typography.fontFamily,
-        padding: theme.spacing.slidePadding,
-        overflow: "hidden",
-        boxSizing: "border-box",
-        backgroundImage: backgroundImage ? `url(${backgroundImage})` : undefined,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        ...style,
-      }}
+    <SlideLayout
+      badge={badge}
+      backgroundImage={backgroundImage}
+      logoUrl={logoUrl}
+      logoSize={logoSize}
+      theme={theme}
+      style={style}
     >
-      {/* Header with badge and logo */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-start",
-          marginBottom: theme.spacing.lg,
-        }}
-      >
-        {badge ? (
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              backgroundColor: theme.colors.accent,
-              color: "#000",
-              padding: "12px 24px",
-              borderRadius: theme.radii.md,
-              fontWeight: 700,
-              fontSize: theme.typography.fontSizeSm,
-            }}
-          >
-            {badge}
-          </div>
-        ) : (
-          <div />
-        )}
-        {logoUrl && (
-          <img
-            src={logoUrl}
-            alt=""
-            style={{ height: logoSize, width: "auto", objectFit: "contain" }}
-          />
-        )}
-      </div>
       {title && (
         <h1
           style={{
@@ -169,6 +125,6 @@ export function StatsSlide({
           </li>
         ))}
       </ul>
-    </div>
+    </SlideLayout>
   );
 }
