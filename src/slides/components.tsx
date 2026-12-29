@@ -372,7 +372,7 @@ export function IconRow({
   style,
   theme = defaultTheme,
 }: {
-  /** Character, such as "★". The loaded fonts must have it: Inter has no emoji */
+  /** Emoji or character */
   icon?: string;
   /** Image, used instead of `icon` */
   iconUrl?: string;

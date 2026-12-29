@@ -4,59 +4,48 @@ import { resolve } from "node:path";
 
 const ASSETS_DIR = resolve(import.meta.dirname, "../../assets");
 
-/**
- * Load an image file and convert it to a base64 data URL
- */
-export async function loadImageAsDataUrl(imagePath: string): Promise<string> {
-  const fullPath = imagePath.startsWith("/") ? imagePath : resolve(ASSETS_DIR, imagePath);
+const MIME_TYPES: Record<string, string> = {
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  gif: "image/gif",
+  svg: "image/svg+xml",
+  webp: "image/webp",
+};
 
-  if (!existsSync(fullPath)) {
-    throw new Error(`Image not found: ${fullPath}`);
+function findImage(imagePath: string): string {
+  // The assets folder of this package is searched last, for the placeholders
+  const candidates = [resolve(imagePath), resolve(ASSETS_DIR, imagePath)];
+  const fullPath = candidates.find((path) => existsSync(path));
+
+  if (!fullPath) {
+    throw new Error(`Image not found: ${candidates[0]}`);
   }
+  return fullPath;
+}
 
-  const buffer = await readFile(fullPath);
-  const base64 = buffer.toString("base64");
-
-  // Determine MIME type from extension
-  const ext = fullPath.split(".").pop()?.toLowerCase();
-  const mimeTypes: Record<string, string> = {
-    png: "image/png",
-    jpg: "image/jpeg",
-    jpeg: "image/jpeg",
-    gif: "image/gif",
-    svg: "image/svg+xml",
-    webp: "image/webp",
-  };
-
-  const mimeType = mimeTypes[ext || ""] || "application/octet-stream";
-  return `data:${mimeType};base64,${base64}`;
+function toDataUrl(path: string, buffer: Buffer): string {
+  const ext = path.split(".").pop()?.toLowerCase();
+  const mimeType = MIME_TYPES[ext || ""] || "application/octet-stream";
+  return `data:${mimeType};base64,${buffer.toString("base64")}`;
 }
 
 /**
- * Load an image file synchronously and convert it to a base64 data URL
+ * Load an image file and convert it to a base64 data URL.
+ * A relative path starts from the current directory
+ */
+export async function loadImageAsDataUrl(imagePath: string): Promise<string> {
+  const fullPath = findImage(imagePath);
+  return toDataUrl(fullPath, await readFile(fullPath));
+}
+
+/**
+ * Load an image file synchronously and convert it to a base64 data URL.
+ * A relative path starts from the current directory
  */
 export function loadImageAsDataUrlSync(imagePath: string): string {
-  const fullPath = imagePath.startsWith("/") ? imagePath : resolve(ASSETS_DIR, imagePath);
-
-  if (!existsSync(fullPath)) {
-    throw new Error(`Image not found: ${fullPath}`);
-  }
-
-  const buffer = readFileSync(fullPath);
-  const base64 = buffer.toString("base64");
-
-  const ext = fullPath.split(".").pop()?.toLowerCase();
-  const mimeTypes: Record<string, string> = {
-    png: "image/png",
-    jpg: "image/jpeg",
-    jpeg: "image/jpeg",
-    gif: "image/gif",
-    svg: "image/svg+xml",
-    webp: "image/webp",
-  };
-
-  const mimeType = mimeTypes[ext || ""] || "application/octet-stream";
-  return `data:${mimeType};base64,${base64}`;
+  const fullPath = findImage(imagePath);
+  return toDataUrl(fullPath, readFileSync(fullPath));
 }
 
 /**
@@ -72,14 +61,14 @@ export const placeholders = {
  * Get a placeholder image as a data URL
  */
 export async function getPlaceholder(name: keyof typeof placeholders): Promise<string> {
-  return loadImageAsDataUrl(placeholders[name]);
+  return loadImageAsDataUrl(resolve(ASSETS_DIR, placeholders[name]));
 }
 
 /**
  * Get a placeholder image as a data URL (synchronous)
  */
 export function getPlaceholderSync(name: keyof typeof placeholders): string {
-  return loadImageAsDataUrlSync(placeholders[name]);
+  return loadImageAsDataUrlSync(resolve(ASSETS_DIR, placeholders[name]));
 }
 
 /**

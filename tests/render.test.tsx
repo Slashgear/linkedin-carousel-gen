@@ -4,7 +4,12 @@ import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import jpeg from "jpeg-js";
 import { PDFDocument } from "pdf-lib";
-import { renderSlidesToPdf, renderSlideToJpeg, renderSlideToPng } from "../src/lib/render";
+import {
+  renderSlidesToPdf,
+  renderSlideToJpeg,
+  renderSlideToPng,
+  renderSlideToSvg,
+} from "../src/lib/render";
 import { Slide, Title } from "../src/slides/components";
 import { CTASlide, CoverSlide, ListSlide } from "../src/slides/generic";
 import { darkTheme, type ThemeTypography } from "../src/theme";
@@ -137,6 +142,30 @@ describe("fonts", () => {
 
     expect(warn).toHaveBeenCalledTimes(1);
     expect(warn.mock.calls[0]![0]).toContain("Missing Font");
+    warn.mockRestore();
+  });
+});
+
+describe("characters that Inter does not have", () => {
+  test.each(["🚀", "❤️", "1️⃣", "👨‍💻", "🇫🇷", "🏳️‍🌈", "👁️‍🗨️"])(
+    "%s is displayed as an image",
+    async (emoji) => {
+      const warn = spyOn(console, "warn").mockImplementation(() => {});
+      const svg = await renderSlideToSvg(<Slide>{emoji}</Slide>);
+
+      expect(svg).toContain("data:image/svg+xml;base64,");
+      expect(warn).not.toHaveBeenCalled();
+      warn.mockRestore();
+    },
+  );
+
+  test("warns once about the other ones", async () => {
+    const warn = spyOn(console, "warn").mockImplementation(() => {});
+    await renderSlideToSvg(<Slide>骨</Slide>);
+    await renderSlideToSvg(<Slide>骨</Slide>);
+
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls[0]![0]).toContain("骨");
     warn.mockRestore();
   });
 });
