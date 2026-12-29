@@ -15,6 +15,7 @@ Thanks for your interest in contributing to LinkedIn Carousel Generator!
 bun install          # Install dependencies
 bun run storybook    # Start Storybook for component development
 bun run generate     # Test PDF generation
+bun run test         # Run tests
 bun run typecheck    # Type check
 bun run lint         # Lint code
 bun run format       # Format code
@@ -24,6 +25,7 @@ bun run format       # Format code
 
 Please ensure:
 
+- [ ] `bun run test` passes
 - [ ] `bun run typecheck` passes
 - [ ] `bun run lint` passes
 - [ ] `bun run format:check` passes
