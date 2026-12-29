@@ -24,7 +24,7 @@ Tool to generate LinkedIn carousel posts as PDFs. Built with TypeScript, Bun, Re
 
 ## Quick Start
 
-You need [Node.js](https://nodejs.org) 20.11 or newer, or [Bun](https://bun.sh).
+You need [Node.js](https://nodejs.org) 24 or newer, or [Bun](https://bun.sh). For Node.js, prefer the active LTS version, currently 26.
 
 **1. Create a project**
 

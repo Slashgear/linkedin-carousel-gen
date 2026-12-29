@@ -20,7 +20,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -37,9 +37,6 @@ jobs:
       - name: Test
         run: bun run test
 
-      - name: Test the package in Node and Bun
-        run: bun run test:package
-
       - name: Build Storybook
         run: bun run build-storybook
 
@@ -48,3 +45,28 @@ jobs:
           bun run examples/tips-carousel.tsx
           bun run examples/product-launch.tsx
           bun run examples/event-promo.tsx
+
+  package:
+    name: package (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The minimum version in package.json, and the active LTS
+        node: [24, 26]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Test the package in Node and Bun
+        run: bun run test:package
