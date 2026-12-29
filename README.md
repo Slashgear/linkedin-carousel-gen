@@ -19,7 +19,8 @@ Tool to generate LinkedIn carousel posts as PDFs. Built with TypeScript, Bun, Re
 - **Theme System** - 7 built-in color themes (dark, light, blue, green, red, purple, orange)
 - **12 Generic Slides** - Reusable slide components for common carousel patterns
 - **Storybook** - Visual documentation and component playground
-- **PDF Export** - 1080x1080px LinkedIn-optimized carousel format
+- **PDF Export** - 1080x1080px LinkedIn-optimized carousel format, with PNG or JPEG images at the resolution of your choice
+- **Custom Fonts** - Inter included, or [bring your own](docs/THEMES.md#fonts)
 
 ## Installation
 
@@ -169,15 +170,15 @@ bun run format       # Format code with bun fmt
 
 For custom layouts, use the base components from `src/slides/components`:
 
-| Component   | Props                                      | Description                          |
-| ----------- | ------------------------------------------ | ------------------------------------ |
-| `Slide`     | `theme`, `style`, `children`               | Base container (1080x1080px)         |
-| `Badge`     | `theme`, `style`, `children`               | Colored label/tag                    |
-| `Title`     | `theme`, `style`, `children`, `highlight?` | Main heading with optional highlight |
-| `Subtitle`  | `theme`, `style`, `children`               | Secondary text                       |
-| `StatBox`   | `theme`, `style`, `value`, `label`         | Metric display box                   |
-| `CheckItem` | `theme`, `children`, `highlight?`          | Checklist item with checkmark        |
-| `CTABox`    | `theme`, `style`, `title`, `url`           | Call-to-action box                   |
+| Component   | Props                                                         | Description                              |
+| ----------- | ------------------------------------------------------------- | ---------------------------------------- |
+| `Slide`     | `theme`, `style`, `children`                                  | Base container (1080x1080px)             |
+| `Badge`     | `theme`, `style`, `children`                                  | Colored label/tag                        |
+| `Title`     | `theme`, `style`, `children`, `highlight?`, `highlightColor?` | Main heading, with `*passages*` to color |
+| `Subtitle`  | `theme`, `style`, `children`                                  | Secondary text                           |
+| `StatBox`   | `theme`, `style`, `value`, `label`                            | Metric display box                       |
+| `CheckItem` | `theme`, `children`, `highlight?`                             | Checklist item with checkmark            |
+| `CTABox`    | `theme`, `style`, `title`, `url`                              | Call-to-action box                       |
 
 Example:
 
@@ -195,6 +196,8 @@ import { purpleTheme } from "./src/theme";
   </CheckItem>
 </Slide>;
 ```
+
+Export with a higher resolution, lighter images or other fonts with the [options of the render functions](docs/USAGE.md#export-options).
 
 ## Documentation
 

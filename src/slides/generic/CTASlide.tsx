@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Theme } from "../../theme";
 import { defaultTheme } from "../../theme";
+import { highlightText } from "../highlight";
 
 export interface CTASlideProps {
   title: string;
@@ -108,6 +109,7 @@ export function CTASlide({
         )}
         <h1
           style={{
+            fontFamily: theme.typography.headingFontFamily,
             fontSize: theme.typography.fontSizeXl,
             fontWeight: 700,
             margin: 0,
@@ -116,7 +118,7 @@ export function CTASlide({
             textAlign: "center",
           }}
         >
-          {title}
+          {highlightText(title, theme.colors.accent)}
         </h1>
         {subtitle && (
           <p

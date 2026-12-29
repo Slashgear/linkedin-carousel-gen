@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Theme } from "../../theme";
 import { defaultTheme } from "../../theme";
+import { highlightText } from "../highlight";
 
 export interface ListItem {
   text: string;
@@ -96,6 +97,7 @@ export function ListSlide({
       </div>
       <h1
         style={{
+          fontFamily: theme.typography.headingFontFamily,
           fontSize: theme.typography.fontSizeXl,
           fontWeight: 700,
           margin: 0,
@@ -103,7 +105,7 @@ export function ListSlide({
           lineHeight: 1.2,
         }}
       >
-        {title}
+        {highlightText(title, theme.colors.accent)}
       </h1>
       <div
         style={{

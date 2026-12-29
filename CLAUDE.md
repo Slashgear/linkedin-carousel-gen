@@ -30,7 +30,7 @@ bun run format:check # Check formatting without writing
 
 ### Core Files
 
-- `src/lib/render.tsx` - Core rendering functions (`renderSlidesToPdf`, `renderSlideToPng`)
+- `src/lib/render.tsx` - Core rendering functions (`renderSlidesToPdf`, `renderSlideToPng`, `renderSlideToJpeg`)
 - `src/lib/images.ts` - Image loading utilities for Satori
 - `index.ts` - Entry point, defines which slides to render
 
@@ -43,6 +43,7 @@ bun run format:check # Check formatting without writing
 
 ### Slide Components
 
+- `src/slides/highlight.tsx` - Colors the `*passages*` of titles
 - `src/slides/components.tsx` - Base components (Slide, Badge, Title, StatBox, CheckItem, CTABox)
 - `src/slides/generic/` - 12 generic slide components:
   - CoverSlide, ProblemSlide, SolutionSlide, ListSlide

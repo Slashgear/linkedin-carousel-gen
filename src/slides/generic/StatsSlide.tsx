@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Theme } from "../../theme";
 import { defaultTheme } from "../../theme";
+import { highlightText } from "../highlight";
 
 export interface StatItem {
   value: string;
@@ -89,6 +90,7 @@ export function StatsSlide({
       {title && (
         <h1
           style={{
+            fontFamily: theme.typography.headingFontFamily,
             fontSize: theme.typography.fontSizeXl,
             fontWeight: 700,
             margin: 0,
@@ -96,7 +98,7 @@ export function StatsSlide({
             lineHeight: 1.2,
           }}
         >
-          {title}
+          {highlightText(title, theme.colors.accent)}
         </h1>
       )}
       <div
@@ -131,6 +133,7 @@ export function StatsSlide({
           >
             <span
               style={{
+                fontFamily: theme.typography.headingFontFamily,
                 fontSize: theme.typography.fontSizeXl,
                 fontWeight: 700,
                 color: theme.colors.accent,

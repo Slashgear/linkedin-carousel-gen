@@ -119,6 +119,7 @@ export function ProfileSlide({
         {/* Name */}
         <h1
           style={{
+            fontFamily: theme.typography.headingFontFamily,
             fontSize: theme.typography.fontSizeXl,
             fontWeight: 700,
             margin: 0,

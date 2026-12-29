@@ -1,9 +1,13 @@
-import { expect, test } from "bun:test";
+import { describe, expect, spyOn, test } from "bun:test";
+import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
+import jpeg from "jpeg-js";
 import { PDFDocument } from "pdf-lib";
-import { renderSlidesToPdf } from "../src/lib/render";
+import { renderSlidesToPdf, renderSlideToJpeg, renderSlideToPng } from "../src/lib/render";
+import { Slide, Title } from "../src/slides/components";
 import { CTASlide, CoverSlide, ListSlide } from "../src/slides/generic";
+import { darkTheme, type ThemeTypography } from "../src/theme";
 import { pngSize } from "./png";
 
 test("renderSlidesToPdf creates one 1080x1080 page per slide", async () => {
@@ -41,4 +45,98 @@ test("slides render from any working directory", async () => {
 
   expect(stderr).toBe("");
   expect(pngSize(Buffer.from(stdout))).toEqual({ width: 1080, height: 1080 });
+});
+
+describe("scale", () => {
+  test("multiplies the size of the image", async () => {
+    const png = await renderSlideToPng(<CoverSlide title="Cover" />, { scale: 2 });
+
+    expect(pngSize(png)).toEqual({ width: 2160, height: 2160 });
+  });
+
+  test("does not change the size of the PDF pages", async () => {
+    const slides = [<CoverSlide title="Cover" />];
+    const pdf = await PDFDocument.load(await renderSlidesToPdf(slides, { scale: 2 }));
+
+    expect(pdf.getPage(0).getSize()).toEqual({ width: 1080, height: 1080 });
+  });
+
+  test("must be greater than 0", async () => {
+    await expect(renderSlideToPng(null, { scale: 0 })).rejects.toThrow('"scale"');
+  });
+});
+
+describe("JPEG", () => {
+  test("renders at the requested scale, on white if the slide is transparent", async () => {
+    const image = jpeg.decode(await renderSlideToJpeg(null, { scale: 0.5 }));
+
+    expect([image.width, image.height]).toEqual([540, 540]);
+    expect([...image.data.subarray(0, 3)]).toEqual([255, 255, 255]);
+  });
+
+  test("a lower quality gives a smaller PDF", async () => {
+    const slides = [<CoverSlide title="Cover" />];
+    const high = await renderSlidesToPdf(slides, { format: "jpeg" });
+    const low = await renderSlidesToPdf(slides, { format: "jpeg", quality: 40 });
+
+    expect(Buffer.from(high).includes("DCTDecode")).toBe(true);
+    expect(low.length).toBeLessThan(high.length);
+  });
+
+  test("quality must be from 1 to 100", async () => {
+    await expect(renderSlideToJpeg(null, { quality: 0 })).rejects.toThrow('"quality"');
+  });
+});
+
+describe("fonts", () => {
+  const slide = (fontFamily: string) => (
+    <Slide
+      theme={{ ...darkTheme, typography: { ...darkTheme.typography, fontFamily } }}
+      style={{ fontWeight: 400 }}
+    >
+      <Title style={{ fontWeight: 400 }}>Title</Title>
+    </Slide>
+  );
+  // Inter Bold stands in for another font
+  const data = readFileSync(resolve(import.meta.dir, "../assets/fonts/Inter-Bold.ttf"));
+
+  test("uses the fonts passed in the options, without a warning", async () => {
+    const warn = spyOn(console, "warn").mockImplementation(() => {});
+    const inter = await renderSlideToPng(slide("Inter"));
+    const custom = await renderSlideToPng(slide("Custom, sans-serif"), {
+      fonts: [{ name: "Custom", data, weight: 400 }],
+    });
+
+    expect(custom.equals(inter)).toBe(false);
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  test("titles use the heading font of the theme", async () => {
+    const png = (typography: Partial<ThemeTypography>) =>
+      renderSlideToPng(
+        <CoverSlide
+          theme={{ ...darkTheme, typography: { ...darkTheme.typography, ...typography } }}
+          title="Title"
+        />,
+        { fonts: [{ name: "Custom", data, weight: 400 }] },
+      );
+    const inter = await png({});
+
+    // The title is the only text of the slide
+    expect((await png({ headingFontFamily: "Inter" })).equals(inter)).toBe(true);
+    expect(
+      (await png({ headingFontFamily: "Custom" })).equals(await png({ fontFamily: "Custom" })),
+    ).toBe(true);
+  });
+
+  test("warns once when a font is not loaded", async () => {
+    const warn = spyOn(console, "warn").mockImplementation(() => {});
+    await renderSlideToPng(slide("Missing Font"));
+    await renderSlideToPng(slide("Missing Font"));
+
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls[0]![0]).toContain("Missing Font");
+    warn.mockRestore();
+  });
 });
