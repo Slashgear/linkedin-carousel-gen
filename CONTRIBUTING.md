@@ -32,7 +32,7 @@ Please ensure:
 - [ ] `bun run typecheck` passes
 - [ ] `bun run lint` passes
 - [ ] `bun run format:check` passes
-- [ ] Examples build successfully: `bun run examples/*.tsx`
+- [ ] Examples build successfully: `bun run examples/tips-carousel/index.tsx`
 - [ ] New features have Storybook stories
 
 ## Pull Request Process
@@ -109,6 +109,13 @@ Skip changesets for:
 1. Create preset in `src/theme/presets/`
 2. Export from `src/theme/index.ts`
 3. Update `docs/THEMES.md`
+
+## Adding New Examples
+
+1. Create a folder in `examples/`: `slides.tsx` for the slides, which Storybook displays too, and `index.tsx` to load the files and generate the PDF
+2. Use a fictional brand, and only fonts and images with a license that allows it. Add their license or credits next to them
+3. Add a gallery in `src/stories/galleries/`, and the example to `.github/workflows/`
+4. Add it to `scripts/generate-previews.tsx`, run `bun scripts/generate-previews.tsx`, and add the image to `README.md`
 
 ## Documentation
 

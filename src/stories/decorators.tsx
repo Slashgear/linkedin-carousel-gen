@@ -1,12 +1,6 @@
-import {
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type JSX,
-  type ReactNode,
-} from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { Decorator } from "@storybook/react-vite";
+import type { CarouselSlide } from "../lib/render";
 import * as theme from "../theme";
 
 const SLIDE_WIDTH = 1080;
@@ -89,8 +83,11 @@ export const withTheme: Decorator = (Story, { args, globals }) => (
   <Story args={{ theme: themes[globals.theme as keyof typeof themes], ...args }} />
 );
 
+const getSlide = (slide: CarouselSlide): ReactNode =>
+  typeof slide === "object" && slide !== null && "slide" in slide ? slide.slide : slide;
+
 interface GalleryPreviewProps {
-  slides: JSX.Element[];
+  slides: CarouselSlide[];
   pdfUrl: string;
   title: string;
   description?: string;
@@ -131,7 +128,7 @@ export function GalleryPreview({ slides, pdfUrl, title, description }: GalleryPr
       >
         {slides.map((slide, index) => (
           <SlidePreview key={index} width="min(432px, 100%)">
-            {slide}
+            {getSlide(slide)}
           </SlidePreview>
         ))}
       </div>

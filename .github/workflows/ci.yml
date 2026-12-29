@@ -42,9 +42,12 @@ jobs:
 
       - name: Build example carousels (E2E)
         run: |
-          bun run examples/tips-carousel.tsx
-          bun run examples/product-launch.tsx
-          bun run examples/event-promo.tsx
+          bun run examples/pollinator-count/index.tsx
+          bun run examples/cli-release/index.tsx
+          bun run examples/film-festival/index.tsx
+          bun run examples/tips-carousel/index.tsx
+          bun run examples/product-launch/index.tsx
+          bun run examples/event-promo/index.tsx
 
   package:
     name: package (Node ${{ matrix.node }})
