@@ -1,6 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ProfileSlide } from "../../slides/generic";
 
+/**
+ * Introduces a person, such as a speaker or the author.
+ *
+ * - **Use it** to announce a speaker, or before the last slide to introduce yourself.
+ * - **Photo:** square, at least 320x320px, with the face in the center.
+ * - **Bio:** one or two sentences.
+ */
 const meta: Meta<typeof ProfileSlide> = {
   title: "Slides/ProfileSlide",
   component: ProfileSlide,
@@ -9,6 +16,7 @@ const meta: Meta<typeof ProfileSlide> = {
 export default meta;
 type Story = StoryObj<typeof ProfileSlide>;
 
+/** All the details: photo, bio, badge and accounts. */
 export const Full: Story = {
   args: {
     name: "Jean Dupont",
@@ -24,6 +32,7 @@ export const Full: Story = {
   },
 };
 
+/** Only the name and the role. */
 export const Minimal: Story = {
   args: {
     name: "Marie Martin",
@@ -31,6 +40,7 @@ export const Minimal: Story = {
   },
 };
 
+/** With a photo and a short bio. */
 export const WithAvatar: Story = {
   args: {
     name: "Pierre Durand",
@@ -40,6 +50,7 @@ export const WithAvatar: Story = {
   },
 };
 
+/** With the accounts to follow. */
 export const WithSocials: Story = {
   args: {
     name: "Sophie Bernard",
@@ -51,6 +62,7 @@ export const WithSocials: Story = {
   },
 };
 
+/** The logo goes in the top right corner. */
 export const WithLogo: Story = {
   args: {
     name: "Jean Dupont",

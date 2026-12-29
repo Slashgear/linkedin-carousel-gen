@@ -74,8 +74,11 @@ function TipsCarouselGallery() {
 const meta: Meta<typeof TipsCarouselGallery> = {
   title: "Galleries/Tips Carousel",
   component: TipsCarouselGallery,
+  // The texts around the slides are dark
+  globals: { backgrounds: { value: "light" } },
   parameters: {
     layout: "padded",
+    slidePreview: false,
   },
 };
 

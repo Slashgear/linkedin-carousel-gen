@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ComparisonSlide } from "../../slides/generic";
 
+/**
+ * Compares two sides, in two columns.
+ *
+ * - **Use it** for a before and after, or for two options. For more than two options, use one slide for each.
+ * - **Length:** three to five rows per side, of a few words. The same number on both sides is easier to compare.
+ */
 const meta: Meta<typeof ComparisonSlide> = {
   title: "Slides/ComparisonSlide",
   component: ComparisonSlide,
@@ -9,6 +15,7 @@ const meta: Meta<typeof ComparisonSlide> = {
 export default meta;
 type Story = StoryObj<typeof ComparisonSlide>;
 
+/** The left side is dimmed, and the right side is the good one. */
 export const BeforeAfter: Story = {
   args: {
     title: "La transformation",
@@ -29,6 +36,7 @@ export const BeforeAfter: Story = {
   },
 };
 
+/** `mode="vs"` treats both sides alike, without choosing a winner. */
 export const VsMode: Story = {
   args: {
     title: "Quel choix faire ?",
@@ -40,6 +48,7 @@ export const VsMode: Story = {
   },
 };
 
+/** Without a title, when the titles of the columns are enough. */
 export const WithoutTitle: Story = {
   args: {
     mode: "before-after",

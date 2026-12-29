@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ChecklistSlide } from "../../slides/generic";
 
+/**
+ * Shows a list of items, checked or not.
+ *
+ * - **Use it** for what is included, for requirements or for progress. For tips, prefer `ListSlide`.
+ * - **Length:** three to six items, on one line each.
+ */
 const meta: Meta<typeof ChecklistSlide> = {
   title: "Slides/ChecklistSlide",
   component: ChecklistSlide,
@@ -9,6 +15,7 @@ const meta: Meta<typeof ChecklistSlide> = {
 export default meta;
 type Story = StoryObj<typeof ChecklistSlide>;
 
+/** All the items are checked by default. */
 export const AllChecked: Story = {
   args: {
     title: "Le CFP LyonJS, c'est :",
@@ -22,6 +29,7 @@ export const AllChecked: Story = {
   },
 };
 
+/** `checked: false` dims an item and empties its circle. */
 export const PartiallyChecked: Story = {
   args: {
     title: "Votre progression",
@@ -34,6 +42,7 @@ export const PartiallyChecked: Story = {
   },
 };
 
+/** `highlight` colors the important word of each item. */
 export const WithHighlights: Story = {
   args: {
     title: "Ce qu'on offre",
@@ -46,6 +55,7 @@ export const WithHighlights: Story = {
   },
 };
 
+/** The logo goes in the top right corner. */
 export const WithLogo: Story = {
   args: {
     title: "Le CFP LyonJS, c'est :",

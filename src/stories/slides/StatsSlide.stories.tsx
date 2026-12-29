@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { StatsSlide } from "../../slides/generic";
 
+/**
+ * Shows key figures in large type.
+ *
+ * - **Use it** to prove a point with numbers. For figures with a longer explanation, prefer `KeyValueRow`.
+ * - **Length:** two to four figures, with one to three words each. The label gives the unit or the period.
+ */
 const meta: Meta<typeof StatsSlide> = {
   title: "Slides/StatsSlide",
   component: StatsSlide,
@@ -9,6 +15,7 @@ const meta: Meta<typeof StatsSlide> = {
 export default meta;
 type Story = StoryObj<typeof StatsSlide>;
 
+/** Up to three figures side by side. */
 export const Row: Story = {
   args: {
     title: "Nos résultats",
@@ -22,6 +29,7 @@ export const Row: Story = {
   },
 };
 
+/** Two per row. It applies by itself from four figures. */
 export const Grid: Story = {
   args: {
     title: "En chiffres",
@@ -35,6 +43,7 @@ export const Grid: Story = {
   },
 };
 
+/** Without a title, when the previous slide introduces the figures. */
 export const WithoutTitle: Story = {
   args: {
     badge: "IMPACT",
@@ -45,6 +54,7 @@ export const WithoutTitle: Story = {
   },
 };
 
+/** The logo goes in the top right corner. */
 export const WithLogo: Story = {
   args: {
     title: "Nos résultats",

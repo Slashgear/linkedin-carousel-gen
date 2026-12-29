@@ -166,8 +166,11 @@ function EventPromoCarouselGallery() {
 const meta: Meta<typeof EventPromoCarouselGallery> = {
   title: "Galleries/Event Promo Carousel",
   component: EventPromoCarouselGallery,
+  // The texts around the slides are dark
+  globals: { backgrounds: { value: "light" } },
   parameters: {
     layout: "padded",
+    slidePreview: false,
   },
 };
 
