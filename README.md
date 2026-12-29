@@ -19,7 +19,7 @@ Tool to generate LinkedIn carousel posts as PDFs. Built with TypeScript, Bun, Re
 - **Theme System** - 7 built-in color themes (dark, light, blue, green, red, purple, orange)
 - **12 Generic Slides** - Reusable slide components for common carousel patterns
 - **Storybook** - Visual documentation and component playground
-- **PDF Export** - 1080x1080px LinkedIn-optimized carousel format, with PNG or JPEG images at the resolution of your choice
+- **PDF Export** - Square (1080x1080px) or portrait (1080x1350px) slides, with PNG or JPEG images at the resolution of your choice
 - **Accessible Text** - The PDF contains the text of the slides, your descriptions and tags for screen readers, and you can [export a text version](docs/USAGE.md#accessibility)
 - **Custom Fonts** - Inter included, or [bring your own](docs/THEMES.md#fonts)
 
@@ -141,7 +141,7 @@ For custom layouts, use the base components from `@slashgear/linkedin-carousel-g
 
 | Component     | Props                                                                                   | Description                                        |
 | ------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| `Slide`       | `theme`, `style`, `children`                                                            | Base container (1080x1080px)                       |
+| `Slide`       | `theme`, `style`, `children`                                                            | Base container, as big as the slide                |
 | `Badge`       | `theme`, `style`, `children`                                                            | Colored label/tag                                  |
 | `Title`       | `theme`, `style`, `children`, `highlight?`, `highlightColor?`                           | Main heading, with `*passages*` to color           |
 | `Subtitle`    | `theme`, `style`, `children`                                                            | Secondary text                                     |

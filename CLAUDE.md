@@ -95,6 +95,6 @@ import { greenTheme } from "./src/theme";
 
 ## Output
 
-Generated PDFs and PNGs are stored in `out/`. Slides are 1080x1080px (LinkedIn carousel format).
+Generated PDFs and PNGs are stored in `out/`. Slides are 1080x1080px (LinkedIn carousel format), or 1080x1350px with the `size: "portrait"` option.
 
 Use `renderSlidesToPdf(slides)` for PDF output and `renderSlideToPng(slide)` for individual PNG images.

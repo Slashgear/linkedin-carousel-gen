@@ -5,7 +5,7 @@ import { ImageTextSlide } from "../../slides/generic";
  * Shows an image on the whole slide, with a short text over it.
  *
  * - **Use it** to give atmosphere between two dense slides. If the text matters more than the image, prefer `CoverSlide` or a `FadedImage`.
- * - **Image:** square, at least 1080x1080px. The edges of other formats are cropped.
+ * - **Image:** of the size of the slide, at least 1080px wide. The edges of other formats are cropped.
  * - **Text:** put it where the image has the least detail, with `position`.
  */
 const meta = preview.meta({

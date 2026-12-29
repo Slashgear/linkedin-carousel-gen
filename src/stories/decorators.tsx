@@ -11,6 +11,9 @@ import * as theme from "../theme";
 
 const SLIDE_WIDTH = 1080;
 
+/** Height of the slides, by size */
+export const sizes = { square: 1080, portrait: 1350 };
+
 export const themes = {
   dark: theme.darkTheme,
   light: theme.lightTheme,
@@ -25,10 +28,12 @@ export const themes = {
 export function SlidePreview({
   children,
   width,
+  size = "square",
   style,
 }: {
   children: ReactNode;
   width: CSSProperties["width"];
+  size?: keyof typeof sizes;
   style?: CSSProperties;
 }) {
   const frame = useRef<HTMLDivElement>(null);
@@ -48,7 +53,7 @@ export function SlidePreview({
       ref={frame}
       style={{
         width,
-        aspectRatio: "1",
+        aspectRatio: `${SLIDE_WIDTH} / ${sizes[size]}`,
         overflow: "hidden",
         borderRadius: 8,
         boxShadow: "0 4px 20px rgba(0, 0, 0, 0.3)",
@@ -58,7 +63,7 @@ export function SlidePreview({
       <div
         style={{
           width: SLIDE_WIDTH,
-          height: SLIDE_WIDTH,
+          height: sizes[size],
           transform: `scale(${scale})`,
           transformOrigin: "top left",
           // The docs pages set another one
@@ -72,13 +77,16 @@ export function SlidePreview({
 }
 
 /** Set `parameters: { slidePreview: false }` on the stories that are not a single slide */
-export const withSlidePreview: Decorator = (Story, { parameters, viewMode }) => {
+export const withSlidePreview: Decorator = (Story, { globals, parameters, viewMode }) => {
   if (parameters.slidePreview === false) return <Story />;
 
   // Smaller than the screen on phones. The docs have margins on each side
   const margins = viewMode === "docs" ? 110 : 32;
   return (
-    <SlidePreview width={`min(648px, 100vw - ${margins}px)`}>
+    <SlidePreview
+      size={globals.size as keyof typeof sizes}
+      width={`min(648px, 100vw - ${margins}px)`}
+    >
       <Story />
     </SlidePreview>
   );

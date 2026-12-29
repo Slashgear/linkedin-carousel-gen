@@ -6,7 +6,7 @@ import { CoverSlide } from "../../slides/generic";
  *
  * - **Use it** once, as the first slide. For a photo with a text in the middle of the carousel, prefer `ImageTextSlide`.
  * - **Title:** about 25 characters fit on a line. Two or three lines are easy to read.
- * - **Background image:** square, at least 1080x1080px. The band behind the text keeps it readable.
+ * - **Background image:** of the size of the slide, at least 1080px wide. The band behind the text keeps it readable.
  */
 const meta = preview.meta({
   title: "Slides/CoverSlide",
