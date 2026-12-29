@@ -23,6 +23,8 @@ Tool to generate LinkedIn carousel posts as PDFs. Built with TypeScript, Bun, Re
 
 ## Installation
 
+Requires [Bun](https://bun.sh) 1.5 or newer (run `bun upgrade` to update).
+
 ```bash
 bun install
 ```

@@ -26,6 +26,7 @@ export function Slide({
         color: theme.colors.text,
         fontFamily: theme.typography.fontFamily,
         padding: theme.spacing.slidePadding,
+        boxSizing: "border-box",
         ...style,
       }}
     >

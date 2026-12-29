@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Slide, Title, Subtitle, Badge, CheckItem, CTABox } from "../../slides/components";
 import { blueTheme } from "../../theme";
 import { GalleryPreview } from "../decorators";

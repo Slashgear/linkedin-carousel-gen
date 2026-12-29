@@ -132,6 +132,7 @@ export function ChecklistSlide({
                 justifyContent: "center",
                 width: 40,
                 height: 40,
+                boxSizing: "border-box",
                 borderRadius: 20,
                 backgroundColor: item.checked !== false ? theme.colors.accent : "transparent",
                 border: item.checked !== false ? "none" : `2px solid ${theme.colors.textMuted}`,

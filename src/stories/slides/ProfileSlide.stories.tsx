@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ProfileSlide } from "../../slides/generic";
 
 const meta: Meta<typeof ProfileSlide> = {

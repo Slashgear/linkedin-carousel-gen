@@ -1,5 +1,5 @@
 import type { ReactNode, JSX } from "react";
-import type { Decorator } from "@storybook/react";
+import type { Decorator } from "@storybook/react-vite";
 import { ThemeProvider } from "../theme/context";
 import type { Theme } from "../theme";
 
