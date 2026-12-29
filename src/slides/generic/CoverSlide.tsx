@@ -2,7 +2,9 @@ import type { CSSProperties } from "react";
 import type { Theme } from "../../theme";
 import { defaultTheme } from "../../theme";
 import { bandColor } from "../band";
+import { Badge } from "../components";
 import { highlightText } from "../highlight";
+import { SlideLayout } from "../layout";
 
 export interface CoverSlideProps {
   /** Title. Put passages between asterisks to color them: `a *word*` */
@@ -33,59 +35,24 @@ export function CoverSlide({
   highlight,
   backgroundImage,
   logoUrl,
-  logoSize = 64,
+  logoSize,
   theme = defaultTheme,
   style,
 }: CoverSlideProps) {
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        backgroundColor: theme.colors.background,
-        color: theme.colors.text,
-        fontFamily: theme.typography.fontFamily,
-        padding: theme.spacing.slidePadding,
-        overflow: "hidden",
-        boxSizing: "border-box",
-        backgroundImage: backgroundImage ? `url(${backgroundImage})` : undefined,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        ...style,
-      }}
+    <SlideLayout
+      backgroundImage={backgroundImage}
+      logoUrl={logoUrl}
+      logoSize={logoSize}
+      theme={theme}
+      style={style}
     >
-      {/* Header with logo */}
-      <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: theme.spacing.md }}>
-        {logoUrl && (
-          <img
-            src={logoUrl}
-            alt=""
-            style={{ height: logoSize, width: "auto", objectFit: "contain" }}
-          />
-        )}
-      </div>
-
       {/* Spacer */}
       <div style={{ flex: 1 }} />
 
       {badge && (
         <div style={{ display: "flex", marginBottom: theme.spacing.xl }}>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              backgroundColor: theme.colors.accent,
-              color: "#000",
-              padding: "12px 24px",
-              borderRadius: theme.radii.md,
-              fontWeight: 700,
-              fontSize: theme.typography.fontSizeSm,
-            }}
-          >
-            {badge}
-          </div>
+          <Badge theme={theme}>{badge}</Badge>
         </div>
       )}
       <div
@@ -121,6 +88,6 @@ export function CoverSlide({
           </p>
         )}
       </div>
-    </div>
+    </SlideLayout>
   );
 }
