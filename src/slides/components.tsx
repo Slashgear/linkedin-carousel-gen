@@ -6,7 +6,7 @@ import { highlightText } from "./highlight";
 // Legacy colors export for backward compatibility
 export const colors = defaultTheme.colors;
 
-/** Container of a slide, 1080x1080px */
+/** Container of a slide, which fills it */
 export function Slide({
   children,
   style,

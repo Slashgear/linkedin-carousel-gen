@@ -15,15 +15,22 @@ const FONTS_DIR = resolve(import.meta.dirname, "../../assets/fonts");
 const SLIDE_WIDTH = 1080;
 const SLIDE_HEIGHT = 1080;
 
+const HEIGHTS = { square: SLIDE_HEIGHT, portrait: 1350 };
+
 export type { Font };
 
+/** Size of the slides: 1080x1080 for "square", 1080x1350 for "portrait" */
+export type SlideSize = keyof typeof HEIGHTS;
+
 export interface SvgOptions {
+  /** "square" (1080x1080) or "portrait" (1080x1350, taller on phones). Defaults to "square" */
+  size?: SlideSize;
   /** Fonts to load in addition to Inter: one entry per weight and style */
   fonts?: Font[];
 }
 
 export interface ImageOptions extends SvgOptions {
-  /** Pixels per slide pixel: 2 renders a 2160x2160 image. Defaults to 1 */
+  /** Pixels per slide pixel: 2 renders a 2160x2160 image for a square slide. Defaults to 1 */
   scale?: number;
 }
 
@@ -50,6 +57,13 @@ export interface DescribedSlide {
 }
 
 export type CarouselSlide = ReactNode | DescribedSlide;
+
+function getHeight(size: SlideSize = "square"): number {
+  if (!Object.hasOwn(HEIGHTS, size)) {
+    throw new RangeError(`"size" must be "square" or "portrait", got "${size}"`);
+  }
+  return HEIGHTS[size];
+}
 
 let interLoaded: Font[] | null = null;
 
@@ -118,7 +132,7 @@ async function drawSvg(element: ReactNode, options: SvgOptions): Promise<string>
   // With `loadAdditionalAsset`, Satori fails on null and undefined
   const svg = await satori(element ?? "", {
     width: SLIDE_WIDTH,
-    height: SLIDE_HEIGHT,
+    height: getHeight(options.size),
     fonts,
     loadAdditionalAsset: loadMissingCharacter,
     onNodeDetected: (node) => warnIfFontIsMissing(node.props?.style?.fontFamily, fonts),
@@ -213,7 +227,7 @@ async function locateContent(slide: ReactNode, options: SvgOptions): Promise<Sli
   // With `embedFont: false`, the words are texts instead of paths
   const svg = await satori(<>{measurable}</>, {
     width: SLIDE_WIDTH,
-    height: SLIDE_HEIGHT,
+    height: getHeight(options.size),
     fonts: [...(await loadInter()), ...(options.fonts ?? [])],
     embedFont: false,
     loadAdditionalAsset: loadMissingCharacter,
@@ -246,7 +260,7 @@ export async function renderSlidesToPdf(
     const content = await locateContent(slide, options);
     warnIfTextIsCut(content, `Slide ${index + 1}`);
     allBlocks.push(...content.blocks);
-    pdf.addPage({ image, alt, ...content }, SLIDE_WIDTH, SLIDE_HEIGHT);
+    pdf.addPage({ image, alt, ...content }, SLIDE_WIDTH, getHeight(options.size));
   }
 
   pdf.finish({ title: title ?? findTitle(allBlocks), lang });

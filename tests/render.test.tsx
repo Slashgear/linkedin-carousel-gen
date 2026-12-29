@@ -13,6 +13,7 @@ import {
 import { Slide, Title } from "../src/slides/components";
 import { CTASlide, CoverSlide, ListSlide } from "../src/slides/generic";
 import { darkTheme, type ThemeTypography } from "../src/theme";
+import { readTags } from "./pdf";
 import { pngSize } from "./png";
 
 test("renderSlidesToPdf creates one 1080x1080 page per slide", async () => {
@@ -50,6 +51,39 @@ test("slides render from any working directory", async () => {
 
   expect(stderr).toBe("");
   expect(pngSize(Buffer.from(stdout))).toEqual({ width: 1080, height: 1080 });
+});
+
+describe("size", () => {
+  const slide = <CoverSlide title="Cover" subtitle="At the bottom" />;
+
+  test("portrait slides are 1080x1350", async () => {
+    const pdf = await PDFDocument.load(await renderSlidesToPdf([slide], { size: "portrait" }));
+
+    expect(pdf.getPage(0).getSize()).toEqual({ width: 1080, height: 1350 });
+    expect(pngSize(await renderSlideToPng(slide, { size: "portrait" }))).toEqual({
+      width: 1080,
+      height: 1350,
+    });
+    expect(pngSize(await renderSlideToPng(slide, { size: "portrait", scale: 2 }))).toEqual({
+      width: 2160,
+      height: 2700,
+    });
+  });
+
+  test("the text of the PDF doesn't depend on the size", async () => {
+    const [square, portrait] = await Promise.all(
+      (["square", "portrait"] as const).map(async (size) =>
+        readTags(await PDFDocument.load(await renderSlidesToPdf([slide], { size }))),
+      ),
+    );
+
+    expect(portrait).toEqual(square!);
+  });
+
+  test("rejects another size", async () => {
+    // @ts-expect-error
+    await expect(renderSlideToPng(slide, { size: "landscape" })).rejects.toThrow('got "landscape"');
+  });
 });
 
 describe("scale", () => {

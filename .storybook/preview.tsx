@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 import addonDocs from "@storybook/addon-docs";
 import { definePreview } from "@storybook/react-vite";
-import { themes, withSlidePreview, withTheme } from "../src/stories/decorators";
+import { sizes, themes, withSlidePreview, withTheme } from "../src/stories/decorators";
 import "./preview.css";
 
 export default definePreview({
@@ -35,6 +35,18 @@ export default definePreview({
     },
   },
   globalTypes: {
+    size: {
+      description: "Size of the slides",
+      toolbar: {
+        title: "Size",
+        icon: "grow",
+        items: Object.entries(sizes).map(([value, height]) => ({
+          value,
+          title: `${value} (1080x${height})`,
+        })),
+        dynamicTitle: true,
+      },
+    },
     theme: {
       description: "Theme of the slides",
       toolbar: {
@@ -46,6 +58,7 @@ export default definePreview({
     },
   },
   initialGlobals: {
+    size: "square",
     backgrounds: { value: "gray" },
     theme: "dark",
   },

@@ -32,6 +32,9 @@ for (const [index, slide] of slides.entries()) {
 The render functions take options as their second argument:
 
 ```tsx
+// 1080x1350 slides
+await renderSlidesToPdf(slides, { size: "portrait" });
+
 // 2160x2160 images, compressed as JPEG
 await renderSlidesToPdf(slides, { scale: 2, format: "jpeg", quality: 90 });
 
@@ -40,14 +43,17 @@ await renderSlideToPng(slide, { scale: 2 });
 await renderSlideToJpeg(slide, { scale: 2, quality: 90 });
 ```
 
-| Option    | Default | Description                                                              |
-| --------- | ------- | ------------------------------------------------------------------------ |
-| `scale`   | `1`     | Pixels per slide pixel. `2` gives sharper text on high-density screens   |
-| `format`  | `"png"` | Images of the PDF: `"png"` (lossless) or `"jpeg"` (lighter with photos)  |
-| `quality` | `90`    | JPEG quality, from 1 to 100                                              |
-| `fonts`   | `[]`    | Fonts to load in addition to Inter, see [Fonts](THEMES.md#fonts)         |
-| `title`   |         | Title of the PDF. By default, the first title of the slides              |
-| `lang`    |         | Language of the PDF, such as `"en"`, see [Accessibility](#accessibility) |
+| Option    | Default    | Description                                                                           |
+| --------- | ---------- | ------------------------------------------------------------------------------------- |
+| `size`    | `"square"` | `"square"` is 1080x1080px. `"portrait"` is 1080x1350px, and takes more room on phones |
+| `scale`   | `1`        | Pixels per slide pixel. `2` gives sharper text on high-density screens                |
+| `format`  | `"png"`    | Images of the PDF: `"png"` (lossless) or `"jpeg"` (lighter with photos)               |
+| `quality` | `90`       | JPEG quality, from 1 to 100                                                           |
+| `fonts`   | `[]`       | Fonts to load in addition to Inter, see [Fonts](THEMES.md#fonts)                      |
+| `title`   |            | Title of the PDF. By default, the first title of the slides                           |
+| `lang`    |            | Language of the PDF, such as `"en"`, see [Accessibility](#accessibility)              |
+
+The slides adapt to both sizes. All the slides of a PDF have the same one.
 
 ## Accessibility
 
