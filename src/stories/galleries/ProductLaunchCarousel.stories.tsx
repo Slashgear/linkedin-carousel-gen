@@ -122,8 +122,11 @@ function ProductLaunchCarouselGallery() {
 const meta: Meta<typeof ProductLaunchCarouselGallery> = {
   title: "Galleries/Product Launch Carousel",
   component: ProductLaunchCarouselGallery,
+  // The texts around the slides are dark
+  globals: { backgrounds: { value: "light" } },
   parameters: {
     layout: "padded",
+    slidePreview: false,
   },
 };
 

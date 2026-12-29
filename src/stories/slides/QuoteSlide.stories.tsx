@@ -1,6 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { QuoteSlide } from "../../slides/generic";
 
+/**
+ * Puts a quote and its author forward.
+ *
+ * - **Use it** for a testimonial or a strong sentence. Ask people before you quote them.
+ * - **Length:** one or two sentences. Under 200 characters, the quote stays easy to read on a phone.
+ * - **Photo of the author:** square, at least 200x200px.
+ */
 const meta: Meta<typeof QuoteSlide> = {
   title: "Slides/QuoteSlide",
   component: QuoteSlide,
@@ -9,6 +16,7 @@ const meta: Meta<typeof QuoteSlide> = {
 export default meta;
 type Story = StoryObj<typeof QuoteSlide>;
 
+/** The author and their role are below the quote. */
 export const Default: Story = {
   args: {
     quote: "Le code est comme l'humour. Quand on doit l'expliquer, c'est mauvais.",
@@ -18,6 +26,7 @@ export const Default: Story = {
   },
 };
 
+/** A photo makes a testimonial more personal. */
 export const WithAvatar: Story = {
   args: {
     quote: "La simplicité est la sophistication suprême.",
@@ -27,6 +36,7 @@ export const WithAvatar: Story = {
   },
 };
 
+/** A longer quote takes more lines, at the same size. */
 export const LongQuote: Story = {
   args: {
     quote:
@@ -36,6 +46,7 @@ export const LongQuote: Story = {
   },
 };
 
+/** The logo goes in the top right corner. */
 export const WithLogo: Story = {
   args: {
     quote: "Le code est comme l'humour. Quand on doit l'expliquer, c'est mauvais.",

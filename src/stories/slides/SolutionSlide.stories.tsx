@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SolutionSlide } from "../../slides/generic";
 
+/**
+ * Presents your solution or the benefits of a product, point by point.
+ *
+ * - **Use it** after a `ProblemSlide`, or alone for a list of features. For steps in order, prefer `ProcessSlide`.
+ * - **Length:** two to four solutions, with a description of a few words.
+ */
 const meta: Meta<typeof SolutionSlide> = {
   title: "Slides/SolutionSlide",
   component: SolutionSlide,
@@ -9,6 +15,7 @@ const meta: Meta<typeof SolutionSlide> = {
 export default meta;
 type Story = StoryObj<typeof SolutionSlide>;
 
+/** One solution per row, for longer descriptions. */
 export const Vertical: Story = {
   args: {
     title: "La solution",
@@ -22,6 +29,7 @@ export const Vertical: Story = {
   },
 };
 
+/** Two per row, for up to four short solutions. */
 export const Grid: Story = {
   args: {
     title: "Nos avantages",
@@ -36,6 +44,7 @@ export const Grid: Story = {
   },
 };
 
+/** Without icons, the texts take the whole width. */
 export const WithoutIcons: Story = {
   args: {
     title: "Comment on résout ça",

@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ProcessSlide } from "../../slides/generic";
 
+/**
+ * Shows steps in order, linked by a line.
+ *
+ * - **Use it** when the order matters. If it doesn't, prefer `ListSlide` or `SolutionSlide`.
+ * - **Length:** three to five steps. Start each one with a verb.
+ */
 const meta: Meta<typeof ProcessSlide> = {
   title: "Slides/ProcessSlide",
   component: ProcessSlide,
@@ -9,6 +15,7 @@ const meta: Meta<typeof ProcessSlide> = {
 export default meta;
 type Story = StoryObj<typeof ProcessSlide>;
 
+/** Each step has a number, a title and a description. */
 export const Default: Story = {
   args: {
     title: "Notre processus",
@@ -22,6 +29,7 @@ export const Default: Story = {
   },
 };
 
+/** `icon` replaces the number with an emoji or a character. */
 export const WithIcons: Story = {
   args: {
     title: "Comment ça marche",
@@ -33,6 +41,7 @@ export const WithIcons: Story = {
   },
 };
 
+/** Only the titles, for steps that explain themselves. */
 export const Simple: Story = {
   args: {
     title: "Les étapes",

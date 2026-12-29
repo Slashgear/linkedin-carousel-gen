@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ProblemSlide } from "../../slides/generic";
 
+/**
+ * Lists the problems that your audience knows, before you give your answer.
+ *
+ * - **Use it** just before a `SolutionSlide`. For neutral points, prefer `ListSlide`.
+ * - **Length:** three or four short problems. Up to six fit if they stay on one line.
+ */
 const meta: Meta<typeof ProblemSlide> = {
   title: "Slides/ProblemSlide",
   component: ProblemSlide,
@@ -9,6 +15,7 @@ const meta: Meta<typeof ProblemSlide> = {
 export default meta;
 type Story = StoryObj<typeof ProblemSlide>;
 
+/** Each problem has a cross by default. */
 export const Default: Story = {
   args: {
     title: "Les problèmes courants",
@@ -21,6 +28,7 @@ export const Default: Story = {
   },
 };
 
+/** `icon` replaces the cross with an emoji or a character. */
 export const WithCustomIcons: Story = {
   args: {
     title: "Ce qui ne fonctionne pas",
@@ -32,6 +40,7 @@ export const WithCustomIcons: Story = {
   },
 };
 
+/** One strong problem can be enough. */
 export const SingleProblem: Story = {
   args: {
     title: "Le problème principal",

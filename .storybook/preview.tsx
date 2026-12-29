@@ -1,25 +1,6 @@
 import type { Preview } from "@storybook/react-vite";
-import {
-  darkTheme,
-  lightTheme,
-  blueTheme,
-  greenTheme,
-  redTheme,
-  purpleTheme,
-  orangeTheme,
-} from "../src/theme";
-import { withSlidePreview } from "../src/stories/decorators";
+import { themes, withSlidePreview, withTheme } from "../src/stories/decorators";
 import "./preview.css";
-
-export const themes = {
-  dark: darkTheme,
-  light: lightTheme,
-  blue: blueTheme,
-  green: greenTheme,
-  red: redTheme,
-  purple: purpleTheme,
-  orange: orangeTheme,
-};
 
 const preview: Preview = {
   // A page with the props of each component
@@ -32,17 +13,14 @@ const preview: Preview = {
       },
     },
     layout: "centered",
-    options: {
-      storySort: {
-        order: [
-          "Introduction",
-          "Guides",
-          ["Getting Started", "Your Brand from A to Z"],
-          "Slides",
-          "Components",
-          "Galleries",
-          "Theme",
-        ],
+    docs: {
+      source: {
+        // Storybook imports from the root of the package, which exports nothing
+        transform: (code: string, { title }: { title: string }) =>
+          code.replace(
+            /(from ["']@slashgear\/linkedin-carousel-gen)(?=["'])/g,
+            title.startsWith("Slides/") ? "$1/slides" : "$1/components",
+          ),
       },
     },
     backgrounds: {
@@ -53,21 +31,28 @@ const preview: Preview = {
       },
     },
   },
+  globalTypes: {
+    theme: {
+      description: "Theme of the slides",
+      toolbar: {
+        title: "Theme",
+        icon: "paintbrush",
+        items: Object.keys(themes),
+        dynamicTitle: true,
+      },
+    },
+  },
   initialGlobals: {
     backgrounds: { value: "gray" },
+    theme: "dark",
   },
   argTypes: {
     theme: {
-      control: "select",
-      options: Object.keys(themes),
-      mapping: themes,
-      description: "Theme preset",
+      control: false,
+      description: "Colors, fonts and spacing. Change it in the toolbar",
     },
   },
-  args: {
-    theme: darkTheme,
-  },
-  decorators: [withSlidePreview],
+  decorators: [withSlidePreview, withTheme],
 };
 
 export default preview;

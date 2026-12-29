@@ -115,6 +115,8 @@ Skip changesets for:
 - Storybook displays these same files under **Guides**, from the pages in `src/stories/guides/`.
 - `bun run test:package` checks the types of every `tsx` example, and runs the one of the Quick Start. An example that starts with a JSX tag doesn't need its imports.
 - Describe the props of slides and components with `/** */` comments: Storybook displays them.
+- In the stories, the comment above `meta` says what the slide or component is for, when to use it, and how long its texts can be. The comment above each story says what it shows.
+- Add new slides to `src/stories/guides/SlideChooser.tsx`, and to the order of the menu in `.storybook/main.ts`.
 
 ## Code Style
 

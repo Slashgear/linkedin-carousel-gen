@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CTASlide } from "../../slides/generic";
 
+/**
+ * Closes the carousel and tells people what to do next.
+ *
+ * - **Use it** once, as the last slide, with a single action.
+ * - **Link:** it is not clickable in the PDF. Keep it short enough to type, and put it in the text of the post too.
+ */
 const meta: Meta<typeof CTASlide> = {
   title: "Slides/CTASlide",
   component: CTASlide,
@@ -9,6 +15,7 @@ const meta: Meta<typeof CTASlide> = {
 export default meta;
 type Story = StoryObj<typeof CTASlide>;
 
+/** A title, a subtitle and the link. */
 export const Default: Story = {
   args: {
     title: "Prêt à partager votre passion ?",
@@ -19,6 +26,7 @@ export const Default: Story = {
   },
 };
 
+/** A badge adds a detail, such as "FREE". */
 export const WithBadge: Story = {
   args: {
     title: "Rejoignez-nous !",
@@ -29,6 +37,7 @@ export const WithBadge: Story = {
   },
 };
 
+/** Only the required props. */
 export const Minimal: Story = {
   args: {
     title: "En savoir plus",
@@ -37,6 +46,7 @@ export const Minimal: Story = {
   },
 };
 
+/** `icon` shows a large emoji above the title. */
 export const WithEmoji: Story = {
   args: {
     title: "Prêt pour l'aventure ?",
@@ -47,6 +57,7 @@ export const WithEmoji: Story = {
   },
 };
 
+/** The logo goes in the top right corner. */
 export const WithLogo: Story = {
   args: {
     title: "Prêt à partager votre passion ?",

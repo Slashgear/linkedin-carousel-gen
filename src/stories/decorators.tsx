@@ -1,80 +1,93 @@
-import type { ReactNode, JSX } from "react";
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type JSX,
+  type ReactNode,
+} from "react";
 import type { Decorator } from "@storybook/react-vite";
-import { ThemeProvider } from "../theme/context";
-import type { Theme } from "../theme";
+import * as theme from "../theme";
 
-export const SLIDE_SIZE = 1080;
-export const PREVIEW_SCALE = 0.6;
-export const GALLERY_SCALE = 0.4;
+const SLIDE_WIDTH = 1080;
 
-export function SlidePreview({ children }: { children: ReactNode }) {
+export const themes = {
+  dark: theme.darkTheme,
+  light: theme.lightTheme,
+  blue: theme.blueTheme,
+  green: theme.greenTheme,
+  red: theme.redTheme,
+  purple: theme.purpleTheme,
+  orange: theme.orangeTheme,
+};
+
+/** Show a slide at the size of its frame */
+export function SlidePreview({
+  children,
+  width,
+  style,
+}: {
+  children: ReactNode;
+  width: CSSProperties["width"];
+  style?: CSSProperties;
+}) {
+  const frame = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0);
+
+  useLayoutEffect(() => {
+    const element = frame.current!;
+    const update = () => setScale(element.clientWidth / SLIDE_WIDTH);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div
+      ref={frame}
       style={{
-        width: SLIDE_SIZE * PREVIEW_SCALE,
-        height: SLIDE_SIZE * PREVIEW_SCALE,
+        width,
+        aspectRatio: "1",
         overflow: "hidden",
         borderRadius: 8,
         boxShadow: "0 4px 20px rgba(0, 0, 0, 0.3)",
+        ...style,
       }}
     >
       <div
         style={{
-          display: "flex",
-          width: SLIDE_SIZE,
-          height: SLIDE_SIZE,
-          transform: `scale(${PREVIEW_SCALE})`,
+          width: SLIDE_WIDTH,
+          height: SLIDE_WIDTH,
+          transform: `scale(${scale})`,
           transformOrigin: "top left",
+          // The docs pages set another one
+          lineHeight: "normal",
         }}
       >
-        <div style={{ width: SLIDE_SIZE, height: SLIDE_SIZE }}>{children}</div>
+        {children}
       </div>
     </div>
   );
 }
 
-export const withSlidePreview: Decorator = (Story, context) => {
-  const theme = context.args.theme as Theme | undefined;
+/** Set `parameters: { slidePreview: false }` on the stories that are not a single slide */
+export const withSlidePreview: Decorator = (Story, { parameters, viewMode }) => {
+  if (parameters.slidePreview === false) return <Story />;
 
-  const content = (
-    <SlidePreview>
+  // Smaller than the screen on phones. The docs have margins on each side
+  const margins = viewMode === "docs" ? 110 : 32;
+  return (
+    <SlidePreview width={`min(648px, 100vw - ${margins}px)`}>
       <Story />
     </SlidePreview>
   );
-
-  if (theme) {
-    return <ThemeProvider theme={theme}>{content}</ThemeProvider>;
-  }
-
-  return content;
 };
 
-export function GallerySlidePreview({ children }: { children: ReactNode }) {
-  return (
-    <div
-      style={{
-        width: SLIDE_SIZE * GALLERY_SCALE,
-        height: SLIDE_SIZE * GALLERY_SCALE,
-        overflow: "hidden",
-        borderRadius: 6,
-        boxShadow: "0 2px 12px rgba(0, 0, 0, 0.25)",
-        flexShrink: 0,
-      }}
-    >
-      <div
-        style={{
-          display: "flex",
-          width: SLIDE_SIZE,
-          height: SLIDE_SIZE,
-          transform: `scale(${GALLERY_SCALE})`,
-          transformOrigin: "top left",
-        }}
-      >
-        <div style={{ width: SLIDE_SIZE, height: SLIDE_SIZE }}>{children}</div>
-      </div>
-    </div>
-  );
-}
+/** Use the theme of the toolbar, unless the story sets its own */
+export const withTheme: Decorator = (Story, { args, globals }) => (
+  <Story args={{ theme: themes[globals.theme as keyof typeof themes], ...args }} />
+);
 
 interface GalleryPreviewProps {
   slides: JSX.Element[];
@@ -117,7 +130,9 @@ export function GalleryPreview({ slides, pdfUrl, title, description }: GalleryPr
         }}
       >
         {slides.map((slide, index) => (
-          <GallerySlidePreview key={index}>{slide}</GallerySlidePreview>
+          <SlidePreview key={index} width="min(432px, 100%)">
+            {slide}
+          </SlidePreview>
         ))}
       </div>
     </div>
