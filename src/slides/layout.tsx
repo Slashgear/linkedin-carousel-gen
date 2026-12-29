@@ -9,6 +9,8 @@ export interface SlideLayoutProps {
   /** Logo in the top right corner */
   logoUrl?: string;
   logoSize?: number;
+  /** Element at the bottom of the slide */
+  footer?: ReactNode;
   theme: Theme;
   style?: CSSProperties;
   children: ReactNode;
@@ -20,6 +22,7 @@ export function SlideLayout({
   backgroundImage,
   logoUrl,
   logoSize = 64,
+  footer,
   theme,
   style,
   children,
@@ -61,6 +64,7 @@ export function SlideLayout({
         )}
       </div>
       {children}
+      {footer}
     </div>
   );
 }

@@ -1,4 +1,10 @@
-import type { CSSProperties, ReactNode } from "react";
+import {
+  cloneElement,
+  isValidElement,
+  type CSSProperties,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import type { Theme } from "../theme";
 import { defaultTheme } from "../theme";
 import { highlightText } from "./highlight";
@@ -302,16 +308,7 @@ export function Pagination({
   );
 }
 
-/** Logo and text on the left, pagination on the right, at the bottom of a Slide */
-export function Footer({
-  children,
-  logoUrl,
-  logoSize = 36,
-  current,
-  total,
-  style,
-  theme = defaultTheme,
-}: {
+export interface FooterProps {
   /** Text next to the logo, such as a handle or a website */
   children?: ReactNode;
   logoUrl?: string;
@@ -320,11 +317,26 @@ export function Footer({
   /** Position of the slide, starting from 1. Set it with `total` to show the pagination */
   current?: number;
   total?: number;
+  /** Hides the footer from screen readers and from the text of the PDF */
+  "aria-hidden"?: boolean;
   style?: CSSProperties;
   theme?: Theme;
-}) {
+}
+
+/** Logo and text on the left, pagination on the right, at the bottom of a slide */
+export function Footer({
+  children,
+  logoUrl,
+  logoSize = 36,
+  current,
+  total,
+  "aria-hidden": hidden,
+  style,
+  theme = defaultTheme,
+}: FooterProps) {
   return (
     <div
+      aria-hidden={hidden}
       style={{
         display: "flex",
         justifyContent: "space-between",
@@ -360,6 +372,58 @@ export function Footer({
       )}
     </div>
   );
+}
+
+export interface WithFooterOptions {
+  /** Text next to the logo, such as a handle or a website */
+  text?: ReactNode;
+  /** Logo, as a data URL */
+  logoUrl?: string;
+  /** Height of the logo, in pixels */
+  logoSize?: number;
+  /** One dot per slide. Set it to false to hide them */
+  pagination?: boolean;
+}
+
+/**
+ * Add the same footer to all the slides, with their position. It is set as their `footer` prop:
+ * the slides that already have this prop, even with `null`, don't change.
+ */
+export function withFooter<Slide extends ReactNode | { slide: ReactNode; alt: string }>(
+  slides: Slide[],
+  { text, logoUrl, logoSize, pagination = true }: WithFooterOptions,
+): Slide[] {
+  let isRead = false;
+
+  function addFooter(slide: ReactNode, index: number): ReactNode {
+    if (!isValidElement(slide) || typeof slide.type === "string") return slide;
+    const { props } = slide as ReactElement<{ footer?: ReactNode; theme?: Theme }>;
+    if (props.footer !== undefined) return slide;
+
+    const footer = (
+      <Footer
+        // Screen readers would repeat it on every slide
+        aria-hidden={isRead}
+        logoUrl={logoUrl}
+        logoSize={logoSize}
+        theme={props.theme}
+        {...(pagination && { current: index + 1, total: slides.length })}
+      >
+        {text}
+      </Footer>
+    );
+    isRead = true;
+    return cloneElement(slide as ReactElement<{ footer?: ReactNode }>, { footer });
+  }
+
+  return slides.map((slide, index) => {
+    const isDescribed = typeof slide === "object" && slide !== null && "slide" in slide;
+    return (
+      isDescribed
+        ? { ...slide, slide: addFooter(slide.slide, index) }
+        : addFooter(slide as ReactNode, index)
+    ) as Slide;
+  });
 }
 
 /** Icon, title and description */

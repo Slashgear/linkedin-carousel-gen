@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Theme } from "../../theme";
 import { defaultTheme } from "../../theme";
 import { highlightText } from "../highlight";
@@ -24,6 +24,8 @@ export interface ProblemSlideProps {
   logoUrl?: string;
   /** Height of the logo, in pixels */
   logoSize?: number;
+  /** Bottom of the slide, usually a `Footer`. `withFooter` adds one to all the slides */
+  footer?: ReactNode;
   /** Colors, fonts and spacing */
   theme?: Theme;
   /** Styles added to the slide, which override the ones of the theme */
@@ -38,6 +40,7 @@ export function ProblemSlide({
   backgroundImage,
   logoUrl,
   logoSize,
+  footer,
   theme = defaultTheme,
   style,
 }: ProblemSlideProps) {
@@ -47,6 +50,7 @@ export function ProblemSlide({
       backgroundImage={backgroundImage}
       logoUrl={logoUrl}
       logoSize={logoSize}
+      footer={footer}
       theme={theme}
       style={style}
     >
