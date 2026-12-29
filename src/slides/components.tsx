@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Theme } from "../theme";
 import { defaultTheme } from "../theme";
+import { highlightText } from "./highlight";
 
 // Legacy colors export for backward compatibility
 export const colors = defaultTheme.colors;
@@ -64,50 +65,36 @@ export function Badge({
   );
 }
 
-// Title with optional highlighted word
+// Title with optional colored passages, between *asterisks* or set with `highlight`
 export function Title({
   children,
   highlight,
+  highlightColor,
   style,
   theme = defaultTheme,
 }: {
   children: string;
   highlight?: string;
+  highlightColor?: string;
   style?: CSSProperties;
   theme?: Theme;
 }) {
-  const baseStyle: CSSProperties = {
-    fontSize: theme.typography.fontSizeXl,
-    fontWeight: 700,
-    margin: 0,
-    lineHeight: 1.2,
-    ...style,
-  };
-
-  if (!highlight) {
-    return <h1 style={baseStyle}>{children}</h1>;
-  }
-
-  const idx = children.indexOf(highlight);
-  if (idx === -1) {
-    return <h1 style={baseStyle}>{children}</h1>;
-  }
-
-  const before = children.slice(0, idx);
-  const after = children.slice(idx + highlight.length);
+  const content = highlightText(children, highlightColor ?? theme.colors.accent, highlight);
 
   return (
     <h1
       style={{
-        ...baseStyle,
-        display: "flex",
-        flexWrap: "wrap",
-        whiteSpace: "pre-wrap",
+        fontFamily: theme.typography.headingFontFamily,
+        fontSize: theme.typography.fontSizeXl,
+        fontWeight: 700,
+        margin: 0,
+        lineHeight: 1.2,
+        // Titles with colored passages keep their line breaks
+        whiteSpace: content === children ? undefined : "pre-wrap",
+        ...style,
       }}
     >
-      <span>{before}</span>
-      <span style={{ color: theme.colors.accent }}>{highlight}</span>
-      <span>{after}</span>
+      {content}
     </h1>
   );
 }
@@ -163,6 +150,7 @@ export function StatBox({
     >
       <span
         style={{
+          fontFamily: theme.typography.headingFontFamily,
           fontSize: theme.typography.fontSizeLg,
           fontWeight: 700,
           color: theme.colors.accent,

@@ -57,7 +57,8 @@ interface Theme {
     border: string; // Borders
   };
   typography: {
-    fontFamily: string; // "Inter"
+    fontFamily: string; // "Inter", see Fonts below
+    headingFontFamily?: string; // Titles and key figures, fontFamily if not set
     fontSizeXl: number; // 64 - Titles
     fontSizeLg: number; // 48 - Large text
     fontSizeMd: number; // 32 - Body
@@ -137,6 +138,33 @@ const compactTheme: Theme = {
   },
 };
 ```
+
+## Fonts
+
+Only Inter (400 and 700) is included. To use another font, set it in the theme and pass its files to the render function, one per weight:
+
+```tsx
+import { readFile } from "node:fs/promises";
+import { renderSlidesToPdf } from "./src/lib/render";
+import { darkTheme, type Theme } from "./src/theme";
+
+const myTheme: Theme = {
+  ...darkTheme,
+  typography: { ...darkTheme.typography, fontFamily: "My Font" },
+};
+
+const pdf = await renderSlidesToPdf(slides, {
+  fonts: [
+    { name: "My Font", data: await readFile("fonts/MyFont-Regular.ttf"), weight: 400 },
+    { name: "My Font", data: await readFile("fonts/MyFont-Bold.ttf"), weight: 700 },
+  ],
+});
+```
+
+- TTF, OTF, WOFF and WOFF2 files work. Variable fonts are rendered with their default weight only, so use static files.
+- To use the font in titles and key figures only, set `headingFontFamily` in the theme instead of `fontFamily`.
+- If a slide uses a font that isn't loaded, a warning is logged and another font is used.
+- Storybook runs in the browser: declare the font with `@font-face` in `.storybook/preview.css` to see it there.
 
 ## Default Theme
 

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Theme } from "../../theme";
 import { defaultTheme } from "../../theme";
+import { highlightText } from "../highlight";
 
 export interface CoverSlideProps {
   title: string;
@@ -25,25 +26,6 @@ export function CoverSlide({
   theme = defaultTheme,
   style,
 }: CoverSlideProps) {
-  const renderTitle = () => {
-    if (!highlight) {
-      return <span>{title}</span>;
-    }
-    const idx = title.indexOf(highlight);
-    if (idx === -1) {
-      return <span>{title}</span>;
-    }
-    const before = title.slice(0, idx);
-    const after = title.slice(idx + highlight.length);
-    return (
-      <span style={{ display: "flex", flexWrap: "wrap" }}>
-        <span>{before}</span>
-        <span style={{ color: theme.colors.accent }}>{highlight}</span>
-        <span>{after}</span>
-      </span>
-    );
-  };
-
   return (
     <div
       style={{
@@ -106,13 +88,14 @@ export function CoverSlide({
       >
         <h1
           style={{
+            fontFamily: theme.typography.headingFontFamily,
             fontSize: theme.typography.fontSizeXl,
             fontWeight: 700,
             margin: 0,
             lineHeight: 1.2,
           }}
         >
-          {renderTitle()}
+          {highlightText(title, theme.colors.accent, highlight)}
         </h1>
         {subtitle && (
           <p

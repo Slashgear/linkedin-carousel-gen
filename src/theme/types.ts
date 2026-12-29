@@ -9,6 +9,8 @@ export interface ThemeColors {
 
 export interface ThemeTypography {
   fontFamily: string;
+  /** Font of the titles and key figures. Defaults to `fontFamily` */
+  headingFontFamily?: string;
   fontSizeXl: number; // 64
   fontSizeLg: number; // 48
   fontSizeMd: number; // 32

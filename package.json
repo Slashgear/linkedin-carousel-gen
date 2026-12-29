@@ -68,6 +68,7 @@
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
     "@types/react": "^19.3.4",
+    "jpeg-js": "^0.4.4",
     "pdf-lib": "^1.17.1",
     "react": "^19.3.1",
     "satori": "^0.67.2"

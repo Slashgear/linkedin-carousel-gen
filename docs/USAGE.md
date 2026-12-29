@@ -27,6 +27,39 @@ for (let i = 0; i < slides.length; i++) {
 }
 ```
 
+### Export options
+
+The render functions take options as their second argument:
+
+```tsx
+// 2160x2160 images, compressed as JPEG
+await renderSlidesToPdf(slides, { scale: 2, format: "jpeg", quality: 90 });
+
+// Single images
+await renderSlideToPng(slide, { scale: 2 });
+await renderSlideToJpeg(slide, { scale: 2, quality: 90 });
+```
+
+| Option    | Default | Description                                                             |
+| --------- | ------- | ----------------------------------------------------------------------- |
+| `scale`   | `1`     | Pixels per slide pixel. `2` gives sharper text on high-density screens  |
+| `format`  | `"png"` | Images of the PDF: `"png"` (lossless) or `"jpeg"` (lighter with photos) |
+| `quality` | `90`    | JPEG quality, from 1 to 100                                             |
+| `fonts`   | `[]`    | Fonts to load in addition to Inter, see [Fonts](THEMES.md#fonts)        |
+
+## Coloring Titles
+
+Put the passages to color between asterisks, in `Title` and in the title of every slide:
+
+```tsx
+<Title theme={darkTheme}>{"Boost your *productivity* with *daily habits*"}</Title>
+<ListSlide theme={darkTheme} title="The *essentials*" items={items} />
+```
+
+- The asterisks must surround whole words: `5 * 3 * 2` and `2*3*4` are left as they are.
+- `Title` and `CoverSlide` also have a `highlight` prop, which colors the first occurrence of a text, even in the middle of a word. Asterisks are then displayed.
+- `Title` uses the accent color of the theme, or `highlightColor` if you set it.
+
 ## Slide Components
 
 ### CoverSlide
@@ -253,7 +286,6 @@ const logo = await getPlaceholder("logo");
 Since slides are rendered with Satori, keep these limitations in mind:
 
 - **Flexbox only** - No CSS Grid
-- **No `position: absolute`** - Use flexbox for positioning
 - **Limited CSS** - Stick to common properties
 - **Images as data URLs** - External URLs won't work
 
