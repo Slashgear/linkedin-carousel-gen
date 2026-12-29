@@ -28,6 +28,9 @@ export function Slide({
         fontFamily: theme.typography.fontFamily,
         padding: theme.spacing.slidePadding,
         boxSizing: "border-box",
+        // Keeps elements with a negative zIndex, like FadedImage, above the background
+        position: "relative",
+        zIndex: 0,
         ...style,
       }}
     >
@@ -260,5 +263,269 @@ export function CTABox({
       </span>
       <span style={{ fontSize: 36, fontWeight: 700 }}>{url}</span>
     </div>
+  );
+}
+
+// Progress dots, with a longer one for the current slide
+export function Pagination({
+  current,
+  total,
+  style,
+  theme = defaultTheme,
+}: {
+  /** Position of the slide, starting from 1 */
+  current: number;
+  total: number;
+  style?: CSSProperties;
+  theme?: Theme;
+}) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 10, ...style }}>
+      {Array.from({ length: total }, (_, index) => {
+        const isCurrent = index + 1 === current;
+        return (
+          <div
+            key={index}
+            style={{
+              width: isCurrent ? 36 : 12,
+              height: 12,
+              borderRadius: 6,
+              // Not the border color: it is the accent color in the built-in themes
+              backgroundColor: isCurrent ? theme.colors.accent : theme.colors.textMuted,
+              opacity: isCurrent ? 1 : 0.4,
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+// Logo and text on the left, pagination on the right, at the bottom of a Slide
+export function Footer({
+  children,
+  logoUrl,
+  logoSize = 36,
+  current,
+  total,
+  style,
+  theme = defaultTheme,
+}: {
+  /** Text next to the logo, such as a handle or a website */
+  children?: ReactNode;
+  logoUrl?: string;
+  /** Height of the logo */
+  logoSize?: number;
+  /** Position of the slide, starting from 1. Set it with `total` to show the pagination */
+  current?: number;
+  total?: number;
+  style?: CSSProperties;
+  theme?: Theme;
+}) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        // Pushes the footer to the bottom of the slide
+        marginTop: "auto",
+        paddingTop: theme.spacing.md,
+        fontSize: theme.typography.fontSizeSm,
+        color: theme.colors.textMuted,
+        ...style,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: theme.spacing.sm,
+          // Same height without a logo, so that the pagination doesn't move between slides
+          minHeight: logoSize,
+        }}
+      >
+        {logoUrl && (
+          <img
+            src={logoUrl}
+            alt="Logo"
+            style={{ height: logoSize, width: "auto", objectFit: "contain" }}
+          />
+        )}
+        {children}
+      </div>
+      {current !== undefined && total !== undefined && (
+        <Pagination theme={theme} current={current} total={total} />
+      )}
+    </div>
+  );
+}
+
+// Icon, title and description
+export function IconRow({
+  icon,
+  iconUrl,
+  iconSize = 72,
+  title,
+  description,
+  divider = true,
+  style,
+  theme = defaultTheme,
+}: {
+  /** Character, such as "★". The loaded fonts must have it: Inter has no emoji */
+  icon?: string;
+  /** Image, used instead of `icon` */
+  iconUrl?: string;
+  iconSize?: number;
+  title: string;
+  description?: string;
+  /** Line below the row. Set it to false on the last one */
+  divider?: boolean;
+  style?: CSSProperties;
+  theme?: Theme;
+}) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: theme.spacing.lg,
+        padding: `${theme.spacing.md}px 0`,
+        borderBottom: divider ? `2px solid ${theme.colors.border}` : undefined,
+        ...style,
+      }}
+    >
+      {iconUrl ? (
+        <img
+          src={iconUrl}
+          alt=""
+          style={{ width: iconSize, height: iconSize, flexShrink: 0, objectFit: "contain" }}
+        />
+      ) : (
+        icon && (
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: iconSize,
+              height: iconSize,
+              flexShrink: 0,
+              fontSize: iconSize * 0.75,
+              lineHeight: 1,
+              color: theme.colors.accent,
+            }}
+          >
+            {icon}
+          </div>
+        )
+      )}
+      <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+        <span
+          style={{
+            fontFamily: theme.typography.headingFontFamily,
+            fontSize: theme.typography.fontSizeMd,
+            fontWeight: 700,
+          }}
+        >
+          {title}
+        </span>
+        {description && (
+          <span
+            style={{
+              fontSize: theme.typography.fontSizeSm,
+              color: theme.colors.textMuted,
+              lineHeight: 1.35,
+              marginTop: theme.spacing.sm / 2,
+            }}
+          >
+            {description}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// Highlighted value with its text, for key figures or dates
+export function KeyValueRow({
+  value,
+  label,
+  divider = true,
+  valueStyle,
+  style,
+  theme = defaultTheme,
+}: {
+  value: string;
+  label: string;
+  /** Line below the row. Set it to false on the last one */
+  divider?: boolean;
+  /** Style of the value. Set the same width on all the rows to align their labels */
+  valueStyle?: CSSProperties;
+  style?: CSSProperties;
+  theme?: Theme;
+}) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: theme.spacing.lg,
+        padding: `${theme.spacing.md}px 0`,
+        borderBottom: divider ? `2px solid ${theme.colors.border}` : undefined,
+        ...style,
+      }}
+    >
+      <span
+        style={{
+          width: 240,
+          flexShrink: 0,
+          fontFamily: theme.typography.headingFontFamily,
+          fontSize: theme.typography.fontSizeLg,
+          fontWeight: 700,
+          color: theme.colors.accent,
+          ...valueStyle,
+        }}
+      >
+        {value}
+      </span>
+      <span style={{ flex: 1, fontSize: theme.typography.fontSizeMd }}>{label}</span>
+    </div>
+  );
+}
+
+// Image behind the content of a Slide, which fades into its background
+export function FadedImage({
+  imageUrl,
+  height = "100%",
+  fadeStart = 40,
+  style,
+}: {
+  imageUrl: string;
+  /** Height of the image, from the top of the slide */
+  height?: CSSProperties["height"];
+  /** Where the image starts to fade, in % of its height. 100 disables the fade */
+  fadeStart?: number;
+  style?: CSSProperties;
+}) {
+  return (
+    <img
+      src={imageUrl}
+      alt=""
+      style={{
+        position: "absolute",
+        zIndex: -1,
+        top: 0,
+        left: 0,
+        width: "100%",
+        height,
+        objectFit: "cover",
+        maskImage:
+          fadeStart < 100
+            ? `linear-gradient(to bottom, black ${fadeStart}%, transparent)`
+            : undefined,
+        ...style,
+      }}
+    />
   );
 }

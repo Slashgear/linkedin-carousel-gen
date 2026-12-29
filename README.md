@@ -170,15 +170,20 @@ bun run format       # Format code with bun fmt
 
 For custom layouts, use the base components from `src/slides/components`:
 
-| Component   | Props                                                         | Description                              |
-| ----------- | ------------------------------------------------------------- | ---------------------------------------- |
-| `Slide`     | `theme`, `style`, `children`                                  | Base container (1080x1080px)             |
-| `Badge`     | `theme`, `style`, `children`                                  | Colored label/tag                        |
-| `Title`     | `theme`, `style`, `children`, `highlight?`, `highlightColor?` | Main heading, with `*passages*` to color |
-| `Subtitle`  | `theme`, `style`, `children`                                  | Secondary text                           |
-| `StatBox`   | `theme`, `style`, `value`, `label`                            | Metric display box                       |
-| `CheckItem` | `theme`, `children`, `highlight?`                             | Checklist item with checkmark            |
-| `CTABox`    | `theme`, `style`, `title`, `url`                              | Call-to-action box                       |
+| Component     | Props                                                                                   | Description                                        |
+| ------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `Slide`       | `theme`, `style`, `children`                                                            | Base container (1080x1080px)                       |
+| `Badge`       | `theme`, `style`, `children`                                                            | Colored label/tag                                  |
+| `Title`       | `theme`, `style`, `children`, `highlight?`, `highlightColor?`                           | Main heading, with `*passages*` to color           |
+| `Subtitle`    | `theme`, `style`, `children`                                                            | Secondary text                                     |
+| `StatBox`     | `theme`, `style`, `value`, `label`                                                      | Metric display box                                 |
+| `CheckItem`   | `theme`, `children`, `highlight?`                                                       | Checklist item with checkmark                      |
+| `CTABox`      | `theme`, `style`, `title`, `url`                                                        | Call-to-action box                                 |
+| `Pagination`  | `theme`, `style`, `current`, `total`                                                    | Progress dots                                      |
+| `Footer`      | `theme`, `style`, `children?`, `logoUrl?`, `logoSize?`, `current?`, `total?`            | Logo, text and pagination at the bottom of a slide |
+| `IconRow`     | `theme`, `style`, `title`, `description?`, `icon?`, `iconUrl?`, `iconSize?`, `divider?` | Icon with a title and a description                |
+| `KeyValueRow` | `theme`, `style`, `value`, `label`, `valueStyle?`, `divider?`                           | Key figure or date with its text                   |
+| `FadedImage`  | `style`, `imageUrl`, `height?`, `fadeStart?`                                            | Image that fades into the background               |
 
 Example:
 
@@ -196,6 +201,8 @@ import { purpleTheme } from "./src/theme";
   </CheckItem>
 </Slide>;
 ```
+
+See [Layout Components](docs/USAGE.md#layout-components) for the footer, rows and faded image.
 
 Export with a higher resolution, lighter images or other fonts with the [options of the render functions](docs/USAGE.md#export-options).
 

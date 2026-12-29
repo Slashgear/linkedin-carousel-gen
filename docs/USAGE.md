@@ -259,6 +259,79 @@ Author/speaker profile card.
 />
 ```
 
+## Layout Components
+
+These components from `src/slides/components` go inside a `Slide`, for your own layouts. They all take a `theme` and a `style`, except `FadedImage`, which has no `theme`.
+
+### Pagination and Footer
+
+`Pagination` shows one dot per slide, with a longer one for the current slide. `Footer` puts a logo and a text on the left and the pagination on the right, at the bottom of the slide:
+
+```tsx
+<Slide theme={darkTheme}>
+  <Title theme={darkTheme}>My title</Title>
+  <Footer theme={darkTheme} logoUrl={logo} logoSize={36} current={2} total={5}>
+    example.com
+  </Footer>
+</Slide>
+```
+
+The logo, the text and the pagination are optional. A slide doesn't know its position in the carousel. To avoid numbering the slides by hand, write them as components and number them all at once:
+
+```tsx
+type Position = { current: number; total: number };
+
+const Intro = (position: Position) => (
+  <Slide theme={darkTheme}>
+    <Title theme={darkTheme}>Hello</Title>
+    <Footer theme={darkTheme} {...position} />
+  </Slide>
+);
+
+const slides = [Intro, KeyPoints, Contact].map((Page, index, pages) => (
+  <Page current={index + 1} total={pages.length} />
+));
+```
+
+### IconRow
+
+An icon with a title and a description. Stack several of them to make a list:
+
+```tsx
+<IconRow theme={darkTheme} iconUrl={icon} title="Accessible" description="Everyone can take part" />
+<IconRow theme={darkTheme} icon="★" title="Open" divider={false} />
+```
+
+- `iconUrl` is an image, as a data URL. `icon` is a character, which one of the loaded fonts must have. Inter has no emoji.
+- `iconSize` is 72 by default.
+- `divider={false}` removes the line below the row, for the last one.
+
+### KeyValueRow
+
+A highlighted value with its text, for key figures or dates:
+
+```tsx
+<KeyValueRow theme={darkTheme} value="March 3" label="Tickets on sale" />
+<KeyValueRow theme={darkTheme} value="May 12" label="Conference day" divider={false} />
+```
+
+The value is 240px wide, so that the labels are aligned. For longer or bigger values, set the same `valueStyle={{ width: 300, fontSize: 104 }}` on all the rows.
+
+### FadedImage
+
+An image behind the content of the slide, which fades into its background:
+
+```tsx
+<Slide theme={darkTheme} style={{ justifyContent: "flex-end" }}>
+  <FadedImage imageUrl={photo} height="60%" fadeStart={40} />
+  <Title theme={darkTheme}>My event</Title>
+</Slide>
+```
+
+- `height` starts from the top of the slide. It is `"100%"` by default.
+- `fadeStart` is the point where the image starts to fade, in % of its height. `100` disables the fade.
+- To choose which part of the image is visible, use `style={{ objectPosition: "top" }}`.
+
 ## Using Images
 
 Images must be embedded as data URLs for Satori compatibility:
