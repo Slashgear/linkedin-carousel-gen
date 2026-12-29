@@ -32,26 +32,9 @@ jobs:
         uses: changesets/action@v2
         with:
           version-script: bun run version
-          publish-script: bun publish
+          publish-script: bun run release
           pr-title: "chore: version packages"
           commit-message: "chore: version packages"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Create GitHub Release
-        if: steps.changesets.outputs.published == 'true'
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const publishedPackages = ${{ steps.changesets.outputs.published-packages }};
-            for (const pkg of publishedPackages) {
-              await github.rest.repos.createRelease({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                tag_name: `v${pkg.version}`,
-                name: `v${pkg.version}`,
-                body: `Release ${pkg.name}@${pkg.version}`,
-                generate_release_notes: true
-              });
-            }

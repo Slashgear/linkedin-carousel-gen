@@ -43,7 +43,7 @@
     "build-storybook": "storybook build -o storybook-static",
     "changeset": "changeset",
     "version": "changeset version",
-    "release": "bun run version && bun publish"
+    "release": "changeset publish"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
