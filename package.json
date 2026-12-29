@@ -34,10 +34,10 @@
   },
   "scripts": {
     "generate": "bun run index.tsx",
-    "typecheck": "tsc --noEmit",
-    "lint": "oxlint",
-    "format": "oxfmt --write .",
-    "format:check": "oxfmt --check .",
+    "typecheck": "bun check",
+    "lint": "bun lint",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check",
     "storybook": "storybook dev -p 6006 --open",
     "build-storybook": "storybook build -o storybook-static",
     "changeset": "changeset",
@@ -56,11 +56,8 @@
     "@storybook/addon-docs": "^11.1.2",
     "@storybook/react-vite": "^11.1.2",
     "@types/bun": "^1.5.0",
-    "oxfmt": "^0.85.0",
-    "oxlint": "^1.100.0",
     "react-dom": "^19.3.1",
     "storybook": "^11.1.2",
-    "typescript": "^7.1.2",
     "vite": "^8.4.6"
   },
   "packageManager": "bun@1.5.0"
