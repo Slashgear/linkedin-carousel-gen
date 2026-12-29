@@ -64,7 +64,7 @@ function TipsCarouselGallery() {
   return (
     <GalleryPreview
       slides={slides}
-      pdfUrl="/downloads/tips-carousel.pdf"
+      pdfUrl="downloads/tips-carousel.pdf"
       title="Tips Carousel"
       description="A guide/tips style carousel for sharing knowledge. Uses the blue theme."
     />

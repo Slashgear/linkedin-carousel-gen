@@ -12,11 +12,11 @@ Tool to generate LinkedIn carousel posts as PDFs. Built with React + Satori for 
 
 ```bash
 bun install          # Install dependencies
-bun run generate     # Generate carousel PDF from index.ts
+bun run generate     # Generate carousel PDF from index.tsx
 bun run storybook    # Start Storybook dev server
 bun run build-storybook  # Build static Storybook
 bun run test         # Run the tests in tests/
-bun run test:package # Install the built package in an empty project, run it with Node and Bun
+bun run test:package # Install the built package in an empty project, run it and the examples of the docs with Node and Bun
 bun run build        # Build the npm package into dist/
 bun run typecheck    # Type check with bun check
 bun run lint         # Lint with bun lint
@@ -32,7 +32,8 @@ bun run format:check # Check formatting without writing
 
 - `src/lib/render.tsx` - Core rendering functions (`renderSlidesToPdf`, `renderSlideToPng`, `renderSlideToJpeg`)
 - `src/lib/images.ts` - Image loading utilities for Satori
-- `index.ts` - Entry point, defines which slides to render
+- `src/lib/emoji.ts` - Emoji images (Twemoji)
+- `index.tsx` - Entry point, defines which slides to render
 
 ### Theme System
 
@@ -62,7 +63,7 @@ bun run format:check # Check formatting without writing
 
 ## Creating Slides
 
-Slides are React components using Satori-compatible CSS (flexbox only, no grid). Use generic slides with themes:
+Slides are React components using Satori-compatible CSS. Hooks and context don't work. Use generic slides with themes:
 
 ```tsx
 import { CoverSlide, ListSlide, CTASlide } from "./src/slides/generic";
@@ -70,8 +71,8 @@ import { blueTheme } from "./src/theme";
 
 const slides = [
   <CoverSlide theme={blueTheme} title="My Title" badge="TIPS" />,
-  <ListSlide theme={blueTheme} title="Key Points" items={[...]} />,
-  <CTASlide theme={blueTheme} title="Follow me!" ctaUrl="example.com" />,
+  <ListSlide theme={blueTheme} title="Key Points" items={[{ text: "First point" }]} />,
+  <CTASlide theme={blueTheme} title="Follow me!" ctaLabel="Website" ctaUrl="example.com" />,
 ];
 ```
 

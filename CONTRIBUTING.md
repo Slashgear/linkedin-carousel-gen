@@ -16,6 +16,9 @@ bun install          # Install dependencies
 bun run storybook    # Start Storybook for component development
 bun run generate     # Test PDF generation
 bun run test         # Run tests
+bun run test:package # Install the built package in an empty project, run it and the examples of the docs with Node and Bun
+bun run build        # Build the npm package into dist/
+bun run build-storybook  # Build static Storybook into storybook-static/
 bun run typecheck    # Type check
 bun run lint         # Lint code
 bun run format       # Format code
@@ -91,7 +94,8 @@ Skip changesets for:
 1. Create component in `src/slides/generic/`
 2. Export from `src/slides/generic/index.ts`
 3. Add Storybook stories in `src/stories/slides/`
-4. Update `docs/USAGE.md` if needed
+4. Describe each prop with a `/** */` comment
+5. Update `docs/USAGE.md` if needed
 
 ## Adding New Base Components
 
@@ -104,6 +108,13 @@ Skip changesets for:
 1. Create preset in `src/theme/presets/`
 2. Export from `src/theme/index.ts`
 3. Update `docs/THEMES.md`
+
+## Documentation
+
+- `README.md` and `docs/` are written for people who install the package from npm. Their examples import from `@slashgear/linkedin-carousel-gen/...`.
+- Storybook displays these same files under **Guides**, from the pages in `src/stories/guides/`.
+- `bun run test:package` checks the types of every `tsx` example, and runs the one of the Quick Start. An example that starts with a JSX tag doesn't need its imports.
+- Describe the props of slides and components with `/** */` comments: Storybook displays them.
 
 ## Code Style
 

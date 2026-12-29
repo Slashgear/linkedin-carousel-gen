@@ -156,7 +156,7 @@ function EventPromoCarouselGallery() {
   return (
     <GalleryPreview
       slides={slides}
-      pdfUrl="/downloads/event-promo.pdf"
+      pdfUrl="downloads/event-promo.pdf"
       title="Event Promo Carousel"
       description="Promote a conference, meetup, or webinar. Uses the purple theme."
     />

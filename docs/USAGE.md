@@ -4,12 +4,13 @@ This guide covers how to create LinkedIn carousels using the slide components.
 
 ## Basic Structure
 
-A carousel is an array of React components that get rendered to a PDF:
+To set up a project, follow the [Quick Start](../README.md#quick-start). A carousel is an array of React components that get rendered to a PDF:
 
 ```tsx
-import { renderSlidesToPdf, renderSlideToPng } from "./src/lib/render";
-import { CoverSlide, CTASlide } from "./src/slides/generic";
-import { darkTheme } from "./src/theme";
+import { writeFile } from "node:fs/promises";
+import { renderSlidesToPdf, renderSlideToPng } from "@slashgear/linkedin-carousel-gen/render";
+import { CoverSlide, CTASlide } from "@slashgear/linkedin-carousel-gen/slides";
+import { darkTheme } from "@slashgear/linkedin-carousel-gen/theme";
 
 const slides = [
   <CoverSlide theme={darkTheme} title="My Title" />,
@@ -18,12 +19,11 @@ const slides = [
 
 // Generate PDF
 const pdfBytes = await renderSlidesToPdf(slides);
-await Bun.write("out/carousel.pdf", pdfBytes);
+await writeFile("carousel.pdf", pdfBytes);
 
 // Generate individual PNG images (optional)
-for (let i = 0; i < slides.length; i++) {
-  const pngBytes = await renderSlideToPng(slides[i]);
-  await Bun.write(`out/slide-${i + 1}.png`, pngBytes);
+for (const [index, slide] of slides.entries()) {
+  await writeFile(`slide-${index + 1}.png`, await renderSlideToPng(slide));
 }
 ```
 
@@ -261,7 +261,7 @@ Author/speaker profile card.
 
 ## Layout Components
 
-These components from `src/slides/components` go inside a `Slide`, for your own layouts. They all take a `theme` and a `style`, except `FadedImage`, which has no `theme`.
+These components from `@slashgear/linkedin-carousel-gen/components` go inside a `Slide`, for your own layouts. They all take a `theme` and a `style`, except `FadedImage`, which has no `theme`.
 
 ### Pagination and Footer
 
@@ -302,7 +302,7 @@ An icon with a title and a description. Stack several of them to make a list:
 <IconRow theme={darkTheme} icon="★" title="Open" divider={false} />
 ```
 
-- `iconUrl` is an image, as a data URL. `icon` is a character, which one of the loaded fonts must have. Inter has no emoji.
+- `iconUrl` is an image, as a data URL. `icon` is an emoji or a character.
 - `iconSize` is 72 by default.
 - `divider={false}` removes the line below the row, for the last one.
 
@@ -334,33 +334,39 @@ An image behind the content of the slide, which fades into its background:
 
 ## Using Images
 
-Images must be embedded as data URLs for Satori compatibility:
+Load images as data URLs, then pass them to the slides:
 
 ```tsx
-import { loadImageAsDataUrl } from "./src/lib/images";
+import { loadImageAsDataUrl, loadImageFromUrl } from "@slashgear/linkedin-carousel-gen/images";
 
-const avatarUrl = await loadImageAsDataUrl("path/to/avatar.png");
+const photo = await loadImageAsDataUrl("images/me.png");
+const logo = await loadImageFromUrl("https://example.com/logo.png");
 
-<ProfileSlide avatarUrl={avatarUrl} ... />
+<ProfileSlide name="Jane Doe" role="Developer" avatarUrl={photo} logoUrl={logo} />;
 ```
+
+A relative path starts from the directory where you run the command.
 
 Built-in placeholders are available:
 
 ```tsx
-import { getPlaceholder } from "./src/lib/images";
+import { getPlaceholder } from "@slashgear/linkedin-carousel-gen/images";
 
 const avatar = await getPlaceholder("avatar");
 const photo = await getPlaceholder("photo");
 const logo = await getPlaceholder("logo");
 ```
 
-## Satori Limitations
+## Emojis
 
-Since slides are rendered with Satori, keep these limitations in mind:
+Emojis work in every text and `icon`. They are displayed with the [Twemoji](https://github.com/jdecked/twemoji) images, so they look different in Storybook, which uses the ones of your system. For the other characters that Inter doesn't have, such as Chinese or Japanese, [load a font](THEMES.md#fonts) that has them.
 
-- **Flexbox only** - No CSS Grid
-- **Limited CSS** - Stick to common properties
-- **Images as data URLs** - External URLs won't work
+## Limitations
+
+Slides are drawn by [Satori](https://github.com/vercel/satori), not by a browser:
+
+- Most common CSS properties work, but not all of them. The Satori documentation lists them.
+- React hooks and context don't work: a slide only depends on its props.
 
 ## Carousel Tips
 

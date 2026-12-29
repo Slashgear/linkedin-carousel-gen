@@ -4,15 +4,15 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Storybook](https://img.shields.io/badge/Storybook-FF4785?logo=storybook&logoColor=white)](https://slashgear.github.io/linkedin-carousel-gen/)
 
-Tool to generate LinkedIn carousel posts as PDFs. Built with TypeScript, Bun, React and Satori.
+Tool to generate LinkedIn carousel posts as PDFs. Built with TypeScript, Bun, React and Satori. Works with Node.js and Bun.
 
 <p align="center">
-  <img src="assets/previews/tips-carousel.png" width="250" alt="Tips Carousel" />
-  <img src="assets/previews/product-launch.png" width="250" alt="Product Launch" />
-  <img src="assets/previews/event-promo.png" width="250" alt="Event Promo" />
+  <img src="https://github.com/Slashgear/linkedin-carousel-gen/raw/main/assets/previews/tips-carousel.png" width="250" alt="Tips Carousel" />
+  <img src="https://github.com/Slashgear/linkedin-carousel-gen/raw/main/assets/previews/product-launch.png" width="250" alt="Product Launch" />
+  <img src="https://github.com/Slashgear/linkedin-carousel-gen/raw/main/assets/previews/event-promo.png" width="250" alt="Event Promo" />
 </p>
 
-**[View Storybook Demo](https://slashgear.github.io/linkedin-carousel-gen/)** | **[Download Example PDFs](https://slashgear.github.io/linkedin-carousel-gen/?path=/docs/galleries-tips-carousel--docs)**
+**[View Storybook Demo](https://slashgear.github.io/linkedin-carousel-gen/)** | **[Download Example PDFs](#examples)**
 
 ## Features
 
@@ -22,68 +22,53 @@ Tool to generate LinkedIn carousel posts as PDFs. Built with TypeScript, Bun, Re
 - **PDF Export** - 1080x1080px LinkedIn-optimized carousel format, with PNG or JPEG images at the resolution of your choice
 - **Custom Fonts** - Inter included, or [bring your own](docs/THEMES.md#fonts)
 
-## Installation
+## Quick Start
 
-Requires [Bun](https://bun.sh) 1.5 or newer (run `bun upgrade` to update).
+You need [Node.js](https://nodejs.org) 20.11 or newer, or [Bun](https://bun.sh).
 
-```bash
-bun install
-```
+**1. Create a project**
 
-## Use as a package
+With Node.js:
 
 ```bash
+mkdir my-carousel && cd my-carousel
+npm init -y
+npm pkg set type=module
 npm install @slashgear/linkedin-carousel-gen react
+npm install --save-dev tsx @types/node
 ```
 
-The package works with Node.js 20.11 or newer and with Bun:
+With Bun:
+
+```bash
+mkdir my-carousel && cd my-carousel
+bun add @slashgear/linkedin-carousel-gen react
+bun add --dev @types/node
+```
+
+**2. Add a `tsconfig.json`**, for JSX and your editor
+
+```json
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "jsx": "react-jsx",
+    "types": ["node"],
+    "strict": true
+  }
+}
+```
+
+**3. Write your slides in `carousel.tsx`**
 
 ```tsx
 import { writeFile } from "node:fs/promises";
 import { renderSlidesToPdf } from "@slashgear/linkedin-carousel-gen/render";
-import { CoverSlide } from "@slashgear/linkedin-carousel-gen/slides";
+import { CoverSlide, CTASlide, ListSlide } from "@slashgear/linkedin-carousel-gen/slides";
 import { blueTheme } from "@slashgear/linkedin-carousel-gen/theme";
 
-await writeFile(
-  "carousel.pdf",
-  await renderSlidesToPdf([<CoverSlide theme={blueTheme} title="Hello" />]),
-);
-```
-
-## Usage
-
-### Generate PDF
-
-```bash
-bun run generate
-```
-
-Generates a PDF in the `out/` folder.
-
-### Development with Storybook
-
-```bash
-bun run storybook
-```
-
-Opens Storybook at http://localhost:6006 for visual component development.
-
-### Build Storybook
-
-```bash
-bun run build-storybook
-```
-
-Builds static Storybook to `storybook-static/`.
-
-## Quick Start
-
-```tsx
-import { CoverSlide, ListSlide, CTASlide } from "./src/slides/generic";
-import { blueTheme } from "./src/theme";
-
 const slides = [
-  <CoverSlide theme={blueTheme} title="5 Tips for Better Code" badge="TIPS" highlight="Better" />,
+  <CoverSlide theme={blueTheme} title="5 Tips for *Better* Code" badge="TIPS" />,
   <ListSlide
     theme={blueTheme}
     title="The essentials"
@@ -95,7 +80,20 @@ const slides = [
   />,
   <CTASlide theme={blueTheme} title="Ready to start?" ctaLabel="Learn more" ctaUrl="example.com" />,
 ];
+
+await writeFile("carousel.pdf", await renderSlidesToPdf(slides));
 ```
+
+**4. Generate the PDF**
+
+```bash
+npx tsx carousel.tsx  # Node.js
+bun carousel.tsx      # Bun
+```
+
+Then create a post on LinkedIn and add `carousel.pdf` [as a document](https://www.linkedin.com/help/linkedin/answer/97459).
+
+**Next:** make it yours with [your colors, font, logo and photos](docs/YOUR_BRAND.md), or browse all the slides in [Storybook](https://slashgear.github.io/linkedin-carousel-gen/).
 
 ## Available Themes
 
@@ -128,7 +126,7 @@ const slides = [
 
 ## Examples
 
-Ready-to-run example carousels in the `examples/` folder:
+Example carousels, in the `examples/` folder of the repository:
 
 | Example                                           | Description                   | Theme  | PDF                                                                                        |
 | ------------------------------------------------- | ----------------------------- | ------ | ------------------------------------------------------------------------------------------ |
@@ -136,39 +134,9 @@ Ready-to-run example carousels in the `examples/` folder:
 | [product-launch.tsx](examples/product-launch.tsx) | Product announcement carousel | Green  | [Download](https://slashgear.github.io/linkedin-carousel-gen/downloads/product-launch.pdf) |
 | [event-promo.tsx](examples/event-promo.tsx)       | Event promotion carousel      | Purple | [Download](https://slashgear.github.io/linkedin-carousel-gen/downloads/event-promo.pdf)    |
 
-Run an example:
-
-```bash
-bun run examples/tips-carousel.tsx
-```
-
-## Stack
-
-- **Bun** - TypeScript runtime
-- **React** - Declarative slide composition
-- **Satori** - React -> SVG rendering
-- **resvg** - SVG -> PNG conversion
-- **pdf-lib** - PDF assembly
-- **Storybook** - Component documentation
-
-## Commands
-
-```bash
-bun install          # Install dependencies
-bun run generate     # Generate carousel PDF
-bun run storybook    # Start Storybook dev server
-bun run build-storybook  # Build static Storybook
-bun run test         # Run the tests in tests/
-bun run test:package # Install the built package in an empty project, run it with Node and Bun
-bun run build        # Build the npm package into dist/
-bun run typecheck    # Type check with bun check
-bun run lint         # Lint with bun lint
-bun run format       # Format code with bun fmt
-```
-
 ## Base Components API
 
-For custom layouts, use the base components from `src/slides/components`:
+For custom layouts, use the base components from `@slashgear/linkedin-carousel-gen/components`:
 
 | Component     | Props                                                                                   | Description                                        |
 | ------------- | --------------------------------------------------------------------------------------- | -------------------------------------------------- |
@@ -188,8 +156,8 @@ For custom layouts, use the base components from `src/slides/components`:
 Example:
 
 ```tsx
-import { Slide, Title, Badge, CheckItem } from "./src/slides/components";
-import { purpleTheme } from "./src/theme";
+import { Slide, Title, Badge, CheckItem } from "@slashgear/linkedin-carousel-gen/components";
+import { purpleTheme } from "@slashgear/linkedin-carousel-gen/theme";
 
 <Slide theme={purpleTheme}>
   <Badge theme={purpleTheme}>PRO TIP</Badge>
@@ -208,10 +176,26 @@ Export with a higher resolution, lighter images or other fonts with the [options
 
 ## Documentation
 
-- [Usage Guide](docs/USAGE.md) - Detailed usage instructions
-- [Themes Guide](docs/THEMES.md) - Theme customization
-- [Contributing](CONTRIBUTING.md) - How to contribute
+- [Storybook](https://slashgear.github.io/linkedin-carousel-gen/) - Every slide and component, with its props
+- [Your Brand from A to Z](docs/YOUR_BRAND.md) - Colors, font, logo, photos, export and publication
+- [Usage Guide](docs/USAGE.md) - Slides, export options and images
+- [Themes Guide](docs/THEMES.md) - Theme customization and fonts
+
+## Working on This Repository
+
+Requires [Bun](https://bun.sh) 1.5 or newer (run `bun upgrade` to update).
+
+```bash
+bun install          # Install dependencies
+bun run storybook    # Start Storybook on http://localhost:6006
+bun run generate     # Generate the carousel of index.tsx in out/
+bun run examples/tips-carousel.tsx  # Generate an example in out/
+```
+
+In the repository, slides import from `./src/...` instead of the package. See [Contributing](CONTRIBUTING.md) for the other commands and how to add slides.
+
+**Stack:** TypeScript, Bun, React, [Satori](https://github.com/vercel/satori) (React to SVG), resvg (SVG to PNG), pdf-lib (PDF) and Storybook.
 
 ## License
 
-MIT
+MIT. Emojis are images from [Twemoji](https://github.com/jdecked/twemoji), licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).

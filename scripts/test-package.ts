@@ -5,6 +5,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { $, Glob } from "bun";
+import { codeBlocks, writeDocsExamples } from "./docs-examples";
 
 const root = resolve(import.meta.dir, "..");
 const dir = mkdtempSync(join(tmpdir(), "carousel-package-"));
@@ -36,7 +37,7 @@ try {
 
   await Bun.write(join(dir, "package.json"), JSON.stringify({ private: true, type: "module" }));
   await Bun.write(join(dir, "usage.ts"), usage);
-  await $`npm install --no-audit --no-fund ./${tarball} @types/node`.cwd(dir).quiet();
+  await $`npm install --no-audit --no-fund ./${tarball} @types/node tsx`.cwd(dir).quiet();
 
   const js = new Bun.Transpiler({ loader: "ts" }).transformSync(usage);
   await Bun.write(join(dir, "usage.js"), js);
@@ -54,6 +55,25 @@ try {
       .quiet();
     console.log(`✓ Types (${moduleResolution})`);
   }
+
+  // The Quick Start, as it is written
+  const readme = await Bun.file(join(root, "README.md")).text();
+  await Bun.write(join(dir, "tsconfig.json"), codeBlocks(readme, "json")[0]!);
+  await Bun.write(join(dir, "carousel.tsx"), codeBlocks(readme, "tsx")[0]!);
+  for (const command of ["npx tsx", "bun"]) {
+    await $`rm -f carousel.pdf && ${{ raw: command }} carousel.tsx && test -s carousel.pdf`
+      .cwd(dir)
+      .quiet();
+    console.log(`✓ Quick Start (${command})`);
+  }
+
+  const examples = await writeDocsExamples(dir);
+  // The brand guide splits its example into two files
+  await Bun.write(join(dir, "brand.ts"), Bun.file(join(dir, "YOUR_BRAND-1.tsx")));
+  await $`bun check ${examples} --strict --noEmit --types=node --target=esnext --module=nodenext --jsx=react-jsx`
+    .cwd(dir)
+    .quiet();
+  console.log(`✓ Types of the ${examples.length - 1} examples in the docs`);
 } catch (error) {
   if (error instanceof $.ShellError) {
     console.error(error.stdout.toString(), error.stderr.toString());

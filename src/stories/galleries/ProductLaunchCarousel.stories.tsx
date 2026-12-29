@@ -112,7 +112,7 @@ function ProductLaunchCarouselGallery() {
   return (
     <GalleryPreview
       slides={slides}
-      pdfUrl="/downloads/product-launch.pdf"
+      pdfUrl="downloads/product-launch.pdf"
       title="Product Launch Carousel"
       description="Announce a new product or feature. Uses the green theme."
     />
