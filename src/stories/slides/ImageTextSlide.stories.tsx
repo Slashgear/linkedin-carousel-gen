@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { ImageTextSlide } from "../../slides/generic";
 
 /**
@@ -8,16 +8,13 @@ import { ImageTextSlide } from "../../slides/generic";
  * - **Image:** square, at least 1080x1080px. The edges of other formats are cropped.
  * - **Text:** put it where the image has the least detail, with `position`.
  */
-const meta: Meta<typeof ImageTextSlide> = {
+const meta = preview.meta({
   title: "Slides/ImageTextSlide",
   component: ImageTextSlide,
-};
-
-export default meta;
-type Story = StoryObj<typeof ImageTextSlide>;
+});
 
 /** At the bottom by default. */
-export const Bottom: Story = {
+export const Bottom = meta.story({
   args: {
     title: "Découvrez notre univers",
     subtitle: "Une expérience unique vous attend",
@@ -25,32 +22,32 @@ export const Bottom: Story = {
     position: "bottom",
     badge: "NOUVEAU",
   },
-};
+});
 
 /** At the top, when the subject is in the lower part of the image. */
-export const Top: Story = {
+export const Top = meta.story({
   args: {
     title: "Bienvenue",
     subtitle: "Explorez les possibilités",
     imageUrl: "photo.svg",
     position: "top",
   },
-};
+});
 
 /** In the center, for an image used as a texture. */
-export const Center: Story = {
+export const Center = meta.story({
   args: {
     title: "Au cœur de l'action",
     imageUrl: "photo.svg",
     position: "center",
   },
-};
+});
 
 /** Without the band. Check that the text is readable on your image. */
-export const NoOverlay: Story = {
+export const NoOverlay = meta.story({
   args: {
     title: "Titre sans overlay",
     imageUrl: "photo.svg",
     overlay: false,
   },
-};
+});

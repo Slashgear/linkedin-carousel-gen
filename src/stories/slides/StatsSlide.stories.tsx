@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { StatsSlide } from "../../slides/generic";
 
 /**
@@ -7,16 +7,13 @@ import { StatsSlide } from "../../slides/generic";
  * - **Use it** to prove a point with numbers. For figures with a longer explanation, prefer `KeyValueRow`.
  * - **Length:** two to four figures, with one to three words each. The label gives the unit or the period.
  */
-const meta: Meta<typeof StatsSlide> = {
+const meta = preview.meta({
   title: "Slides/StatsSlide",
   component: StatsSlide,
-};
-
-export default meta;
-type Story = StoryObj<typeof StatsSlide>;
+});
 
 /** Up to three figures side by side. */
-export const Row: Story = {
+export const Row = meta.story({
   args: {
     title: "Nos résultats",
     badge: "STATS",
@@ -27,10 +24,10 @@ export const Row: Story = {
       { value: "100%", label: "Satisfaction" },
     ],
   },
-};
+});
 
 /** Two per row. It applies by itself from four figures. */
-export const Grid: Story = {
+export const Grid = meta.story({
   args: {
     title: "En chiffres",
     layout: "grid",
@@ -41,10 +38,10 @@ export const Grid: Story = {
       { value: "24/7", label: "Support" },
     ],
   },
-};
+});
 
 /** Without a title, when the previous slide introduces the figures. */
-export const WithoutTitle: Story = {
+export const WithoutTitle = meta.story({
   args: {
     badge: "IMPACT",
     stats: [
@@ -52,10 +49,10 @@ export const WithoutTitle: Story = {
       { value: "-50%", label: "Bugs" },
     ],
   },
-};
+});
 
 /** The logo goes in the top right corner. */
-export const WithLogo: Story = {
+export const WithLogo = meta.story({
   args: {
     title: "Nos résultats",
     badge: "STATS",
@@ -67,4 +64,4 @@ export const WithLogo: Story = {
       { value: "100%", label: "Satisfaction" },
     ],
   },
-};
+});

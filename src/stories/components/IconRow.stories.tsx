@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { IconRow, Slide, Title } from "../../slides/components";
 
 /**
@@ -7,7 +7,7 @@ import { IconRow, Slide, Title } from "../../slides/components";
  * - **Use it** by three or four, to present topics or values. For simple sentences, prefer `CheckItem`.
  * - **Icons:** square images in the same style, or emojis. SVGs stay sharp.
  */
-const meta: Meta<typeof IconRow> = {
+const meta = preview.meta({
   title: "Components/IconRow",
   component: IconRow,
   args: { title: "Accessible", description: "Everyone can take part in the event" },
@@ -18,22 +18,19 @@ const meta: Meta<typeof IconRow> = {
       </Slide>
     ),
   ],
-};
-
-export default meta;
-type Story = StoryObj<typeof IconRow>;
+});
 
 /** `iconUrl` shows an image. */
-export const WithImage: Story = { args: { iconUrl: "avatar.svg" } };
+export const WithImage = meta.story({ args: { iconUrl: "avatar.svg" } });
 
 /** `icon` shows an emoji or a character, in the accent color. */
-export const WithCharacter: Story = { args: { icon: "★" } };
+export const WithCharacter = meta.story({ args: { icon: "★" } });
 
 /** `iconSize` changes the size of the icon. */
-export const LargeIcon: Story = { args: { iconUrl: "avatar.svg", iconSize: 120 } };
+export const LargeIcon = meta.story({ args: { iconUrl: "avatar.svg", iconSize: 120 } });
 
 /** Several rows make a whole slide. The last one has no line. */
-export const List: Story = {
+export const List = meta.story({
   render: ({ theme }) => (
     <div style={{ display: "flex", flexDirection: "column" }}>
       <Title theme={theme} style={{ marginBottom: 24 }}>
@@ -60,4 +57,4 @@ export const List: Story = {
       />
     </div>
   ),
-};
+});

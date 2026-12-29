@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { SolutionSlide } from "../../slides/generic";
 
 /**
@@ -7,16 +7,13 @@ import { SolutionSlide } from "../../slides/generic";
  * - **Use it** after a `ProblemSlide`, or alone for a list of features. For steps in order, prefer `ProcessSlide`.
  * - **Length:** two to four solutions, with a description of a few words.
  */
-const meta: Meta<typeof SolutionSlide> = {
+const meta = preview.meta({
   title: "Slides/SolutionSlide",
   component: SolutionSlide,
-};
-
-export default meta;
-type Story = StoryObj<typeof SolutionSlide>;
+});
 
 /** One solution per row, for longer descriptions. */
-export const Vertical: Story = {
+export const Vertical = meta.story({
   args: {
     title: "La solution",
     badge: "SOLUTION",
@@ -27,10 +24,10 @@ export const Vertical: Story = {
       { title: "Tests", description: "TDD et coverage", icon: "✅" },
     ],
   },
-};
+});
 
 /** Two per row, for up to four short solutions. */
-export const Grid: Story = {
+export const Grid = meta.story({
   args: {
     title: "Nos avantages",
     badge: "FEATURES",
@@ -42,10 +39,10 @@ export const Grid: Story = {
       { title: "Évolutif", description: "Scale à volonté", icon: "📈" },
     ],
   },
-};
+});
 
 /** Without icons, the texts take the whole width. */
-export const WithoutIcons: Story = {
+export const WithoutIcons = meta.story({
   args: {
     title: "Comment on résout ça",
     solutions: [
@@ -53,4 +50,4 @@ export const WithoutIcons: Story = {
       { title: "Code review systématique", description: "Qualité garantie" },
     ],
   },
-};
+});

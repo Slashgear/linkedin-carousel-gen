@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../../.storybook/preview";
 import { Footer, Slide, Subtitle, Title } from "../../slides/components";
 
 /**
@@ -7,7 +7,7 @@ import { Footer, Slide, Subtitle, Title } from "../../slides/components";
  * - **Use it** as the last element of a `Slide`, with the same props on all the slides. The cover usually doesn't need it.
  * - **Logo:** an SVG, in a version that is readable on your background.
  */
-const meta: Meta<typeof Footer> = {
+const meta = preview.meta({
   title: "Components/Footer",
   component: Footer,
   decorators: [
@@ -19,27 +19,24 @@ const meta: Meta<typeof Footer> = {
       </Slide>
     ),
   ],
-};
-
-export default meta;
-type Story = StoryObj<typeof Footer>;
+});
 
 /** The most common one. */
-export const LogoAndPagination: Story = {
+export const LogoAndPagination = meta.story({
   args: { logoUrl: "logo.svg", current: 2, total: 5 },
-};
+});
 
 /** A website or a handle next to the logo. */
-export const WithText: Story = {
+export const WithText = meta.story({
   args: { logoUrl: "logo.svg", children: "example.com", current: 2, total: 5 },
-};
+});
 
 /** Only the position in the carousel. */
-export const PaginationOnly: Story = {
+export const PaginationOnly = meta.story({
   args: { current: 2, total: 5 },
-};
+});
 
 /** Without `current` and `total`, there is no pagination. */
-export const TextOnly: Story = {
+export const TextOnly = meta.story({
   args: { children: "@devtips" },
-};
+});

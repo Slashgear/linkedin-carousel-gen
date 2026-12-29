@@ -1,6 +1,6 @@
-import type { StorybookConfig } from "@storybook/react-vite";
+import { defineMain } from "@storybook/react-vite/node";
 
-const config: StorybookConfig = {
+export default defineMain({
   stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
   addons: ["@storybook/addon-docs"],
   framework: {
@@ -37,6 +37,4 @@ const config: StorybookConfig = {
     },
   ],
   staticDirs: ["../assets/placeholders", { from: "../assets/fonts", to: "/fonts" }],
-};
-
-export default config;
+});

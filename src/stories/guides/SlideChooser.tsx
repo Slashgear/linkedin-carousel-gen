@@ -15,7 +15,7 @@ import * as Quote from "../slides/QuoteSlide.stories";
 import * as Solution from "../slides/SolutionSlide.stories";
 import * as Stats from "../slides/StatsSlide.stories";
 
-type Choice = [slide: keyof typeof slides, story: { args?: object }, need: string];
+type Choice = [slide: keyof typeof slides, story: { input: { args?: object } }, need: string];
 
 const groups: Record<string, Choice[]> = {
   "Open and close": [
@@ -65,7 +65,7 @@ export function SlideChooser() {
               {/* The link already says what the slide is */}
               <div aria-hidden="true" className="sb-unstyled">
                 <SlidePreview width="100%">
-                  <SlideComponent {...story.args} {...{ theme: darkTheme }} />
+                  <SlideComponent {...story.input.args} {...{ theme: darkTheme }} />
                 </SlidePreview>
               </div>
               <strong style={{ display: "block", marginTop: 12 }}>{need}</strong>

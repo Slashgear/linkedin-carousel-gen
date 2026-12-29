@@ -1,8 +1,11 @@
-import type { Preview } from "@storybook/react-vite";
+/// <reference types="vite/client" />
+import addonDocs from "@storybook/addon-docs";
+import { definePreview } from "@storybook/react-vite";
 import { themes, withSlidePreview, withTheme } from "../src/stories/decorators";
 import "./preview.css";
 
-const preview: Preview = {
+export default definePreview({
+  addons: [addonDocs()],
   // A page with the props of each component
   tags: ["autodocs"],
   parameters: {
@@ -53,6 +56,4 @@ const preview: Preview = {
     },
   },
   decorators: [withSlidePreview, withTheme],
-};
-
-export default preview;
+});

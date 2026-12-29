@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "../../.storybook/preview";
 import { Slide, Badge, Title, Subtitle, StatBox, CheckItem } from "../slides/components";
 import {
   darkTheme,
@@ -30,38 +30,35 @@ const ThemeShowcase = ({ theme }: { theme: Theme }) => (
   </Slide>
 );
 
-const meta: Meta<typeof ThemeShowcase> = {
+const meta = preview.meta({
   title: "Theme/Overview",
   component: ThemeShowcase,
-};
+});
 
-export default meta;
-type Story = StoryObj<typeof ThemeShowcase>;
-
-export const Dark: Story = {
+export const Dark = meta.story({
   args: { theme: darkTheme },
-};
+});
 
-export const Light: Story = {
+export const Light = meta.story({
   args: { theme: lightTheme },
-};
+});
 
-export const Blue: Story = {
+export const Blue = meta.story({
   args: { theme: blueTheme },
-};
+});
 
-export const Green: Story = {
+export const Green = meta.story({
   args: { theme: greenTheme },
-};
+});
 
-export const Red: Story = {
+export const Red = meta.story({
   args: { theme: redTheme },
-};
+});
 
-export const Purple: Story = {
+export const Purple = meta.story({
   args: { theme: purpleTheme },
-};
+});
 
-export const Orange: Story = {
+export const Orange = meta.story({
   args: { theme: orangeTheme },
-};
+});
