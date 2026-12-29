@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Theme } from "../../theme";
 import { defaultTheme } from "../../theme";
+import { bandColor } from "../band";
 import { highlightText } from "../highlight";
 
 export interface ImageTextSlideProps {
@@ -14,7 +15,7 @@ export interface ImageTextSlideProps {
   badge?: string;
   /** Vertical position of the text */
   position?: "top" | "center" | "bottom";
-  /** Dark background behind the text */
+  /** Band behind the text, dark or light depending on the theme */
   overlay?: boolean;
   /** Logo in the top right corner, as a data URL */
   logoUrl?: string;
@@ -110,7 +111,7 @@ export function ImageTextSlide({
           style={{
             display: "flex",
             flexDirection: "column",
-            backgroundColor: overlay ? "rgba(0,0,0,0.8)" : "transparent",
+            backgroundColor: overlay ? bandColor(theme) : "transparent",
             padding: theme.spacing.lg,
             borderLeft: `4px solid ${theme.colors.accent}`,
           }}

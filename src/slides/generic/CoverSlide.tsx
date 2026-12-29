@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Theme } from "../../theme";
 import { defaultTheme } from "../../theme";
+import { bandColor } from "../band";
 import { highlightText } from "../highlight";
 
 export interface CoverSlideProps {
@@ -91,7 +92,7 @@ export function CoverSlide({
         style={{
           display: "flex",
           flexDirection: "column",
-          backgroundColor: "rgba(0,0,0,0.8)",
+          backgroundColor: bandColor(theme),
           padding: theme.spacing.lg,
           borderLeft: `4px solid ${theme.colors.accent}`,
         }}
