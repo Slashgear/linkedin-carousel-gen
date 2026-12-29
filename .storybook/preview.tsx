@@ -1,4 +1,4 @@
-import type { Preview } from "@storybook/react";
+import type { Preview } from "@storybook/react-vite";
 import {
   darkTheme,
   lightTheme,
@@ -31,13 +31,15 @@ const preview: Preview = {
     },
     layout: "centered",
     backgrounds: {
-      default: "gray",
-      values: [
-        { name: "dark", value: "#1a1a1a" },
-        { name: "light", value: "#ffffff" },
-        { name: "gray", value: "#333333" },
-      ],
+      options: {
+        dark: { name: "dark", value: "#1a1a1a" },
+        light: { name: "light", value: "#ffffff" },
+        gray: { name: "gray", value: "#333333" },
+      },
     },
+  },
+  initialGlobals: {
+    backgrounds: { value: "gray" },
   },
   argTypes: {
     theme: {

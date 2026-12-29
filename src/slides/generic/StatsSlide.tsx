@@ -124,6 +124,7 @@ export function StatsSlide({
               borderRadius: theme.radii.lg,
               padding: theme.spacing.lg,
               width: isGrid ? "calc(50% - 12px)" : "auto",
+              boxSizing: "border-box",
               flex: isGrid ? "none" : 1,
               minWidth: isGrid ? "auto" : 200,
             }}

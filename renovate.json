@@ -6,10 +6,6 @@
     {
       "groupName": "storybook",
       "matchPackagePatterns": ["^@storybook/", "^storybook$"]
-    },
-    {
-      "groupName": "linting",
-      "matchPackageNames": ["oxlint", "oxfmt"]
     }
   ],
   "schedule": ["before 9am on monday"]

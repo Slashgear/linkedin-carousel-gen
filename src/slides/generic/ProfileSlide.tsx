@@ -107,6 +107,7 @@ export function ProfileSlide({
             style={{
               width: 160,
               height: 160,
+              boxSizing: "border-box",
               borderRadius: 80,
               border: `4px solid ${theme.colors.accent}`,
               marginBottom: theme.spacing.lg,

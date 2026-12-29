@@ -100,8 +100,8 @@ Skip changesets for:
 ## Code Style
 
 - TypeScript strict mode
-- Formatting with oxfmt
-- Linting with oxlint
+- Formatting with `bun fmt`
+- Linting with `bun lint`
 
 ## Questions?
 

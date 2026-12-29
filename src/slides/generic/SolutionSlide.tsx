@@ -124,6 +124,7 @@ export function SolutionSlide({
               borderRadius: theme.radii.lg,
               padding: theme.spacing.md,
               width: isGrid ? "calc(50% - 12px)" : "100%",
+              boxSizing: "border-box",
               textAlign: isGrid ? "center" : "left",
             }}
           >
@@ -135,6 +136,7 @@ export function SolutionSlide({
                   justifyContent: "center",
                   width: 56,
                   height: 56,
+                  flexShrink: 0,
                   borderRadius: 28,
                   backgroundColor: theme.colors.accent,
                   marginRight: isGrid ? 0 : theme.spacing.md,
