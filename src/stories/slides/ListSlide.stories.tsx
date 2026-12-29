@@ -1,4 +1,5 @@
 import preview from "../../../.storybook/preview";
+import { Footer } from "../../slides/components";
 import { ListSlide } from "../../slides/generic";
 
 /**
@@ -84,5 +85,23 @@ export const WithLargeLogo = meta.story({
       { text: "Planifier les sprints" },
       { text: "Développer en itérations" },
     ],
+  },
+});
+
+/** `footer` goes at the bottom. Use `withFooter` to add the same one to all the slides. */
+export const WithFooter = meta.story({
+  args: {
+    title: "5 étapes pour réussir",
+    badge: "GUIDE",
+    items: [
+      { text: "Définir les objectifs" },
+      { text: "Planifier les sprints" },
+      { text: "Développer en itérations" },
+    ],
+    footer: (
+      <Footer logoUrl="logo.svg" current={2} total={5}>
+        example.com
+      </Footer>
+    ),
   },
 });

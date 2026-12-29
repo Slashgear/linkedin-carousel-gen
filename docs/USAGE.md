@@ -312,6 +312,32 @@ Author/speaker profile card.
 />
 ```
 
+## Footer on All Slides
+
+`withFooter` adds a logo, a text and the pagination at the bottom of every slide:
+
+```tsx
+import { withFooter } from "@slashgear/linkedin-carousel-gen/components";
+import { renderSlidesToPdf } from "@slashgear/linkedin-carousel-gen/render";
+import { CoverSlide, CTASlide } from "@slashgear/linkedin-carousel-gen/slides";
+
+const slides = withFooter(
+  [
+    <CoverSlide title="My Title" />,
+    <CTASlide title="Follow me!" ctaLabel="Website" ctaUrl="example.com" />,
+  ],
+  { text: "@my-handle", logoUrl: logo },
+);
+
+const pdf = await renderSlidesToPdf(slides);
+```
+
+- Each footer uses the theme of its slide.
+- `pagination: false` hides the dots, and `logoSize` is 36 by default.
+- A slide with `footer={null}` has no footer. To change it on one slide, set `footer` to a [`Footer`](#pagination-and-footer) or to any other element.
+- Your own components receive the footer in their `footer` prop: display it at the end of the slide.
+- Screen readers only read it on the first slide.
+
 ## Layout Components
 
 These components from `@slashgear/linkedin-carousel-gen/components` go inside a `Slide`, for your own layouts. They all take a `theme` and a `style`, except `FadedImage`, which has no `theme`.

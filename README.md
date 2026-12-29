@@ -164,6 +164,7 @@ For custom layouts, use the base components from `@slashgear/linkedin-carousel-g
 | `CTABox`      | `theme`, `style`, `title`, `url`                                                        | Call-to-action box                                 |
 | `Pagination`  | `theme`, `style`, `current`, `total`                                                    | Progress dots                                      |
 | `Footer`      | `theme`, `style`, `children?`, `logoUrl?`, `logoSize?`, `current?`, `total?`            | Logo, text and pagination at the bottom of a slide |
+| `withFooter`  | `slides`, `{ text?, logoUrl?, logoSize?, pagination? }`                                 | Function that adds a `Footer` to all the slides    |
 | `IconRow`     | `theme`, `style`, `title`, `description?`, `icon?`, `iconUrl?`, `iconSize?`, `divider?` | Icon with a title and a description                |
 | `KeyValueRow` | `theme`, `style`, `value`, `label`, `valueStyle?`, `divider?`                           | Key figure or date with its text                   |
 | `FadedImage`  | `style`, `imageUrl`, `height?`, `fadeStart?`                                            | Image that fades into the background               |
