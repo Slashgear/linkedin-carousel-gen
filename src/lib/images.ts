@@ -11,6 +11,7 @@ const MIME_TYPES: Record<string, string> = {
   gif: "image/gif",
   svg: "image/svg+xml",
   webp: "image/webp",
+  avif: "image/avif",
 };
 
 function findImage(imagePath: string): string {
@@ -24,9 +25,22 @@ function findImage(imagePath: string): string {
   return fullPath;
 }
 
+/** Find the type of an image from its first bytes */
+function detectType(buffer: Buffer): string | undefined {
+  const start = buffer.toString("latin1", 0, 12);
+  if (start.startsWith("\x89PNG")) return "image/png";
+  if (start.startsWith("\xff\xd8\xff")) return "image/jpeg";
+  if (start.startsWith("GIF8")) return "image/gif";
+  if (/^RIFF.{4}WEBP/s.test(start)) return "image/webp";
+  if (/^.{4}ftypavi[fs]/s.test(start)) return "image/avif";
+  // An SVG can start with comments and an XML header, but not with another tag
+  const text = buffer.toString("utf8", 0, 4096).replace(/<!--.*?-->|<[?!][^>]*>|\uFEFF/gs, "");
+  return /^\s*<svg[\s>]/.test(text) ? "image/svg+xml" : undefined;
+}
+
 function toDataUrl(path: string, buffer: Buffer): string {
   const ext = path.split(".").pop()?.toLowerCase();
-  const mimeType = MIME_TYPES[ext || ""] || "application/octet-stream";
+  const mimeType = detectType(buffer) ?? MIME_TYPES[ext || ""] ?? "application/octet-stream";
   return `data:${mimeType};base64,${buffer.toString("base64")}`;
 }
 
@@ -80,9 +94,12 @@ export async function loadImageFromUrl(url: string): Promise<string> {
     throw new Error(`Failed to fetch image: ${url}`);
   }
 
-  const buffer = await response.arrayBuffer();
-  const base64 = Buffer.from(buffer).toString("base64");
-
-  const contentType = response.headers.get("content-type") || "image/png";
-  return `data:${contentType};base64,${base64}`;
+  const buffer = Buffer.from(await response.arrayBuffer());
+  const contentType = response.headers.get("content-type")?.split(";")[0]?.trim();
+  const mimeType =
+    detectType(buffer) ?? (contentType?.startsWith("image/") ? contentType : undefined);
+  if (!mimeType) {
+    throw new Error(`Not an image: ${url} (${contentType ?? "unknown type"})`);
+  }
+  return `data:${mimeType};base64,${buffer.toString("base64")}`;
 }

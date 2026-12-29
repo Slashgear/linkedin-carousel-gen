@@ -16,6 +16,8 @@ export interface PlacedText {
   size: number;
   /** Rotation, scale... of the element, as in CSS and SVG */
   matrix: number[];
+  /** Whether a part of the text is outside of the slide, or hidden by `overflow: hidden` */
+  isCut?: boolean;
 }
 
 const IDENTITY = [1, 0, 0, 1, 0, 0];
@@ -27,28 +29,97 @@ const ENTITIES: Record<string, string> = {
   "&#39;": "'",
 };
 
+const readAttributes = (tag: string): Record<string, string | undefined> =>
+  Object.fromEntries(
+    Array.from(tag.matchAll(/([\w-]+)="([^"]*)"/g), ([, name, value]) => [name!, value!]),
+  );
+
+const readClipId = (attributes: Record<string, string | undefined>) =>
+  attributes["clip-path"]?.match(/#([^)]+)/)?.[1];
+
+interface Area {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}
+
+/** Find the areas where the texts are visible, by id. An area can be inside another one */
+function readClips(svg: string) {
+  const clips = new Map<string, { area?: Area; parent?: string }>();
+
+  for (const [, tag, shapeTag] of svg.matchAll(/<clipPath ([^>]*)><\w+ ([^>]*)\/>/g)) {
+    const attributes = readAttributes(tag!);
+    const shape = readAttributes(shapeTag!);
+    const [left, top, width, height] = [shape.x, shape.y, shape.width, shape.height].map(Number);
+    clips.set(attributes.id!, {
+      parent: readClipId(attributes),
+      // Rotated areas, circles and polygons are not checked
+      area:
+        shape.transform || shape.width === undefined
+          ? undefined
+          : { left: left!, top: top!, right: left! + width!, bottom: top! + height! },
+    });
+  }
+  return clips;
+}
+
+/** Whether a text goes out of the area. The accents and the bottom of "g" or "p" are ignored */
+function isOutside({ x, y, width, size, matrix }: PlacedText, area: Area): boolean {
+  const [a, b, c, d, e, f] = matrix as [number, number, number, number, number, number];
+  const top = y - size * 0.7;
+  return [
+    [x, top],
+    [x + width, top],
+    [x, y],
+    [x + width, y],
+  ].some(([left, bottom]) => {
+    const pointX = a * left! + c * bottom! + e;
+    const pointY = b * left! + d * bottom! + f;
+    return (
+      pointX < area.left - 1 ||
+      pointX > area.right + 1 ||
+      pointY < area.top - 1 ||
+      pointY > area.bottom + 1
+    );
+  });
+}
+
 /** Read the words of an SVG made by Satori with `embedFont: false`, by color */
 export function readSvgTexts(svg: string): Map<string, PlacedText[]> {
   const texts = new Map<string, PlacedText[]>();
+  const clips = readClips(svg);
+  const root = readAttributes(svg.slice(0, svg.indexOf(">")));
+  const slide = { left: 0, top: 0, right: Number(root.width), bottom: Number(root.height) };
 
   for (const [, tag, content] of svg.matchAll(/<text ([^>]*)>([^<]*)<\/text>/g)) {
-    const attributes = Object.fromEntries(
-      Array.from(tag!.matchAll(/([\w-]+)="([^"]*)"/g), ([, name, value]) => [name!, value!]),
-    );
+    const attributes = readAttributes(tag!);
     const matrix = attributes.transform
       ?.match(/^matrix\((.*)\)$/)?.[1]
       ?.split(",")
       .map(Number);
-    const fill = attributes.fill ?? "";
-    if (!texts.has(fill)) texts.set(fill, []);
-    texts.get(fill)!.push({
+    const text: PlacedText = {
       text: content!.replace(/&(amp|lt|gt|quot|#39);/g, (entity) => ENTITIES[entity]!),
       x: Number(attributes.x),
       y: Number(attributes.y),
       width: Number(attributes.width),
       size: Number(attributes["font-size"]),
       matrix: matrix ?? IDENTITY,
-    });
+    };
+
+    if (text.text.trim()) {
+      const areas = [slide];
+      let clip = clips.get(readClipId(attributes) ?? "");
+      while (clip) {
+        if (clip.area) areas.push(clip.area);
+        clip = clips.get(clip.parent ?? "");
+      }
+      text.isCut = areas.some((area) => isOutside(text, area));
+    }
+
+    const fill = attributes.fill ?? "";
+    if (!texts.has(fill)) texts.set(fill, []);
+    texts.get(fill)!.push(text);
   }
   return texts;
 }

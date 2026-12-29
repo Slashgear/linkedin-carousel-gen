@@ -394,6 +394,8 @@ const logo = await loadImageFromUrl("https://example.com/logo.png");
 
 A relative path starts from the directory where you run the command.
 
+PNG, JPEG, GIF and SVG images are displayed. Convert WebP and AVIF images first: a warning tells you when a slide has one.
+
 Built-in placeholders are available:
 
 ```tsx
@@ -407,6 +409,16 @@ const logo = await getPlaceholder("logo");
 ## Emojis
 
 Emojis work in every text and `icon`. They are displayed with the [Twemoji](https://github.com/jdecked/twemoji) images, so they look different in Storybook, which uses the ones of your system. For the other characters that Inter doesn't have, such as Chinese or Japanese, [load a font](THEMES.md#fonts) that has them.
+
+## Warnings
+
+A slide has a fixed size: what doesn't fit is cut. The render functions then display a warning with the texts that are not entirely visible:
+
+```
+Slide 2 is too small for its content. Not entirely visible: "Point 9", "Point 10", "Point 11" and 1 more.
+```
+
+Shorten the texts, or split them into two slides. Texts with `aria-hidden` are not checked, so decorations can go over the edges.
 
 ## Limitations
 
