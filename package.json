@@ -84,7 +84,7 @@
     "vite": "^8.4.6"
   },
   "engines": {
-    "node": ">=20.11"
+    "node": ">=24"
   },
   "packageManager": "bun@1.5.0"
 }
