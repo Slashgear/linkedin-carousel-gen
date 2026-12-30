@@ -9,6 +9,8 @@ import type { Theme } from "../theme";
 import { defaultTheme } from "../theme";
 import { highlightText } from "./highlight";
 
+export { SlideBody } from "./body";
+
 // Legacy colors export for backward compatibility
 export const colors = defaultTheme.colors;
 

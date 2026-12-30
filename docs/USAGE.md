@@ -43,17 +43,55 @@ await renderSlideToPng(slide, { scale: 2 });
 await renderSlideToJpeg(slide, { scale: 2, quality: 90 });
 ```
 
-| Option    | Default    | Description                                                                           |
-| --------- | ---------- | ------------------------------------------------------------------------------------- |
-| `size`    | `"square"` | `"square"` is 1080x1080px. `"portrait"` is 1080x1350px, and takes more room on phones |
-| `scale`   | `1`        | Pixels per slide pixel. `2` gives sharper text on high-density screens                |
-| `format`  | `"png"`    | Images of the PDF: `"png"` (lossless) or `"jpeg"` (lighter with photos)               |
-| `quality` | `90`       | JPEG quality, from 1 to 100                                                           |
-| `fonts`   | `[]`       | Fonts to load in addition to Inter, see [Fonts](THEMES.md#fonts)                      |
-| `title`   |            | Title of the PDF. By default, the first title of the slides                           |
-| `lang`    |            | Language of the PDF, such as `"en"`, see [Accessibility](#accessibility)              |
+| Option    | Default    | Description                                                                                   |
+| --------- | ---------- | --------------------------------------------------------------------------------------------- |
+| `size`    | `"square"` | `"square"` is 1080x1080px. `"portrait"` is 1080x1350px, and takes more room on phones         |
+| `fill`    | `false`    | Adapts the size of the texts to the free space, see [Filling the slides](#filling-the-slides) |
+| `scale`   | `1`        | Pixels per slide pixel. `2` gives sharper text on high-density screens                        |
+| `format`  | `"png"`    | Images of the PDF: `"png"` (lossless) or `"jpeg"` (lighter with photos)                       |
+| `quality` | `90`       | JPEG quality, from 1 to 100                                                                   |
+| `fonts`   | `[]`       | Fonts to load in addition to Inter, see [Fonts](THEMES.md#fonts)                              |
+| `title`   |            | Title of the PDF. By default, the first title of the slides                                   |
+| `lang`    |            | Language of the PDF, such as `"en"`, see [Accessibility](#accessibility)                      |
 
 The slides adapt to both sizes. All the slides of a PDF have the same one.
+
+### Filling the slides
+
+By default, the texts always have the size of the theme: a list of three points leaves a large empty space, above all in portrait. With `fill`, each slide adapts to its content:
+
+```tsx
+await renderSlidesToPdf(slides, { size: "portrait", fill: true });
+```
+
+![Four portrait slides without the option, then with it: the short lists take all the height, and the list of nine points is no longer cut](fill.jpg)
+
+- **With little content**, the texts, icons and images are up to 1.75 times larger. The titles grow half as much, and the items of the lists take the space that is left.
+- **With a lot of content**, everything shrinks, down to 0.8 times the usual size. If it still doesn't fit, you get the usual [warning](#warnings): split the slide in two.
+- **The badge and the logo at the top, the footer and the margins** keep the same size on all the slides. The badge of a `CoverSlide` is a part of its content.
+
+The size depends on the content, so it is not exactly the same from one slide to the next. Storybook doesn't show the effect of this option.
+
+On your own layouts, put the part that adapts in a `SlideBody`, once per slide:
+
+```tsx
+import {
+  Footer,
+  KeyValueRow,
+  Slide,
+  SlideBody,
+  Title,
+} from "@slashgear/linkedin-carousel-gen/components";
+
+<Slide theme={blueTheme}>
+  <SlideBody>
+    <Title theme={blueTheme}>In numbers</Title>
+    <KeyValueRow theme={blueTheme} value="1,200" label="participants" />
+    <KeyValueRow theme={blueTheme} value="60" label="talks" />
+  </SlideBody>
+  <Footer theme={blueTheme}>example.com</Footer>
+</Slide>;
+```
 
 ## Accessibility
 

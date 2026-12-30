@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { Theme } from "../theme";
+import { SlideBody } from "./body";
 import { Badge } from "./components";
 
 export interface SlideLayoutProps {
@@ -63,7 +64,7 @@ export function SlideLayout({
           />
         )}
       </div>
-      {children}
+      <SlideBody>{children}</SlideBody>
       {footer}
     </div>
   );
