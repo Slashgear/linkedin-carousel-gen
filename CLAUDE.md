@@ -36,6 +36,7 @@ bun run format:check # Check formatting without writing
 - `src/lib/locate.ts` - Finds where the words are on a slide
 - `src/lib/overflow.ts` - Finds the texts that don't fit in a slide
 - `src/lib/fill.ts` - Finds the scale of the content of a slide with the `fill` option
+- `src/lib/outside.ts` - Removes what is far outside of a slide, because it makes resvg crash
 - `src/lib/tagged-pdf.ts`, `src/lib/invisible-font.ts` - Invisible text and tags of the PDF
 - `src/lib/images.ts` - Image loading utilities for Satori
 - `src/lib/emoji.ts` - Emoji images (Twemoji)

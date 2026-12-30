@@ -10,6 +10,7 @@ import { loadEmoji } from "./emoji";
 import { fillSlide } from "./fill";
 import { readSvgTexts, type Box, type PlacedText } from "./locate";
 import { describeCutTexts } from "./overflow";
+import { removeOutsideShapes } from "./outside";
 import { TaggedPdf } from "./tagged-pdf";
 
 const FONTS_DIR = resolve(import.meta.dirname, "../../assets/fonts");
@@ -174,7 +175,11 @@ async function renderImage(
   if (!(scale > 0)) {
     throw new RangeError(`"scale" must be greater than 0, got ${scale}`);
   }
-  const svg = await drawSvg(element, options);
+  const svg = removeOutsideShapes(
+    await drawSvg(element, options),
+    SLIDE_WIDTH,
+    getHeight(options.size),
+  );
   // Unlike the `Resvg` class, it draws in another thread
   return renderAsync(svg, {
     fitTo: { mode: "width", value: Math.round(SLIDE_WIDTH * scale) },
