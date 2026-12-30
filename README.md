@@ -20,6 +20,7 @@ Tool to generate LinkedIn carousel posts as PDFs. Built with TypeScript, Bun, Re
 - **12 Generic Slides** - Reusable slide components for common carousel patterns
 - **Storybook** - Visual documentation and component playground
 - **PDF Export** - Square (1080x1080px) or portrait (1080x1350px) slides, with PNG or JPEG images at the resolution of your choice
+- **Slides That Fill Their Space** - Optional: larger texts on short slides, smaller ones on full slides ([`fill`](docs/USAGE.md#filling-the-slides))
 - **Accessible Text** - The PDF contains the text of the slides, your descriptions and tags for screen readers, and you can [export a text version](docs/USAGE.md#accessibility)
 - **Custom Fonts** - Inter included, or [bring your own](docs/THEMES.md#fonts)
 

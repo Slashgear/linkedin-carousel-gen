@@ -35,6 +35,7 @@ bun run format:check # Check formatting without writing
 - `src/lib/content.ts` - Reads the texts, titles, lists and images of the slides, for the PDF tags and the text version
 - `src/lib/locate.ts` - Finds where the words are on a slide
 - `src/lib/overflow.ts` - Finds the texts that don't fit in a slide
+- `src/lib/fill.ts` - Finds the scale of the content of a slide with the `fill` option
 - `src/lib/tagged-pdf.ts`, `src/lib/invisible-font.ts` - Invisible text and tags of the PDF
 - `src/lib/images.ts` - Image loading utilities for Satori
 - `src/lib/emoji.ts` - Emoji images (Twemoji)
@@ -52,6 +53,7 @@ bun run format:check # Check formatting without writing
 
 - `src/slides/highlight.tsx` - Colors the `*passages*` of titles
 - `src/slides/layout.tsx` - Background, header and footer that the generic slides share
+- `src/slides/body.tsx` - `SlideBody`, the part of a slide that adapts with the `fill` option
 - `src/slides/components.tsx` - Base components (Slide, Badge, Title, StatBox, CheckItem, CTABox, Pagination, Footer, IconRow, KeyValueRow, FadedImage) and `withFooter`
 - `src/slides/generic/` - 12 generic slide components:
   - CoverSlide, ProblemSlide, SolutionSlide, ListSlide

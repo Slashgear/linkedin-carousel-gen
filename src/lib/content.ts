@@ -5,6 +5,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
+import { SlideBody } from "../slides/body";
 
 /** What a slide says, in reading order */
 export type Block = TextBlock | FigureBlock | ListBlock;
@@ -40,7 +41,7 @@ export interface SlideContent {
 
 type Props = Record<string, unknown> & { children?: ReactNode; style?: CSSProperties };
 
-interface Element {
+export interface Element {
   type: string;
   props: Props;
   key: string;
@@ -48,7 +49,7 @@ interface Element {
 }
 
 // The React tree, without components, fragments and empty values
-type Node = string | Element;
+export type Node = string | Element;
 
 const INLINE_TAGS = new Set(
   "a abbr b bdi bdo cite code del em i ins kbd mark q s small span strong sub sup time u".split(
@@ -56,24 +57,34 @@ const INLINE_TAGS = new Set(
   ),
 );
 
-async function resolveNodes(node: ReactNode, nextKey: () => string): Promise<Node[]> {
+/** With `keepBody`, a `SlideBody` becomes a "slide-body" element */
+export async function resolveNodes(
+  node: ReactNode,
+  nextKey: () => string,
+  keepBody = false,
+): Promise<Node[]> {
   if (node === null || node === undefined || typeof node === "boolean") return [];
   if (typeof node !== "object") return [String(node)];
   if (Array.isArray(node)) {
     const nodes: Node[] = [];
-    for (const child of node) nodes.push(...(await resolveNodes(child, nextKey)));
+    for (const child of node) nodes.push(...(await resolveNodes(child, nextKey, keepBody)));
     return nodes;
   }
 
   const { type, props } = node as ReactElement<Props>;
-  if (type === (Fragment as unknown)) return resolveNodes(props.children, nextKey);
+  if (type === (Fragment as unknown)) return resolveNodes(props.children, nextKey, keepBody);
+  if (keepBody && type === (SlideBody as unknown)) {
+    const children = await resolveNodes(props.children, nextKey, keepBody);
+    return [{ type: "slide-body", props, key: nextKey(), children }];
+  }
   // Same components as Satori: functions, and the ones made with forwardRef
   const component = typeof type === "object" ? (type as { render?: unknown }).render : type;
-  if (typeof component === "function") return resolveNodes(await component(props), nextKey);
+  if (typeof component === "function")
+    return resolveNodes(await component(props), nextKey, keepBody);
   if (typeof type !== "string") return [];
 
   const key = nextKey();
-  const children = type === "svg" ? [] : await resolveNodes(props.children, nextKey);
+  const children = type === "svg" ? [] : await resolveNodes(props.children, nextKey, keepBody);
   return [{ type, props, key, children }];
 }
 
@@ -84,7 +95,7 @@ const isHidden = ({ props }: Element) =>
   String(props["aria-hidden"]) === "true" || props.style?.display === "none";
 const isImage = ({ type, props }: Element) =>
   type === "img" || type === "svg" || props.role === "img";
-const isList = ({ type, props }: Element) =>
+export const isList = ({ type, props }: Element) =>
   type === "ul" || type === "ol" || props.role === "list";
 const laysOutChildren = ({ props }: Element) => /flex|grid/.test(props.style?.display ?? "");
 
@@ -98,6 +109,8 @@ function headingLevel({ type, props }: Element): number | undefined {
   if (props.role === "heading") return Math.min(Math.max(Number(props["aria-level"] ?? 2), 1), 6);
   return undefined;
 }
+
+export const isHeading = (node: Element) => headingLevel(node) !== undefined;
 
 /** Whether the element is a part of a sentence */
 function isInline(node: Element): boolean {

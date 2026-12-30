@@ -7,6 +7,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { readSlide, toLines, type Block } from "./content";
 import { loadEmoji } from "./emoji";
+import { fillSlide } from "./fill";
 import { readSvgTexts, type Box, type PlacedText } from "./locate";
 import { describeCutTexts } from "./overflow";
 import { TaggedPdf } from "./tagged-pdf";
@@ -27,6 +28,11 @@ export type SlideSize = keyof typeof HEIGHTS;
 export interface SvgOptions {
   /** "square" (1080x1080) or "portrait" (1080x1350, taller on phones). Defaults to "square" */
   size?: SlideSize;
+  /**
+   * Adapt the size of the texts to the free space: larger on a slide with little content, smaller
+   * on a full one. For the ready-made slides, and the content of a `SlideBody`. Defaults to false
+   */
+  fill?: boolean;
   /** Fonts to load in addition to Inter: one entry per weight and style */
   fonts?: Font[];
 }
@@ -154,8 +160,9 @@ export async function renderSlideToSvg(
   element: ReactNode,
   options: SvgOptions = {},
 ): Promise<string> {
-  const svg = await drawSvg(element, options);
-  warnIfTextIsCut(await locateContent(element, options), "The slide");
+  const slide = await applyFill(element, options);
+  const svg = await drawSvg(slide, options);
+  warnIfTextIsCut(await locateContent(slide, options), "The slide");
   return svg;
 }
 
@@ -195,8 +202,9 @@ export async function renderSlideToPng(
   element: ReactNode,
   options: ImageOptions = {},
 ): Promise<Buffer> {
-  const image = await drawPng(element, options);
-  warnIfTextIsCut(await locateContent(element, options), "The slide");
+  const slide = await applyFill(element, options);
+  const image = await drawPng(slide, options);
+  warnIfTextIsCut(await locateContent(slide, options), "The slide");
   return image;
 }
 
@@ -204,8 +212,9 @@ export async function renderSlideToJpeg(
   element: ReactNode,
   options: JpegOptions = {},
 ): Promise<Buffer> {
-  const image = await drawJpeg(element, options);
-  warnIfTextIsCut(await locateContent(element, options), "The slide");
+  const slide = await applyFill(element, options);
+  const image = await drawJpeg(slide, options);
+  warnIfTextIsCut(await locateContent(slide, options), "The slide");
   return image;
 }
 
@@ -233,11 +242,18 @@ async function locateContent(slide: ReactNode, options: SvgOptions): Promise<Sli
     fonts: [...(await loadInter()), ...(options.fonts ?? [])],
     embedFont: false,
     loadAdditionalAsset: loadMissingCharacter,
-    onNodeDetected: ({ key, left, top, width, height }) => {
-      if (key) boxes.set(String(key), { left, top, width, height });
+    onNodeDetected: ({ key, props, left, top, width, height }) => {
+      const box = { left, top, width, height };
+      if (key) boxes.set(String(key), box);
+      // Set by `fillSlide`
+      if (props?.["data-measure"]) boxes.set(props["data-measure"], box);
     },
   });
   return { blocks, words: readSvgTexts(svg), boxes };
+}
+
+async function applyFill(slide: ReactNode, options: SvgOptions): Promise<ReactNode> {
+  return options.fill ? fillSlide(slide, (scaled) => locateContent(scaled, options)) : slide;
 }
 
 function findTitle(blocks: Block[]): string | undefined {
@@ -270,13 +286,16 @@ export async function renderSlidesToPdf(
   const pdf = new TaggedPdf(pdfDoc);
   const allBlocks: Block[] = [];
 
-  const pages = mapInOrder(slides.map(describe), async ({ slide, alt }) => ({
-    file: await (format === "jpeg"
-      ? drawJpeg(slide, { ...options, quality })
-      : drawPng(slide, options)),
-    content: await locateContent(slide, options),
-    alt,
-  }));
+  const pages = mapInOrder(slides.map(describe), async ({ slide: element, alt }) => {
+    const slide = await applyFill(element, options);
+    return {
+      file: await (format === "jpeg"
+        ? drawJpeg(slide, { ...options, quality })
+        : drawPng(slide, options)),
+      content: await locateContent(slide, options),
+      alt,
+    };
+  });
 
   let number = 0;
   for await (const { file, content, alt } of pages) {
