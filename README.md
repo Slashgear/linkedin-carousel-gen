@@ -1,6 +1,9 @@
 # LinkedIn Carousel Generator
 
-[![CI](https://github.com/Slashgear/linkedin-carousel-gen/actions/workflows/ci.yml/badge.svg)](https://github.com/Slashgear/linkedin-carousel-gen/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/@slashgear/linkedin-carousel-gen?logo=npm)](https://www.npmjs.com/package/@slashgear/linkedin-carousel-gen)
+[![npm downloads](https://img.shields.io/npm/dm/@slashgear/linkedin-carousel-gen?logo=npm)](https://www.npmjs.com/package/@slashgear/linkedin-carousel-gen)
+[![Node.js](https://img.shields.io/node/v/@slashgear/linkedin-carousel-gen?logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![CI](https://github.com/Slashgear/linkedin-carousel-gen/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Slashgear/linkedin-carousel-gen/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Storybook](https://img.shields.io/badge/Storybook-FF4785?logo=storybook&logoColor=white)](https://slashgear.github.io/linkedin-carousel-gen/)
 
