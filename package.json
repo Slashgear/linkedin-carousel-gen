@@ -23,6 +23,7 @@
     "dist",
     "!dist/**/*.aot.ts",
     "assets/fonts/*.ttf",
+    "assets/fonts/*.txt",
     "assets/placeholders",
     "template"
   ],

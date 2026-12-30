@@ -141,7 +141,7 @@ const compactTheme: Theme = {
 
 ## Fonts
 
-Only Inter (400 and 700) is included. To use another font, set it in the theme and pass its files to the render function, one per weight:
+Only Inter (400 and 700) is included, with JetBrains Mono for the code of `CodeSlide`. To use another font, set it in the theme and pass its files to the render function, one per weight:
 
 ```tsx
 import { readFile } from "node:fs/promises";

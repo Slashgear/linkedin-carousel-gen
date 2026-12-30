@@ -88,6 +88,14 @@ export async function resolveNodes(
   return [{ type, props, key, children }];
 }
 
+/** Whether an element of the slide has this font */
+export async function usesFont(slide: ReactNode, font: string): Promise<boolean> {
+  const hasFont = (node: Node): boolean =>
+    typeof node !== "string" &&
+    (String(node.props.style?.fontFamily ?? "").includes(font) || node.children.some(hasFont));
+  return (await resolveNodes(slide, () => "")).some(hasFont);
+}
+
 const isBlank = (text: string) => text.trim() === "";
 const cleanText = (text: string) => text.replace(/[\s\p{Cc}\uFEFF]+/gu, " ").trim();
 

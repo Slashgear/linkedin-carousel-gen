@@ -350,6 +350,76 @@ Author/speaker profile card.
 />
 ```
 
+### CodeSlide
+
+Code in a window, with colors. They don't depend on the language.
+
+```tsx
+<CodeSlide
+  title="One option, *taller* slides"
+  fileName="carousel.tsx"
+  code={`const pdf = await renderSlidesToPdf(slides, {
+  size: "portrait",
+  fill: true,
+});`}
+  highlightedLines={[2, 3]}
+  lineNumbers={false}
+  caption="Two lines are enough to change the format."
+  badge="CODE"
+  theme={darkTheme}
+/>
+```
+
+The size of the code depends on its longest line, from 20 to 34px. Below 60 characters per line and 12 lines, it is easy to read on a phone. Set `codeSize` to choose it. The text version of the carousel has the code without its indentation: publish the code itself next to your post if people need to copy it.
+
+### ChartSlide
+
+A few values to compare. For a single figure, prefer `StatsSlide`.
+
+```tsx
+<ChartSlide
+  title="The build is *eight times* faster"
+  layout="bars" // "bars" (horizontal) or "columns" (vertical, for dates)
+  unit=" s"
+  items={[
+    { label: "Webpack", value: 48 },
+    { label: "Rollup", value: 31 },
+    { label: "Our new build", value: 6, highlighted: true },
+  ]}
+  source="Average of ten builds, on the same computer"
+  theme={darkTheme}
+/>
+```
+
+- The longest bar is the highest value, and the bars start from zero. Negative values are refused.
+- With `highlighted`, the other bars become gray.
+- `valueLabel` replaces the text of a value, such as `"1.2M"` for 1,200,000.
+
+### BeforeAfterSlide
+
+Two images to compare, such as photos or screenshots.
+
+```tsx
+import { loadImageAsDataUrl } from "@slashgear/linkedin-carousel-gen/images";
+
+const before = await loadImageAsDataUrl("images/before.png");
+const after = await loadImageAsDataUrl("images/after.png");
+
+<BeforeAfterSlide
+  title="The home page, *simplified*"
+  beforeUrl={before}
+  afterUrl={after}
+  beforeAlt="A page with 18 boxes"
+  afterAlt="A page with one title and one button"
+  layout="row" // "row" (side by side) or "column" (for wide images)
+  fit="cover" // "cover" crops the edges, "contain" shows the whole images
+  imagePosition="top" // Part of the images to keep with "cover"
+  theme={darkTheme}
+/>;
+```
+
+`beforeLabel` and `afterLabel` replace "Before" and "After". The images are data URLs, see [Using Images](#using-images).
+
 ## Footer on All Slides
 
 `withFooter` adds a logo, a text and the pagination at the bottom of every slide:

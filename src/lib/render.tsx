@@ -5,7 +5,7 @@ import { PDFDocument } from "pdf-lib";
 import type { ReactNode } from "react";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { readSlide, toLines, type Block } from "./content";
+import { readSlide, toLines, usesFont, type Block } from "./content";
 import { loadEmoji } from "./emoji";
 import { fillSlide } from "./fill";
 import { readSvgTexts, type Box, type PlacedText } from "./locate";
@@ -74,22 +74,34 @@ function getHeight(size: SlideSize = "square"): number {
   return HEIGHTS[size];
 }
 
-let interLoaded: Font[] | null = null;
+const CODE_FONT = "JetBrains Mono";
+const fontFiles = new Map<string, Promise<Font[]>>();
 
-async function loadInter() {
-  if (interLoaded) return interLoaded;
-
-  const [interRegular, interBold] = await Promise.all([
-    readFile(resolve(FONTS_DIR, "Inter-Regular.ttf")),
-    readFile(resolve(FONTS_DIR, "Inter-Bold.ttf")),
+async function readFont(name: string, file: string): Promise<Font[]> {
+  const [regular, bold] = await Promise.all([
+    readFile(resolve(FONTS_DIR, `${file}-Regular.ttf`)),
+    readFile(resolve(FONTS_DIR, `${file}-Bold.ttf`)),
   ]);
-
-  interLoaded = [
-    { name: "Inter", data: interRegular, weight: 400 as FontWeight },
-    { name: "Inter", data: interBold, weight: 700 as FontWeight },
+  return [
+    { name, data: regular, weight: 400 as FontWeight },
+    { name, data: bold, weight: 700 as FontWeight },
   ];
+}
 
-  return interLoaded;
+function loadFont(name: string, file: string): Promise<Font[]> {
+  const font = fontFiles.get(name) ?? readFont(name, file);
+  fontFiles.set(name, font);
+  return font;
+}
+
+/** Fonts of the package that the slide needs, and the ones of the options */
+async function loadFonts(slide: ReactNode, fonts: Font[] = []): Promise<Font[]> {
+  const inter = await loadFont("Inter", "Inter");
+  // Only on the slides with code: Satori also uses the loaded fonts for the missing characters
+  const isCodeFontMissing =
+    !fonts.some(({ name }) => name === CODE_FONT) && (await usesFont(slide, CODE_FONT));
+  const code = isCodeFontMissing ? await loadFont(CODE_FONT, "JetBrainsMono") : [];
+  return [...inter, ...code, ...fonts];
 }
 
 const missingFonts = new Set<string>();
@@ -136,7 +148,7 @@ function warnIfImageIsUnsupported(svg: string) {
 }
 
 async function drawSvg(element: ReactNode, options: SvgOptions): Promise<string> {
-  const fonts = [...(await loadInter()), ...(options.fonts ?? [])];
+  const fonts = await loadFonts(element, options.fonts);
 
   // With `loadAdditionalAsset`, Satori fails on null and undefined
   const svg = await satori(element ?? "", {
@@ -244,7 +256,7 @@ async function locateContent(slide: ReactNode, options: SvgOptions): Promise<Sli
   const svg = await satori(<>{measurable}</>, {
     width: SLIDE_WIDTH,
     height: getHeight(options.size),
-    fonts: [...(await loadInter()), ...(options.fonts ?? [])],
+    fonts: await loadFonts(slide, options.fonts),
     embedFont: false,
     loadAdditionalAsset: loadMissingCharacter,
     onNodeDetected: ({ key, props, left, top, width, height }) => {
