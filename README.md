@@ -35,7 +35,7 @@ npx @slashgear/linkedin-carousel-gen@latest my-carousel         # Node.js
 bunx --bun @slashgear/linkedin-carousel-gen@latest my-carousel  # Bun
 ```
 
-It installs the package and generates a first `carousel.pdf`.
+It installs the package and generates a first `carousel.pdf`. The project has an `AGENTS.md`, so that coding agents such as Claude Code, Codex or Cursor know how to write slides.
 
 **2. Change your slides in `carousel.tsx`**
 
