@@ -35,7 +35,7 @@ function readArguments() {
   }
 }
 
-function createFiles(dir: string, isBun: boolean) {
+function createFiles(dir: string, isBun: boolean, generate: string) {
   const { name, version, dependencies } = JSON.parse(
     readFileSync(resolve(PACKAGE_DIR, "package.json"), "utf8"),
   ) as PackageJson;
@@ -47,6 +47,8 @@ function createFiles(dir: string, isBun: boolean) {
 
   mkdirSync(dir, { recursive: true });
   cpSync(resolve(PACKAGE_DIR, "template"), dir, { recursive: true });
+  const agents = resolve(dir, "AGENTS.md");
+  writeFileSync(agents, readFileSync(agents, "utf8").replaceAll("npm run generate", generate));
   // npm doesn't publish the files with this name
   writeFileSync(resolve(dir, ".gitignore"), "node_modules\n");
   writeFileSync(
@@ -83,7 +85,7 @@ const manager = process.env.npm_config_user_agent?.match(/^(npm|pnpm|yarn|bun)\/
 const install = `${manager} install`;
 const generate = `${manager} run generate`;
 
-createFiles(dir, manager === "bun");
+createFiles(dir, manager === "bun", generate);
 console.log(`Project created in ${dir}`);
 
 const commands = [install, generate];

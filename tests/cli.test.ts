@@ -2,6 +2,8 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import * as slides from "../src/slides/generic";
+import * as themes from "../src/theme/presets";
 
 const cli = resolve(import.meta.dir, "../src/cli.ts");
 let dir: string;
@@ -29,6 +31,7 @@ test("creates a project", async () => {
   expect(stdout).toContain('cd "My Carousel"\n  npm install\n  npm run generate');
   expect(readdirSync(join(dir, "My Carousel")).sort()).toEqual([
     ".gitignore",
+    "AGENTS.md",
     "carousel.tsx",
     "package.json",
     "tsconfig.json",
@@ -48,6 +51,15 @@ test("uses the package manager that runs it", async () => {
   expect(stdout).toContain("bun install\n  bun run generate");
   expect(scripts.generate).toBe("bun carousel.tsx");
   expect(devDependencies.tsx).toBeUndefined();
+  expect(await Bun.file(join(dir, "with-bun/AGENTS.md")).text()).toContain("`bun run generate`");
+});
+
+test("the instructions for agents are up to date", async () => {
+  const text = await Bun.file(resolve(import.meta.dir, "../template/AGENTS.md")).text();
+  const rows = Array.from(text.matchAll(/^\| `(\w+)`/gm), ([, name]) => name!);
+
+  expect(rows.sort()).toEqual(Object.keys(slides).sort());
+  for (const name of Object.keys(themes)) expect(text).toContain(`\`${name}\``);
 });
 
 test("doesn't write in a folder with files", async () => {
