@@ -1,5 +1,17 @@
 # @slashgear/linkedin-carousel-gen
 
+## 1.4.0
+
+### Minor Changes
+
+- bcdfc4d: Add the `fill` option: the texts are larger on a slide with little content, and smaller on a full one. It is off by default. `SlideBody` makes it work on custom layouts
+- 71786c9: Three new slides: `CodeSlide` (code with colors), `ChartSlide` (horizontal or vertical bars) and `BeforeAfterSlide` (two images to compare)
+
+### Patch Changes
+
+- 11ceba3: Very long content no longer stops the generation with an error of resvg. The slide is generated, with the usual warning about the texts that are cut
+- c2b2a66: Recommend `npx @slashgear/linkedin-carousel-gen@latest`: without `@latest`, npx picks an old version without the command when Node is older than 24
+
 ## 1.3.0
 
 ### Minor Changes
