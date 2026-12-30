@@ -203,3 +203,24 @@ describe("characters that Inter does not have", () => {
     warn.mockRestore();
   });
 });
+
+test("content far outside of the slide doesn't stop the process", async () => {
+  const items = Array.from({ length: 60 }, (_, index) => ({ text: `Point ${index + 1} 🚀` }));
+  // In another process, because the error of resvg can't be caught
+  const script = `
+    import { createElement } from "react";
+    import { renderSlidesToPdf } from ${JSON.stringify(resolve(import.meta.dir, "../src/lib/render.tsx"))};
+    import { ListSlide } from ${JSON.stringify(resolve(import.meta.dir, "../src/slides/generic"))};
+    for (const size of ["square", "portrait"]) {
+      await renderSlidesToPdf([createElement(ListSlide, { title: "Long", items: ${JSON.stringify(items)} })], { size });
+    }
+  `;
+  const child = Bun.spawn([process.execPath, "-e", script], {
+    cwd: resolve(import.meta.dir, ".."),
+    stderr: "pipe",
+  });
+  const stderr = await new Response(child.stderr).text();
+
+  expect(await child.exited).toBe(0);
+  expect(stderr).toContain("Slide 1 is too small for its content");
+});
