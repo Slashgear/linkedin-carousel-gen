@@ -1,6 +1,6 @@
 {
   "name": "@slashgear/linkedin-carousel-gen",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Generate LinkedIn carousel posts as PDFs using React + Satori",
   "keywords": [
     "carousel",
