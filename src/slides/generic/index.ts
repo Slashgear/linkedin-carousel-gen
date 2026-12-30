@@ -33,3 +33,12 @@ export type { ImageTextSlideProps } from "./ImageTextSlide";
 
 export { ProfileSlide } from "./ProfileSlide";
 export type { ProfileSlideProps, SocialLink } from "./ProfileSlide";
+
+export { CodeSlide } from "./CodeSlide";
+export type { CodeSlideProps } from "./CodeSlide";
+
+export { ChartSlide } from "./ChartSlide";
+export type { ChartSlideProps, ChartItem } from "./ChartSlide";
+
+export { BeforeAfterSlide } from "./BeforeAfterSlide";
+export type { BeforeAfterSlideProps } from "./BeforeAfterSlide";

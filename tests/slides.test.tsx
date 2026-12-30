@@ -20,6 +20,9 @@ const {
   CTASlide,
   ImageTextSlide,
   ProfileSlide,
+  CodeSlide,
+  ChartSlide,
+  BeforeAfterSlide,
 } = genericSlides;
 
 const photo = getPlaceholderSync("photo");
@@ -165,6 +168,55 @@ const cases: Record<keyof typeof genericSlides, Record<string, ReactElement>> = 
         bio="Bio"
         avatarUrl={avatar}
         socials={[{ platform: "GitHub", handle: "name" }]}
+      />
+    ),
+  },
+  CodeSlide: {
+    minimal: <CodeSlide code="let a = 1;" />,
+    full: (
+      <CodeSlide
+        title="Title"
+        badge="BADGE"
+        logoUrl={logo}
+        code={"if (a) {\n\n  b();\n}"}
+        fileName="a.js"
+        highlightedLines={[3]}
+        lineNumbers
+        caption="Caption"
+        codeSize={28}
+      />
+    ),
+    empty: <CodeSlide code="" />,
+  },
+  ChartSlide: {
+    minimal: <ChartSlide title="Title" items={[{ label: "One", value: 1 }]} />,
+    full: (
+      <ChartSlide
+        title="Title"
+        badge="BADGE"
+        logoUrl={logo}
+        unit="%"
+        source="Source"
+        items={[
+          { label: "One", value: 1, highlighted: true },
+          { label: "Two", value: 2, valueLabel: "two" },
+        ]}
+      />
+    ),
+    columns: <ChartSlide title="Title" layout="columns" items={[{ label: "One", value: 0 }]} />,
+  },
+  BeforeAfterSlide: {
+    minimal: <BeforeAfterSlide beforeUrl={photo} afterUrl={avatar} />,
+    full: (
+      <BeforeAfterSlide
+        title="Title"
+        badge="BADGE"
+        logoUrl={logo}
+        beforeUrl={photo}
+        afterUrl={avatar}
+        layout="column"
+        fit="contain"
+        imagePosition="top"
       />
     ),
   },

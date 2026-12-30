@@ -115,7 +115,7 @@ function scaleNode(node: Node, context: Context): ReactNode {
   const own: Context = {
     ...context,
     inHeading: context.inHeading || isHeading(node),
-    inGrowing: (context.inGrowing || grows) && !(isCentered && !context.inList),
+    inGrowing: (context.inGrowing || grows) && !isCentered,
     inList: context.inList || isList(node),
     parent: style,
   };

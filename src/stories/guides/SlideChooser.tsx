@@ -2,7 +2,10 @@ import type { ComponentType } from "react";
 import * as slides from "../../slides/generic";
 import { darkTheme } from "../../theme";
 import { SlidePreview } from "../decorators";
+import * as BeforeAfter from "../slides/BeforeAfterSlide.stories";
+import * as Chart from "../slides/ChartSlide.stories";
 import * as Checklist from "../slides/ChecklistSlide.stories";
+import * as Code from "../slides/CodeSlide.stories";
 import * as Comparison from "../slides/ComparisonSlide.stories";
 import * as Cover from "../slides/CoverSlide.stories";
 import * as CTA from "../slides/CTASlide.stories";
@@ -28,13 +31,16 @@ const groups: Record<string, Choice[]> = {
     ["ListSlide", List.Numbered, "Give tips or takeaways"],
     ["ProcessSlide", Process.Default, "Show steps in order"],
     ["ChecklistSlide", Checklist.AllChecked, "Show what is included or done"],
+    ["CodeSlide", Code.Default, "Explain a piece of code"],
   ],
   Convince: [
     ["ComparisonSlide", Comparison.BeforeAfter, "Compare two sides"],
     ["StatsSlide", Stats.Row, "Prove it with figures"],
+    ["ChartSlide", Chart.Bars, "Compare values at a glance"],
     ["QuoteSlide", Quote.WithAvatar, "Let someone else say it"],
   ],
   Show: [
+    ["BeforeAfterSlide", BeforeAfter.Row, "Show a change in two images"],
     ["ImageTextSlide", ImageText.Bottom, "Give atmosphere with a photo"],
     ["ProfileSlide", Profile.Full, "Introduce a person"],
   ],

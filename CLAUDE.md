@@ -53,13 +53,15 @@ bun run format:check # Check formatting without writing
 ### Slide Components
 
 - `src/slides/highlight.tsx` - Colors the `*passages*` of titles
+- `src/slides/code.ts` - Splits a code into parts to color, for CodeSlide
 - `src/slides/layout.tsx` - Background, header and footer that the generic slides share
 - `src/slides/body.tsx` - `SlideBody`, the part of a slide that adapts with the `fill` option
 - `src/slides/components.tsx` - Base components (Slide, Badge, Title, StatBox, CheckItem, CTABox, Pagination, Footer, IconRow, KeyValueRow, FadedImage) and `withFooter`
-- `src/slides/generic/` - 12 generic slide components:
+- `src/slides/generic/` - 15 generic slide components:
   - CoverSlide, ProblemSlide, SolutionSlide, ListSlide
   - QuoteSlide, StatsSlide, ComparisonSlide, ProcessSlide
   - ChecklistSlide, CTASlide, ImageTextSlide, ProfileSlide
+  - CodeSlide, ChartSlide, BeforeAfterSlide
 
 ### Storybook
 
@@ -68,7 +70,7 @@ bun run format:check # Check formatting without writing
 
 ### Assets
 
-- `assets/fonts/` - Font files (Inter) required by Satori
+- `assets/fonts/` - Font files required by Satori: Inter, and JetBrains Mono for CodeSlide
 - `assets/placeholders/` - Placeholder SVG images
 
 ## Creating Slides

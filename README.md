@@ -17,7 +17,7 @@ Tool to generate LinkedIn carousel posts as PDFs. Built with TypeScript, Bun, Re
 ## Features
 
 - **Theme System** - 7 built-in color themes (dark, light, blue, green, red, purple, orange)
-- **12 Generic Slides** - Reusable slide components for common carousel patterns
+- **15 Generic Slides** - Lists, quotes, code, charts, before/after images... for common carousel patterns
 - **Storybook** - Visual documentation and component playground
 - **PDF Export** - Square (1080x1080px) or portrait (1080x1350px) slides, with PNG or JPEG images at the resolution of your choice
 - **Slides That Fill Their Space** - Optional: larger texts on short slides, smaller ones on full slides ([`fill`](docs/USAGE.md#filling-the-slides))
@@ -220,4 +220,4 @@ In the repository, slides import from `./src/...` instead of the package. See [C
 
 ## License
 
-MIT. Emojis are images from [Twemoji](https://github.com/jdecked/twemoji), licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). The fonts of the examples are under the SIL Open Font License, and their photos in the [public domain](examples/pollinator-count/photos/CREDITS.md).
+MIT. Emojis are images from [Twemoji](https://github.com/jdecked/twemoji), licensed under [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/). The code uses a part of [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono). This font and the ones of the examples are under the SIL Open Font License, and their photos in the [public domain](examples/pollinator-count/photos/CREDITS.md).
